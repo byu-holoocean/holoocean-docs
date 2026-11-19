@@ -51,6 +51,7 @@
 <li class="toctree-l2"><a class="reference internal" href="scenarios.html">Scenarios</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Environments</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean-make">HoloOcean Make</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-ocean-block">The Ocean Block</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#act-tick-and-step">Act, Tick, and Step</a></li>
 </ul>
 </li>
@@ -141,6 +142,42 @@ pre-built scenarios, you can create a <code class="docutils literal notranslate"
 not recommended for most users.</p>
 </div>
 <p>For a full list of inputs to <code class="docutils literal notranslate"><span class="pre">holoocean.make()</span></code>, see the <a class="reference internal" href="../holoocean/index.html#holoocean-api-index"><span class="std std-ref">API documentation</span></a>.</p>
+</section>
+<section id="the-ocean-block">
+<span id="ocean-block"></span><h2>The Ocean Block<a class="headerlink" href="#the-ocean-block" title="Link to this heading"></a></h2>
+<p>A scenario’s ocean conditions go in one <code class="docutils literal notranslate"><span class="pre">"ocean"</span></code> block. Each phenomenon keeps the world’s
+default, given below, when its key is absent.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scenario</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"{Scenario Name}"</span><span class="p">,</span>
+  <span class="s2">"world"</span><span class="p">:</span> <span class="s2">"{world it is associated with}"</span><span class="p">,</span>
+  <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"array of agent objects"</span><span class="p">],</span>
+  <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
+    <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tide</span></code>: the water level. Default: the world’s water level. See
+<a class="reference internal" href="../env_appearance/tides/tide.html"><span class="doc">tides</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">waves</span></code>: exactly one wave model, <code class="docutils literal notranslate"><span class="pre">"calm"</span></code> or <code class="docutils literal notranslate"><span class="pre">"fft"</span></code>, with that model’s settings as its
+value. Default: calm water. See <a class="reference internal" href="../env_appearance/waves/waves.html#wave-controller"><span class="std std-ref">waves</span></a>.</p></li>
+</ul>
+<p>Any other key in the block is an error. At runtime each phenomenon’s controller is on
+<code class="docutils literal notranslate"><span class="pre">env.ocean</span></code> under the same name, such as <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p>
+<p>Weather is appearance rather than ocean state, so it keeps its own top-level <code class="docutils literal notranslate"><span class="pre">"weather"</span></code> key.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These older forms still work, with a deprecation warning. Setting the same phenomenon both
+ways is an error.</p>
+<ul class="simple">
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">"tide"</span></code> and <code class="docutils literal notranslate"><span class="pre">"tide_cycle"</span></code> keys, and <code class="docutils literal notranslate"><span class="pre">env.tides</span></code>. Use <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code>
+and <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p></li>
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">"fft_waves"</span></code> key, and <code class="docutils literal notranslate"><span class="pre">env.fftwaves</span></code>. Use <code class="docutils literal notranslate"><span class="pre">ocean.waves</span></code> and
+<code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code>.</p></li>
+</ul>
+</div>
 </section>
 <section id="act-tick-and-step">
 <span id="step"></span><h2>Act, Tick, and Step<a class="headerlink" href="#act-tick-and-step" title="Link to this heading"></a></h2>

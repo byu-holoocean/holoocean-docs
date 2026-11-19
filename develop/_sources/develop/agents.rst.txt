@@ -225,8 +225,8 @@ First, you need to extract the mesh using the config parameter generate_new_mesh
 
 .. code:: Python
 
-    "fft_waves": {
-        "generate_new_mesh": 1
+    "ocean": {
+        "waves": {"fft": {"generate_new_mesh": 1}}
     }
 
 After doing this, the mesh will be placed in your holoocean/engine/Saved folder as collision_mesh.txt.

@@ -6,26 +6,43 @@ Environments
 .. automodule:: holoocean.environments
    :members:
 
-.. _fft-wave-api:
+.. _ocean-api:
 
-FFT Wave Control Methods
-------------------------
+Ocean Control Methods
+---------------------
 
-For these methods you will call them using env.fftwaves."Command". See
-:doc:`../env_appearance/waves/waves` for usage and scenario configuration.
+The ocean's controllers are on ``env.ocean``. See :ref:`the ocean block<ocean-block>` for the
+scenario's ``ocean`` block.
 
-.. autoclass:: holoocean.ocean.fftwaves.FFTWaveController
+.. autoclass:: holoocean.ocean.ocean_controller.OceanController
    :members:
    :exclude-members: reset
+
+.. autoclass:: holoocean.ocean.wave_controller.WaveController
+   :members:
+   :exclude-members: reset, config_from_old_keys, OLD_SCENARIO_KEYS
+
+.. _fft-wave-api:
+
+FFT Wave Model
+--------------
+
+The FFT wave model's settings, which ``env.ocean.waves.set_parameters()`` passes on when the
+scenario's waves are FFT waves. See :doc:`../env_appearance/waves/waves` for usage and scenario
+configuration.
+
+.. autoclass:: holoocean.ocean.fft_wave_model.FFTWaveModel
+   :members:
+   :exclude-members: reset, commands
 
 .. _tide-api:
 
 Tide Control Methods
 --------------------
 
-For these methods you will call them using env.tides."Command". See
+For these methods you will call them using env.ocean.tide."Command". See
 :doc:`../env_appearance/tides/tide` for usage and scenario configuration.
 
-.. autoclass:: holoocean.ocean.tides.TideController
+.. autoclass:: holoocean.ocean.tide_controller.TideController
    :members:
-   :exclude-members: get_ticks, get_ticks_per_sec, update_tide, reset
+   :exclude-members: get_ticks, get_ticks_per_sec, update_tide, reset, config_from_old_keys, OLD_SCENARIO_KEYS

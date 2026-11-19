@@ -24,7 +24,7 @@ commands.
         "ticks_per_sec": 60,
         "frames_per_sec": 60,
         # This is required to initiate waves, however more parameters could be added.
-        "fft_waves": {"sea_state": 0},
+        "ocean": {"waves": {"fft": {"sea_state": 0}}},
         "agents": [
             {
                 "agent_name": "sv0",
@@ -75,19 +75,19 @@ commands.
             if "-" in pressed_keys:
                 break
             if "0" in pressed_keys:
-                env.fftwaves.fft_sea_state(0)
+                env.ocean.waves.set_parameters({"sea_state": 0})
             if "1" in pressed_keys:
-                env.fftwaves.fft_sea_state(1)
+                env.ocean.waves.set_parameters({"sea_state": 1})
             if "2" in pressed_keys:
-                env.fftwaves.fft_sea_state(2)
+                env.ocean.waves.set_parameters({"sea_state": 2})
             if "3" in pressed_keys:
-                env.fftwaves.fft_sea_state(3)
+                env.ocean.waves.set_parameters({"sea_state": 3})
             if "4" in pressed_keys:
-                env.fftwaves.fft_sea_state(4)
+                env.ocean.waves.set_parameters({"sea_state": 4})
             if "5" in pressed_keys:
-                env.fftwaves.fft_sea_state(5)
+                env.ocean.waves.set_parameters({"sea_state": 5})
             if "6" in pressed_keys:
-                env.fftwaves.fft_sea_state(6)
+                env.ocean.waves.set_parameters({"sea_state": 6})
 
             command = parse_keys(pressed_keys, force)
             env.act("sv0", command)

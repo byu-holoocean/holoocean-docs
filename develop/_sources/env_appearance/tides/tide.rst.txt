@@ -41,44 +41,50 @@ Settings left out keep their current values. An unknown setting or an invalid va
 .. note::
    These older forms still work but are deprecated, and emit a deprecation warning:
 
-   - ``env.tide()``, ``env.tides.set_tide()``, ``env.tides.set_tide_cycle()`` and the
+   - ``env.tide()``, and the tide controller's ``set_tide()``, ``set_tide_cycle()`` and
      single-setting setters (``set_amplitude``, ``set_period``, ``set_period_sec``,
      ``set_active``, ``set_max_rate``, ``set_frequency``, ``set_tide_type``). Use
-     ``env.tides.set_parameters()``.
-   - Assigning ``env.tides.amplitude``, ``active`` or ``max_rate``. Use
-     ``env.tides.set_parameters()``.
-   - Reading ``env.tides.base_water_level`` or ``offset``. Use ``env.tides.height``.
+     ``env.ocean.tide.set_parameters()``.
+   - Assigning ``env.ocean.tide.amplitude``, ``active`` or ``max_rate``. Use
+     ``env.ocean.tide.set_parameters()``.
+   - Reading ``env.ocean.tide.base_water_level`` or ``offset``. Use ``env.ocean.tide.height``.
    - A scenario ``tide`` given as a number or a ``[height, absolute]`` list. Use a dictionary.
    - The ``period`` setting (in ticks) and its alias ``frequency``. Use ``period_sec``.
    - The ``tide_type`` setting. Only sinusoidal tides exist.
-   - The ``tide_cycle`` scenario key and ``env.tide_cycle``. Use ``tide`` and ``env.tides``.
+   - The top-level ``tide`` and ``tide_cycle`` scenario keys. Use ``ocean.tide``; setting the
+     tide both ways is an error.
+   - ``env.tides`` and ``env.tide_cycle``. Use ``env.ocean.tide``.
 
 
 Configuring in a Scenario
 ^^^^^^^^^^^^^^^^^^^^^^^^^
-All tide configurations in scenario JSON belong under the ``"tide"`` key.
+The tide goes under ``"tide"`` in the scenario's :ref:`ocean block<ocean-block>`.
 
 .. code-block:: python
 
    # A static water level of 2.0 meters
-   config = { "tide": { "height": 2.0 } }
+   config = { "ocean": { "tide": { "height": 2.0 } } }
 
    # A tide cycle of +/- 1.5 m every 120 seconds
    config = {
-      "tide": {
-         "active": True,
-         "amplitude": 1.5,
-         "period_sec": 120,
+      "ocean": {
+         "tide": {
+            "active": True,
+            "amplitude": 1.5,
+            "period_sec": 120,
+         }
       }
    }
 
    # A tide cycle around a water level of 1.0 m
    config = {
-      "tide": {
-         "height": 1.0,
-         "active": True,
-         "amplitude": 1.5,
-         "period_sec": 120,
+      "ocean": {
+         "tide": {
+            "height": 1.0,
+            "active": True,
+            "amplitude": 1.5,
+            "period_sec": 120,
+         }
       }
    }
 
@@ -88,7 +94,7 @@ that changes during the run.
 
 Changing the Tide at Runtime
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-``env.tides.set_parameters()`` takes the same settings as the scenario. All of the controller's
+``env.ocean.tide.set_parameters()`` takes the same settings as the scenario. All of the controller's
 methods are listed in the :ref:`Tide API<tide-api>`.
 
 .. code-block:: python
@@ -96,20 +102,20 @@ methods are listed in the :ref:`Tide API<tide-api>`.
    env = holoocean.make("...")
 
    # Set the water level to 1.0 meter
-   env.tides.set_parameters({"height": 1.0})
+   env.ocean.tide.set_parameters({"height": 1.0})
 
    # Raise the water level by 1.0 meter from wherever it is now
-   env.tides.set_parameters({"height": 1.0, "absolute": False})
+   env.ocean.tide.set_parameters({"height": 1.0, "absolute": False})
 
    # Start a sinusoidal tide cycle
-   env.tides.set_parameters({"active": True, "amplitude": 2.5, "period_sec": 60})
+   env.ocean.tide.set_parameters({"active": True, "amplitude": 2.5, "period_sec": 60})
 
    # Change only the amplitude of the running cycle
-   env.tides.set_parameters({"amplitude": 2.0})
+   env.ocean.tide.set_parameters({"amplitude": 2.0})
 
    # Read the period in either unit
-   env.tides.period_sec           # seconds
-   env.tides.period               # ticks
+   env.ocean.tide.period_sec      # seconds
+   env.ocean.tide.period          # ticks
 
 The controller reports its current settings: ``height`` is the height last set, with relative
 changes added, and ``parameters`` is a dictionary of all the settings, which
@@ -118,9 +124,9 @@ which moves toward them over time.
 
 .. code-block:: python
 
-   env.tides.height                    # 2.0 after the changes above
-   saved = env.tides.parameters
-   env.tides.set_parameters(saved)     # restore them later
+   env.ocean.tide.height                    # 2.0 after the changes above
+   saved = env.ocean.tide.parameters
+   env.ocean.tide.set_parameters(saved)     # restore them later
 
 Limiting How Fast the Water Level Changes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -133,16 +139,18 @@ to tide cycles alike, and the water surface, post-processing and agents all move
 
    # In the scenario
    config = {
-      "tide": {
-         "height": 0.0,
-         "max_rate": 0.5,       # Change the water level by at most 0.5 m/s
+      "ocean": {
+         "tide": {
+            "height": 0.0,
+            "max_rate": 0.5,    # Change the water level by at most 0.5 m/s
+         }
       }
    }
 
    # Or at runtime
-   env.tides.set_parameters({"max_rate": 0.5})
-   env.tides.set_parameters({"height": 2.0})    # Rises to 2.0 m over 4 seconds of simulation time
-   env.tides.set_parameters({"max_rate": None}) # Remove the limit
+   env.ocean.tide.set_parameters({"max_rate": 0.5})
+   env.ocean.tide.set_parameters({"height": 2.0})    # Rises to 2.0 m over 4 seconds of simulation time
+   env.ocean.tide.set_parameters({"max_rate": None}) # Remove the limit
 
 If a tide cycle changes the water level faster than ``max_rate`` (its peak rate is
 2π × amplitude / period_sec), a warning is printed, because the cycle would be clipped.
@@ -153,18 +161,18 @@ Pass ``instant=True`` to jump to a new level in one tick even when ``max_rate`` 
 
 .. code-block:: python
 
-   env.tides.set_parameters({"height": 2.0}, instant=True)
+   env.ocean.tide.set_parameters({"height": 2.0}, instant=True)
 
 An instantaneous change is treated as a **reset of the water**. Water simulations that keep
 their own state discard their waves and currents and restart calm at the new level. Floating agents feel the change all at once, so a large jump can push them around. The
-scenario's ``tide`` setting is always applied instantaneously, since it's the starting water level.
+scenario's ``ocean.tide`` setting is always applied instantaneously, since it's the starting water level.
 
 Environment Resets and Newly Spawned Agents
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ``env.reset()`` reloads the level, which puts the water back at its default level, and then
-reapplies the scenario's ``tide`` setting. Any tide changes made during the run are discarded and a
+reapplies the scenario's ``ocean.tide`` setting. Any tide changes made during the run are discarded and a
 tide cycle starts again from the beginning of its period. To change the water level without
-resetting anything else, use ``env.tides.set_parameters()``.
+resetting anything else, use ``env.ocean.tide.set_parameters()``.
 
 Agents spawned after a tide change, for example with ``env.add_agent()``, start at the current
 water level.

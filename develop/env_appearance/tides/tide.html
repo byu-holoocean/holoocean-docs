@@ -70,7 +70,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../water_appearance/water_appearance.html">Water Appearance Commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../weather/weather.html">Weather Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../air_fog/air_fog.html">Air Fog Command</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../waves/waves.html">FFT Wave Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../waves/waves.html">FFT Waves</a></li>
 </ul>
 </li>
 </ul>
@@ -166,41 +166,47 @@ Changes to the tide raise or lower the water across the entire world, affecting 
 <p class="admonition-title">Note</p>
 <p>These older forms still work but are deprecated, and emit a deprecation warning:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">env.tide()</span></code>, <code class="docutils literal notranslate"><span class="pre">env.tides.set_tide()</span></code>, <code class="docutils literal notranslate"><span class="pre">env.tides.set_tide_cycle()</span></code> and the
+<li><p><code class="docutils literal notranslate"><span class="pre">env.tide()</span></code>, and the tide controller’s <code class="docutils literal notranslate"><span class="pre">set_tide()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_tide_cycle()</span></code> and
 single-setting setters (<code class="docutils literal notranslate"><span class="pre">set_amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">set_period</span></code>, <code class="docutils literal notranslate"><span class="pre">set_period_sec</span></code>,
 <code class="docutils literal notranslate"><span class="pre">set_active</span></code>, <code class="docutils literal notranslate"><span class="pre">set_max_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">set_frequency</span></code>, <code class="docutils literal notranslate"><span class="pre">set_tide_type</span></code>). Use
-<code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code>.</p></li>
-<li><p>Assigning <code class="docutils literal notranslate"><span class="pre">env.tides.amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code> or <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>. Use
-<code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code>.</p></li>
-<li><p>Reading <code class="docutils literal notranslate"><span class="pre">env.tides.base_water_level</span></code> or <code class="docutils literal notranslate"><span class="pre">offset</span></code>. Use <code class="docutils literal notranslate"><span class="pre">env.tides.height</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code>.</p></li>
+<li><p>Assigning <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code> or <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code>.</p></li>
+<li><p>Reading <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.base_water_level</span></code> or <code class="docutils literal notranslate"><span class="pre">offset</span></code>. Use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.height</span></code>.</p></li>
 <li><p>A scenario <code class="docutils literal notranslate"><span class="pre">tide</span></code> given as a number or a <code class="docutils literal notranslate"><span class="pre">[height,</span> <span class="pre">absolute]</span></code> list. Use a dictionary.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">period</span></code> setting (in ticks) and its alias <code class="docutils literal notranslate"><span class="pre">frequency</span></code>. Use <code class="docutils literal notranslate"><span class="pre">period_sec</span></code>.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">tide_type</span></code> setting. Only sinusoidal tides exist.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">tide_cycle</span></code> scenario key and <code class="docutils literal notranslate"><span class="pre">env.tide_cycle</span></code>. Use <code class="docutils literal notranslate"><span class="pre">tide</span></code> and <code class="docutils literal notranslate"><span class="pre">env.tides</span></code>.</p></li>
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">tide</span></code> and <code class="docutils literal notranslate"><span class="pre">tide_cycle</span></code> scenario keys. Use <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code>; setting the
+tide both ways is an error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">env.tides</span></code> and <code class="docutils literal notranslate"><span class="pre">env.tide_cycle</span></code>. Use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p></li>
 </ul>
 </div>
 <section id="configuring-in-a-scenario">
 <h3>Configuring in a Scenario<a class="headerlink" href="#configuring-in-a-scenario" title="Link to this heading"></a></h3>
-<p>All tide configurations in scenario JSON belong under the <code class="docutils literal notranslate"><span class="pre">&quot;tide&quot;</span></code> key.</p>
+<p>The tide goes under <code class="docutils literal notranslate"><span class="pre">&quot;tide&quot;</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># A static water level of 2.0 meters</span>
-<span class="n">config</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span> <span class="p">}</span> <span class="p">}</span>
+<span class="n">config</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span>
 
 <span class="c1"># A tide cycle of +/- 1.5 m every 120 seconds</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-   <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
-      <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-      <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
-      <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+   <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
+         <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+         <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
+         <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+      <span class="p">}</span>
    <span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1"># A tide cycle around a water level of 1.0 m</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-   <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
-      <span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-      <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-      <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
-      <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+   <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
+         <span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+         <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+         <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
+         <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+      <span class="p">}</span>
    <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -210,34 +216,34 @@ that changes during the run.</p>
 </section>
 <section id="changing-the-tide-at-runtime">
 <h3>Changing the Tide at Runtime<a class="headerlink" href="#changing-the-tide-at-runtime" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code> takes the same settings as the scenario. All of the controller’s
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code> takes the same settings as the scenario. All of the controller’s
 methods are listed in the <a class="reference internal" href="../../holoocean/environments.html#tide-api"><span class="std std-ref">Tide API</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span> <span class="o">=</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="s2">"..."</span><span class="p">)</span>
 
 <span class="c1"># Set the water level to 1.0 meter</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
 
 <span class="c1"># Raise the water level by 1.0 meter from wherever it is now</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"absolute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"absolute"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 
 <span class="c1"># Start a sinusoidal tide cycle</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">})</span>
 
 <span class="c1"># Change only the amplitude of the running cycle</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
 
 <span class="c1"># Read the period in either unit</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">period_sec</span>           <span class="c1"># seconds</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">period</span>               <span class="c1"># ticks</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">period_sec</span>      <span class="c1"># seconds</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">period</span>          <span class="c1"># ticks</span>
 </pre></div>
 </div>
 <p>The controller reports its current settings: <code class="docutils literal notranslate"><span class="pre">height</span></code> is the height last set, with relative
 changes added, and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> is a dictionary of all the settings, which
 <code class="docutils literal notranslate"><span class="pre">set_parameters</span></code> accepts to restore them. These are the settings, not the water level right now,
 which moves toward them over time.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">height</span>                    <span class="c1"># 2.0 after the changes above</span>
-<span class="n">saved</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">parameters</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>     <span class="c1"># restore them later</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">height</span>                    <span class="c1"># 2.0 after the changes above</span>
+<span class="n">saved</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">parameters</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>     <span class="c1"># restore them later</span>
 </pre></div>
 </div>
 </section>
@@ -249,16 +255,18 @@ second</strong>) makes the water level move toward each new level gradually inst
 to tide cycles alike, and the water surface, post-processing and agents all move together.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># In the scenario</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-   <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
-      <span class="s2">"height"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-      <span class="s2">"max_rate"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>       <span class="c1"># Change the water level by at most 0.5 m/s</span>
+   <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
+         <span class="s2">"height"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+         <span class="s2">"max_rate"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>    <span class="c1"># Change the water level by at most 0.5 m/s</span>
+      <span class="p">}</span>
    <span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1"># Or at runtime</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"max_rate"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">})</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>    <span class="c1"># Rises to 2.0 m over 4 seconds of simulation time</span>
-<span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"max_rate"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span> <span class="c1"># Remove the limit</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"max_rate"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>    <span class="c1"># Rises to 2.0 m over 4 seconds of simulation time</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"max_rate"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span> <span class="c1"># Remove the limit</span>
 </pre></div>
 </div>
 <p>If a tide cycle changes the water level faster than <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> (its peak rate is
@@ -267,19 +275,19 @@ to tide cycles alike, and the water surface, post-processing and agents all move
 <section id="instantaneous-changes">
 <h3>Instantaneous Changes<a class="headerlink" href="#instantaneous-changes" title="Link to this heading"></a></h3>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">instant=True</span></code> to jump to a new level in one tick even when <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> is set:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">tides</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">},</span> <span class="n">instant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">},</span> <span class="n">instant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>An instantaneous change is treated as a <strong>reset of the water</strong>. Water simulations that keep
 their own state discard their waves and currents and restart calm at the new level. Floating agents feel the change all at once, so a large jump can push them around. The
-scenario’s <code class="docutils literal notranslate"><span class="pre">tide</span></code> setting is always applied instantaneously, since it’s the starting water level.</p>
+scenario’s <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code> setting is always applied instantaneously, since it’s the starting water level.</p>
 </section>
 <section id="environment-resets-and-newly-spawned-agents">
 <h3>Environment Resets and Newly Spawned Agents<a class="headerlink" href="#environment-resets-and-newly-spawned-agents" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">env.reset()</span></code> reloads the level, which puts the water back at its default level, and then
-reapplies the scenario’s <code class="docutils literal notranslate"><span class="pre">tide</span></code> setting. Any tide changes made during the run are discarded and a
+reapplies the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code> setting. Any tide changes made during the run are discarded and a
 tide cycle starts again from the beginning of its period. To change the water level without
-resetting anything else, use <code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code>.</p>
+resetting anything else, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code>.</p>
 <p>Agents spawned after a tide change, for example with <code class="docutils literal notranslate"><span class="pre">env.add_agent()</span></code>, start at the current
 water level.</p>
 <div class="admonition note">

@@ -42,7 +42,7 @@ Water Plane Without Waves
 2. Change the material to be any water-like material. If you do not have a material, we have a simple one that can be found at engine/Content/StarterContent/Materials.
 3. Follow the collision settings found at :ref:`water-collision-tagging`.
 
-If you want a water plane that is textured with the small FFT waves, then follow the steps in building a :ref:`create-waves`, but create a default wind speed of 1 or 2 so you have ripples. When running the level leave fft_waves out of your config.
+If you want a water plane that is textured with the small FFT waves, then follow the steps in building a :ref:`create-waves`, but create a default wind speed of 1 or 2 so you have ripples. When running the level leave ``ocean.waves`` out of your config.
 
 .. image:: images/water_plane.png
 

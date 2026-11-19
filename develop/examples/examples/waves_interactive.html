@@ -131,7 +131,7 @@ commands.</p>
     <span class="s2">"ticks_per_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
     <span class="s2">"frames_per_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
     <span class="c1"># This is required to initiate waves, however more parameters could be added.</span>
-    <span class="s2">"fft_waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+    <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}},</span>
     <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
             <span class="s2">"agent_name"</span><span class="p">:</span> <span class="s2">"sv0"</span><span class="p">,</span>
@@ -182,19 +182,19 @@ commands.</p>
         <span class="k">if</span> <span class="s2">"-"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
             <span class="k">break</span>
         <span class="k">if</span> <span class="s2">"0"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"1"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"2"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"3"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"4"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"5"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">5</span><span class="p">})</span>
         <span class="k">if</span> <span class="s2">"6"</span> <span class="ow">in</span> <span class="n">pressed_keys</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
 
         <span class="n">command</span> <span class="o">=</span> <span class="n">parse_keys</span><span class="p">(</span><span class="n">pressed_keys</span><span class="p">,</span> <span class="n">force</span><span class="p">)</span>
         <span class="n">env</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">"sv0"</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>

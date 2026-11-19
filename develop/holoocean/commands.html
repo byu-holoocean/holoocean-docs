@@ -570,7 +570,7 @@ int: Size of commands group</p>
 <dt class="sig sig-object py" id="holoocean.command.FFTWaveCommand">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">FFTWaveCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num3</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num4</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.FFTWaveCommand" title="Link to this definition"></a></dt>
 <dd><p>Configures the waves. Users set the waves through
-<a class="reference internal" href="environments.html#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>, which checks the settings
+<a class="reference internal" href="environments.html#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>, which checks the settings
 and sends this command; see the <a class="reference internal" href="environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -835,7 +835,7 @@ before this will have any visible effect.</p>
 <dd><p>Sets the water surface to an absolute height, or offsets it by a relative amount, in meters.
 For dynamic tide cycles, this command is sent once per tick with the absolute height for
 that tick.</p>
-<p><a class="reference internal" href="environments.html#holoocean.ocean.tides.TideController" title="holoocean.ocean.tides.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> always resolves the desired change to an absolute
+<p><a class="reference internal" href="environments.html#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> always resolves the desired change to an absolute
 height client-side and sends it with <code class="docutils literal notranslate"><span class="pre">absolute=True</span></code>, so the relative path is not exercised
 by the packaged client today. It’s exposed here for future/direct use (e.g. a lower-level
 caller that wants to nudge the tide without first querying the current water level).</p>

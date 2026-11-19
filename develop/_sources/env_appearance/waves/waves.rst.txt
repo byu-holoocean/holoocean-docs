@@ -1,6 +1,6 @@
 .. _wave-controller:
-FFT Wave Controller 
-===================
+FFT Waves
+=========
 
 HoloOcean worlds have FFT wave settings that can be configured, either with the scenario or real time with commands. The FFT waves will impact the buoyancy of the surface vessel and the movement of underwater vehicles while they are close to the surface.
 
@@ -29,7 +29,7 @@ HoloOcean worlds have FFT wave settings that can be configured, either with the 
 Configuring FFT Waves
 ~~~~~~~~~~~~~~~~~~~~~
 
-Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. If you want FFT waves in your world you must include the fft_waves config, otherwise they will not spawn.
+Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under ``"waves"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by the wave model: ``"fft"`` for FFT waves. Without it the water is calm, and FFT waves don't spawn.
 
 In a Scenario
 ^^^^^^^^^^^^^
@@ -43,10 +43,10 @@ This config introduces FFT waves into the world which can then be modified with 
 .. code-block:: Python
 
     config = {
-    "name": "waves",
-    "world": "OpenWater",
-    "main_agent": "sv0",
-    "fft_waves": {"sea_state": 0},
+        "name": "waves",
+        "world": "OpenWater",
+        "main_agent": "sv0",
+        "ocean": {"waves": {"fft": {"sea_state": 0}}},
     }
 
 **Wave Parameters Config:**
@@ -54,23 +54,30 @@ This config introduces FFT waves into the world which can then be modified with 
 .. code-block:: Python
 
     config = {
-        "fft_waves": {
-            "sea_state": 2,
-            "wind_directionality": [0.5, 0.5, 0.5, 0.5],
-            "wind_tighten": [0.5, 0.5, 0.5, 0.5],
-            "wind_direction": 180,
-            "foam_threshold": 0.1,
-            "wave_speed": 6,
-            "boat_buoyancy": 0,
-            "wave_force": 1.5,
-            "max_influence_depth": 5
+        "ocean": {
+            "waves": {
+                "fft": {
+                    "sea_state": 2,
+                    "wind_directionality": [0.5, 0.5, 0.5, 0.5],
+                    "wind_tighten": [0.5, 0.5, 0.5, 0.5],
+                    "wind_direction": 180,
+                    "foam_threshold": 0.1,
+                    "boat_buoyancy": 0,
+                    "wave_force": 1.5,
+                    "max_influence_depth": 5
+                }
+            }
         },
     }
+
+``{"calm": {}}`` instead of ``{"fft": {...}}`` gives calm water, the same as leaving ``waves``
+out.
 
 Every FFT wave setting can be given in the scenario. The settings that take one value per cascade
 (``wind_directionality``, ``wind_tighten``, ``long_wave_cutoff``, ``short_wave_cutoff``,
 ``choppiness``, ``amplitude``, ``patch_length``) take a list of four values, or one number to
-use for all four cascades. An unknown setting raises a ``HoloOceanException``.
+use for all four cascades. An unknown setting or an invalid value raises a
+``HoloOceanException``, and nothing is sent.
 
 ``sea_state`` sets the wind speed from a table (see `Sea State values`_), so a ``wind_speed``
 given with it replaces the sea state's wind speed.
@@ -80,28 +87,32 @@ Every setting is described in the :ref:`FFT Wave API<fft-wave-api>`.
 During a Simulation
 ^^^^^^^^^^^^^^^^^^^
 
-``env.fftwaves.set_parameters()`` takes the same settings as the scenario:
+``env.ocean.waves.set_parameters()`` takes the same settings as the scenario:
 
 .. code-block:: Python
 
-    env.fftwaves.set_parameters({"sea_state": 6})
+    env.ocean.waves.set_parameters({"sea_state": 6})
 
-    env.fftwaves.set_parameters({
+    env.ocean.waves.set_parameters({
         "wind_speed": 4,
         "wind_direction": 180,
         "wind_directionality": [1, 1, 1, 1],
         "wind_tighten": 0,
     })
 
+These changes need FFT waves in the scenario; without them they raise a ``HoloOceanException``.
+
 While you are able to change every parameter regarding FFT waves, the best ones to change are ``sea_state`` or ``wind_speed``, ``wind_direction``, ``wind_directionality`` and ``wind_tighten``, as they have the most influence while retaining realism.
 
 .. note::
-   ``env.fftwaves.fft_sea_state()``, ``fft_wave_scalars()``, ``fft_wave_cascades()`` and the
-   single-setting setters (``set_wind_speed()`` and so on) still work but are deprecated: use
-   ``set_parameters()``. ``fft_wave_scalars()`` and ``fft_wave_cascades()`` take the engine's
-   names (``WindSpeed``); ``set_parameters()`` takes the snake_case names (``wind_speed``).
-   ``set_sea_state()`` has been removed, because it used its own sea state table; use
-   ``set_parameters({"sea_state": n})``.
+   ``env.fftwaves`` and its ``fft_sea_state()``, ``fft_wave_scalars()``, ``fft_wave_cascades()``
+   and single-setting setters (``set_wind_speed()`` and so on) still work but are deprecated:
+   use ``env.ocean.waves.set_parameters()``. ``fft_wave_scalars()`` and ``fft_wave_cascades()``
+   take the engine's names (``WindSpeed``); ``set_parameters()`` takes the snake_case names
+   (``wind_speed``). ``env.fftwaves.set_sea_state()`` has been removed, because it used its own
+   sea state table; use ``env.ocean.waves.set_parameters({"sea_state": n})``. The top-level
+   ``fft_waves`` scenario key still works but is deprecated: use
+   ``"ocean": {"waves": {"fft": {...}}}``. Setting the waves both ways is an error.
 
 .. _default-wave-values:
 Default Values
@@ -158,7 +169,7 @@ Without this config option, the buoyancy will default to the mesh based system c
 
 .. code-block:: Python
 
-    "fft_waves": {"sea_state": 4},
+    "ocean": {"waves": {"fft": {"sea_state": 4}}},
     "buoyancy": 0,
     
 **Bounding Box Buoyancy (``0``)**

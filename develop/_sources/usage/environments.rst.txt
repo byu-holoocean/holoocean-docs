@@ -44,6 +44,46 @@ If using a custom scenario without a ``.json`` file, the scenario object is pass
 
 For a full list of inputs to ``holoocean.make()``, see the :ref:`API documentation<holoocean-api-index>`.
 
+.. _`ocean-block`:
+
+The Ocean Block
+===============
+
+A scenario's ocean conditions go in one ``"ocean"`` block. Each phenomenon keeps the world's
+default, given below, when its key is absent.
+
+.. code-block:: python
+
+    scenario = {
+      "name": "{Scenario Name}",
+      "world": "{world it is associated with}",
+      "agents": ["array of agent objects"],
+      "ocean": {
+        "tide": {"height": 1.0},
+        "waves": {"fft": {"sea_state": 3}}
+      }
+    }
+
+* ``tide``: the water level. Default: the world's water level. See
+  :doc:`tides <../env_appearance/tides/tide>`.
+* ``waves``: exactly one wave model, ``"calm"`` or ``"fft"``, with that model's settings as its
+  value. Default: calm water. See :ref:`waves <wave-controller>`.
+
+Any other key in the block is an error. At runtime each phenomenon's controller is on
+``env.ocean`` under the same name, such as ``env.ocean.tide``.
+
+Weather is appearance rather than ocean state, so it keeps its own top-level ``"weather"`` key.
+
+.. note::
+
+   These older forms still work, with a deprecation warning. Setting the same phenomenon both
+   ways is an error.
+
+   - The top-level ``"tide"`` and ``"tide_cycle"`` keys, and ``env.tides``. Use ``ocean.tide``
+     and ``env.ocean.tide``.
+   - The top-level ``"fft_waves"`` key, and ``env.fftwaves``. Use ``ocean.waves`` and
+     ``env.ocean.waves``.
+
 .. _`step`:
 
 Act, Tick, and Step

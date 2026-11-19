@@ -81,6 +81,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.draw_line"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.draw_line()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.draw_point"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.draw_point()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.enable_world_collisions"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.enable_world_collisions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.fftwaves"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.fftwaves</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.get_joint_constraints"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.get_joint_constraints()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.get_reward_terminal"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.get_reward_terminal()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.info"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.info()</span></code></a></li>
@@ -109,58 +110,74 @@
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tick"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.tick()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.tide()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide_cycle"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.tide_cycle</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tides"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.tides</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_off_flashlight"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.turn_off_flashlight()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_on_flashlight"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.turn_on_flashlight()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_color"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.water_color()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_fog"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.water_fog()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#fft-wave-control-methods">FFT Wave Control Methods</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController"><code class="docutils literal notranslate"><span class="pre">FFTWaveController</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.fft_sea_state()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.fft_wave_cascades()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.fft_wave_scalars()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.load_config"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.load_config()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_boat_buoyancy"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_boat_buoyancy()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_foam_threshold"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_foam_threshold()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_generate_new_mesh"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_generate_new_mesh()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_gravity"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_gravity()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_max_influence_depth"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_max_influence_depth()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_parameters()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wave_force"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_wave_force()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_direction"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_wind_direction()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_directionality"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_wind_directionality()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_wind_speed()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_tighten"><code class="docutils literal notranslate"><span class="pre">FFTWaveController.set_wind_tighten()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ocean-control-methods">Ocean Control Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController"><code class="docutils literal notranslate"><span class="pre">OceanController</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.tide"><code class="docutils literal notranslate"><span class="pre">OceanController.tide</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.waves"><code class="docutils literal notranslate"><span class="pre">OceanController.waves</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.load_config"><code class="docutils literal notranslate"><span class="pre">OceanController.load_config()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController"><code class="docutils literal notranslate"><span class="pre">WaveController</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.fft"><code class="docutils literal notranslate"><span class="pre">WaveController.fft</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.load_config"><code class="docutils literal notranslate"><span class="pre">WaveController.load_config()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.model"><code class="docutils literal notranslate"><span class="pre">WaveController.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.set_parameters"><code class="docutils literal notranslate"><span class="pre">WaveController.set_parameters()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#fft-wave-model">FFT Wave Model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.fft_sea_state()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.fft_wave_cascades()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.fft_wave_scalars()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_boat_buoyancy"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_boat_buoyancy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_foam_threshold"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_foam_threshold()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_generate_new_mesh"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_generate_new_mesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_gravity"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_gravity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_max_influence_depth"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_max_influence_depth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_parameters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wave_force"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_wave_force()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_direction"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_wind_direction()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_directionality"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_wind_directionality()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_wind_speed()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_tighten"><code class="docutils literal notranslate"><span class="pre">FFTWaveModel.set_wind_tighten()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#tide-control-methods">Tide Control Methods</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.tides.TideController"><code class="docutils literal notranslate"><span class="pre">TideController</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.active"><code class="docutils literal notranslate"><span class="pre">TideController.active</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.amplitude"><code class="docutils literal notranslate"><span class="pre">TideController.amplitude</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.base_water_level"><code class="docutils literal notranslate"><span class="pre">TideController.base_water_level</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_cycle_height"><code class="docutils literal notranslate"><span class="pre">TideController.get_cycle_height()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_target_level"><code class="docutils literal notranslate"><span class="pre">TideController.get_target_level()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_water_level"><code class="docutils literal notranslate"><span class="pre">TideController.get_water_level()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.height"><code class="docutils literal notranslate"><span class="pre">TideController.height</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.load_config"><code class="docutils literal notranslate"><span class="pre">TideController.load_config()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.max_rate"><code class="docutils literal notranslate"><span class="pre">TideController.max_rate</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.offset"><code class="docutils literal notranslate"><span class="pre">TideController.offset</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.parameters"><code class="docutils literal notranslate"><span class="pre">TideController.parameters</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.period"><code class="docutils literal notranslate"><span class="pre">TideController.period</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.period_sec"><code class="docutils literal notranslate"><span class="pre">TideController.period_sec</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_active"><code class="docutils literal notranslate"><span class="pre">TideController.set_active()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_amplitude"><code class="docutils literal notranslate"><span class="pre">TideController.set_amplitude()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_frequency"><code class="docutils literal notranslate"><span class="pre">TideController.set_frequency()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_max_rate"><code class="docutils literal notranslate"><span class="pre">TideController.set_max_rate()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters"><code class="docutils literal notranslate"><span class="pre">TideController.set_parameters()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_period"><code class="docutils literal notranslate"><span class="pre">TideController.set_period()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_period_sec"><code class="docutils literal notranslate"><span class="pre">TideController.set_period_sec()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide_cycle"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide_cycle()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide_type"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide_type()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController"><code class="docutils literal notranslate"><span class="pre">TideController</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.active"><code class="docutils literal notranslate"><span class="pre">TideController.active</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.amplitude"><code class="docutils literal notranslate"><span class="pre">TideController.amplitude</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.base_water_level"><code class="docutils literal notranslate"><span class="pre">TideController.base_water_level</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height"><code class="docutils literal notranslate"><span class="pre">TideController.get_cycle_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level"><code class="docutils literal notranslate"><span class="pre">TideController.get_target_level()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_water_level"><code class="docutils literal notranslate"><span class="pre">TideController.get_water_level()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height"><code class="docutils literal notranslate"><span class="pre">TideController.height</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.load_config"><code class="docutils literal notranslate"><span class="pre">TideController.load_config()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.max_rate"><code class="docutils literal notranslate"><span class="pre">TideController.max_rate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.offset"><code class="docutils literal notranslate"><span class="pre">TideController.offset</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.parameters"><code class="docutils literal notranslate"><span class="pre">TideController.parameters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.period"><code class="docutils literal notranslate"><span class="pre">TideController.period</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.period_sec"><code class="docutils literal notranslate"><span class="pre">TideController.period_sec</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_active"><code class="docutils literal notranslate"><span class="pre">TideController.set_active()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_amplitude"><code class="docutils literal notranslate"><span class="pre">TideController.set_amplitude()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_frequency"><code class="docutils literal notranslate"><span class="pre">TideController.set_frequency()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_max_rate"><code class="docutils literal notranslate"><span class="pre">TideController.set_max_rate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters"><code class="docutils literal notranslate"><span class="pre">TideController.set_parameters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period"><code class="docutils literal notranslate"><span class="pre">TideController.set_period()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period_sec"><code class="docutils literal notranslate"><span class="pre">TideController.set_period_sec()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_cycle"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide_cycle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_type"><code class="docutils literal notranslate"><span class="pre">TideController.set_tide_type()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -359,7 +376,7 @@ turned on. If an integer, will set to that value. Defaults to true.</p></li>
 <td><p>Ticks the environment once.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide" title="holoocean.environments.HoloOceanEnvironment.tide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tide</span></code></a>(adjustment[, absolute, choice, instant])</p></td>
-<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code> instead.</p></td>
+<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code> instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_off_flashlight" title="holoocean.environments.HoloOceanEnvironment.turn_off_flashlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">turn_off_flashlight</span></code></a>(agent_tag, flashlight_name)</p></td>
 <td><p>Turns off the vehicle's flashlight.</p></td>
@@ -390,14 +407,20 @@ turned on. If an integer, will set to that value. Defaults to true.</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.beacons_status" title="holoocean.environments.HoloOceanEnvironment.beacons_status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">beacons_status</span></code></a></p></td>
 <td><p>Gets all status of AcousticBeaconSensor in the environment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.modems" title="holoocean.environments.HoloOceanEnvironment.modems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modems</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.fftwaves" title="holoocean.environments.HoloOceanEnvironment.fftwaves"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fftwaves</span></code></a></p></td>
+<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code> instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.modems" title="holoocean.environments.HoloOceanEnvironment.modems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modems</span></code></a></p></td>
 <td><p>Gets all instances of OpticalModemSensor in the environment.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.modems_id" title="holoocean.environments.HoloOceanEnvironment.modems_id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modems_id</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.modems_id" title="holoocean.environments.HoloOceanEnvironment.modems_id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modems_id</span></code></a></p></td>
 <td><p>Gets all ids of OpticalModemSensor in the environment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide_cycle" title="holoocean.environments.HoloOceanEnvironment.tide_cycle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tide_cycle</span></code></a></p></td>
-<td><p>Deprecated alias for <code class="xref py py-attr docutils literal notranslate"><span class="pre">tides</span></code>, kept for backwards compatibility with the pre-revamp tide system, which exposed the <code class="docutils literal notranslate"><span class="pre">TideController</span></code> under this name.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide_cycle" title="holoocean.environments.HoloOceanEnvironment.tide_cycle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tide_cycle</span></code></a></p></td>
+<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tides" title="holoocean.environments.HoloOceanEnvironment.tides"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tides</span></code></a></p></td>
+<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code> instead.</p></td>
 </tr>
 </tbody>
 </table>
@@ -642,6 +665,12 @@ even if num_points is even.</p>
 <dd class="field-odd"><p><strong>enable_collision</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">boolean</span></code>) – If world collisions should be enabled (All worlds are true by default)</p>
 </dd>
 </dl>
+</dd></dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.fftwaves">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fftwaves</span></span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.fftwaves" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code> instead. The FFT wave model,
+<a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel" title="holoocean.ocean.fft_wave_model.FFTWaveModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FFTWaveModel</span></code></a>.</p>
 </dd></dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.get_joint_constraints">
@@ -1036,7 +1065,7 @@ terminal sensors. Reward and terminals can also be gotten through <a class="refe
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.tide">
 <span class="sig-name descname"><span class="pre">tide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adjustment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">choice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.tide" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.tides.set_parameters()</span></code> instead.</p>
+<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code> instead.</p>
 <p>Changes the water level or configures dynamic tide cycling.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1055,8 +1084,14 @@ water state discard it and restart calm at the new level.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.tide_cycle">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tide_cycle</span></span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.tide_cycle" title="Link to this definition"></a></dt>
-<dd><p>Deprecated alias for <code class="xref py py-attr docutils literal notranslate"><span class="pre">tides</span></code>, kept for backwards compatibility with the
-pre-revamp tide system, which exposed the <code class="docutils literal notranslate"><span class="pre">TideController</span></code> under this name.</p>
+<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code> instead. The tide controller, under the name the
+pre-revamp tide system used.</p>
+</dd></dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.tides">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tides</span></span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.tides" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code> instead. The tide controller,
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a>.</p>
 </dd></dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.turn_off_flashlight">
@@ -1124,17 +1159,170 @@ pre-revamp tide system, which exposed the <code class="docutils literal notransl
 :type color_B: <code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code></p>
 </dd></dl>
 </dd></dl>
-<section id="fft-wave-control-methods">
-<span id="fft-wave-api"></span><h2>FFT Wave Control Methods<a class="headerlink" href="#fft-wave-control-methods" title="Link to this heading"></a></h2>
-<p>For these methods you will call them using env.fftwaves.”Command”. See
-<a class="reference internal" href="../env_appearance/waves/waves.html"><span class="doc">FFT Wave Controller</span></a> for usage and scenario configuration.</p>
+<section id="ocean-control-methods">
+<span id="ocean-api"></span><h2>Ocean Control Methods<a class="headerlink" href="#ocean-control-methods" title="Link to this heading"></a></h2>
+<p>The ocean’s controllers are on <code class="docutils literal notranslate"><span class="pre">env.ocean</span></code>. See <a class="reference internal" href="../usage/environments.html#ocean-block"><span class="std std-ref">the ocean block</span></a> for the
+scenario’s <code class="docutils literal notranslate"><span class="pre">ocean</span></code> block.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.fftwaves.</span></span><span class="sig-name descname"><span class="pre">FFTWaveController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController" title="Link to this definition"></a></dt>
-<dd><p>Controls the FFT ocean’s waves.</p>
-<p>The scenario’s <code class="docutils literal notranslate"><span class="pre">fft_waves</span></code> block is applied with <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.load_config" title="holoocean.ocean.fftwaves.FFTWaveController.load_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_config()</span></code></a>, and the waves are
-changed while the simulation runs with <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>. Both take a dictionary of
-the settings below. <a class="reference internal" href="../env_appearance/waves/waves.html#default-wave-values"><span class="std std-ref">Default Values</span></a></p>
+<dt class="sig sig-object py" id="holoocean.ocean.ocean_controller.OceanController">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.ocean_controller.</span></span><span class="sig-name descname"><span class="pre">OceanController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.ocean_controller.OceanController" title="Link to this definition"></a></dt>
+<dd><p>Holds one controller per ocean phenomenon and routes the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean</span></code> block to
+them. It doesn’t read the settings itself: each controller checks its own part of the
+block and maps its own deprecated top-level scenario keys.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
+    <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A phenomenon whose key is absent keeps the level’s default: the level’s water level and
+calm water.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client</strong> – The HoloOcean client the controllers send commands through.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="holoocean.ocean.ocean_controller.OceanController.tide">
+<span class="sig-name descname"><span class="pre">tide</span></span><a class="headerlink" href="#holoocean.ocean.ocean_controller.OceanController.tide" title="Link to this definition"></a></dt>
+<dd><p>The water level.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="holoocean.ocean.ocean_controller.OceanController.waves">
+<span class="sig-name descname"><span class="pre">waves</span></span><a class="headerlink" href="#holoocean.ocean.ocean_controller.OceanController.waves" title="Link to this definition"></a></dt>
+<dd><p>The waves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController" title="holoocean.ocean.wave_controller.WaveController"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveController</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+<p><strong>Methods:</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.load_config" title="holoocean.ocean.ocean_controller.OceanController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(scenario)</p></td>
+<td><p>Applies the scenario's <code class="docutils literal notranslate"><span class="pre">ocean</span></code> block, and the deprecated top-level keys that set the same phenomena.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.ocean_controller.OceanController.load_config">
+<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.ocean_controller.OceanController.load_config" title="Link to this definition"></a></dt>
+<dd><p>Applies the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean</span></code> block, and the deprecated top-level keys that set
+the same phenomena.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scenario</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The whole scenario. Its <code class="docutils literal notranslate"><span class="pre">ocean</span></code> key is optional.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For an unknown key in <code class="docutils literal notranslate"><span class="pre">ocean</span></code>, a phenomenon set both in
+    <code class="docutils literal notranslate"><span class="pre">ocean</span></code> and with a deprecated top-level key, or an invalid setting.</p>
+</dd>
+</dl>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="holoocean.ocean.wave_controller.WaveController">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.wave_controller.</span></span><span class="sig-name descname"><span class="pre">WaveController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.wave_controller.WaveController" title="Link to this definition"></a></dt>
+<dd><p>Picks the scenario’s wave model and passes wave settings to it.</p>
+<p>The scenario’s waves are keyed by the model’s name, with that model’s settings as the
+value: <code class="docutils literal notranslate"><span class="pre">{"fft":</span> <span class="pre">{"sea_state":</span> <span class="pre">3}}</span></code> or <code class="docutils literal notranslate"><span class="pre">{"calm":</span> <span class="pre">{}}</span></code>. Exactly one model is chosen; no
+waves, or an empty dictionary, means calm water.</p>
+<p>Models:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calm</span></code>: A flat surface at the water level. Takes no settings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fft</span></code>: The FFT ocean, <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel" title="holoocean.ocean.fft_wave_model.FFTWaveModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FFTWaveModel</span></code></a>; see it for the
+settings.</p></li>
+</ul>
+<p>The engine starts with calm water.</p>
+<p>Each model has <code class="docutils literal notranslate"><span class="pre">commands</span></code>, which checks settings and returns the commands that apply
+them, and <code class="docutils literal notranslate"><span class="pre">reset</span></code>. The controller spawns the FFT ocean itself when FFT waves are chosen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client</strong> – The HoloOcean client to send commands through.</p>
+</dd>
+</dl>
+<p><strong>Attributes:</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.fft" title="holoocean.ocean.wave_controller.WaveController.fft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft</span></code></a></p></td>
+<td><p>The FFT wave model, <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel" title="holoocean.ocean.fft_wave_model.FFTWaveModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FFTWaveModel</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.model" title="holoocean.ocean.wave_controller.WaveController.model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model</span></code></a></p></td>
+<td><p>The name of the active wave model.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Methods:</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.load_config" title="holoocean.ocean.wave_controller.WaveController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
+<td><p>Chooses the scenario's wave model and applies its settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.set_parameters" title="holoocean.ocean.wave_controller.WaveController.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters)</p></td>
+<td><p>Changes the active wave model's settings.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py property">
+<dt class="sig sig-object py" id="holoocean.ocean.wave_controller.WaveController.fft">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fft</span></span><a class="headerlink" href="#holoocean.ocean.wave_controller.WaveController.fft" title="Link to this definition"></a></dt>
+<dd><p>The FFT wave model, <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel" title="holoocean.ocean.fft_wave_model.FFTWaveModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">FFTWaveModel</span></code></a>.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.wave_controller.WaveController.load_config">
+<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.wave_controller.WaveController.load_config" title="Link to this definition"></a></dt>
+<dd><p>Chooses the scenario’s wave model and applies its settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The scenario’s waves: one model name with that model’s
+settings as the value. An empty dictionary means calm water.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – If <code class="docutils literal notranslate"><span class="pre">config</span></code> doesn’t name exactly one known model, or for an
+    invalid setting of that model.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="holoocean.ocean.wave_controller.WaveController.model">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#holoocean.ocean.wave_controller.WaveController.model" title="Link to this definition"></a></dt>
+<dd><p>The name of the active wave model.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.wave_controller.WaveController.set_parameters">
+<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.wave_controller.WaveController.set_parameters" title="Link to this definition"></a></dt>
+<dd><p>Changes the active wave model’s settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameters</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – Settings of the active model.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For a setting the active model doesn’t take, or an invalid
+    value. Nothing is sent if any setting is invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+</dd></dl>
+</section>
+<section id="fft-wave-model">
+<span id="fft-wave-api"></span><h2>FFT Wave Model<a class="headerlink" href="#fft-wave-model" title="Link to this heading"></a></h2>
+<p>The FFT wave model’s settings, which <code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters()</span></code> passes on when the
+scenario’s waves are FFT waves. See <a class="reference internal" href="../env_appearance/waves/waves.html"><span class="doc">FFT Waves</span></a> for usage and scenario
+configuration.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.fft_wave_model.</span></span><span class="sig-name descname"><span class="pre">FFTWaveModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_active</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel" title="Link to this definition"></a></dt>
+<dd><p>The FFT wave model: deep-water ocean waves generated a la Tessendorf.</p>
+<p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController" title="holoocean.ocean.wave_controller.WaveController"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveController</span></code></a> spawns it when the scenario chooses FFT
+waves, and the waves are changed while the simulation runs with <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>.
+Both take a dictionary of the settings below.
+<a class="reference internal" href="../env_appearance/waves/waves.html#default-wave-values"><span class="std std-ref">Default Values</span></a></p>
 <p>One value each:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">sea_state</span></code>: An integer from 0 to 9 that sets the wind speed from the WMO sea state
@@ -1175,62 +1363,69 @@ increasing reduces them.</p></li>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The older methods still work but are deprecated: the single-setting setters
-(<a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed" title="holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_wind_speed()</span></code></a> and so on) and <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state" title="holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_sea_state()</span></code></a>,
-<a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars" title="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code></a> and <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades" title="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code></a>.</p>
+(<a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_wind_speed()</span></code></a> and so on) and <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_sea_state()</span></code></a>,
+<a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code></a> and <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code></a>.</p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> – The HoloOcean client to send commands through.</p></li>
+<li><p><strong>is_active</strong> (<em>callable</em>) – Returns whether FFT waves are the active wave model, so
+<a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> only sends while they are. None, the default, for a model
+used on its own, which is always active.</p></li>
+</ul>
+</dd>
+</dl>
 <p><strong>Methods:</strong></p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state" title="holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_sea_state</span></code></a>(state)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_sea_state</span></code></a>(state)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"sea_state":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades" title="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_wave_cascades</span></code></a>(wave_config)</p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings' snake_case names (<code class="docutils literal notranslate"><span class="pre">{"wind_tighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindTighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code>).</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_wave_cascades</span></code></a>(wave_config)</p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings' snake_case names (<code class="docutils literal notranslate"><span class="pre">{"wind_tighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindTighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars" title="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_wave_scalars</span></code></a>(wave_config)</p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings' snake_case names (<code class="docutils literal notranslate"><span class="pre">{"wind_speed":</span> <span class="pre">4}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindSpeed":</span> <span class="pre">4}</span></code>).</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars" title="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fft_wave_scalars</span></code></a>(wave_config)</p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings' snake_case names (<code class="docutils literal notranslate"><span class="pre">{"wind_speed":</span> <span class="pre">4}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindSpeed":</span> <span class="pre">4}</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.load_config" title="holoocean.ocean.fftwaves.FFTWaveController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
-<td><p>Applies the scenario's FFT wave settings.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_boat_buoyancy" title="holoocean.ocean.fftwaves.FFTWaveController.set_boat_buoyancy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_boat_buoyancy</span></code></a>(boat_buoyancy)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_boat_buoyancy" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_boat_buoyancy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_boat_buoyancy</span></code></a>(boat_buoyancy)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"boat_buoyancy":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_foam_threshold" title="holoocean.ocean.fftwaves.FFTWaveController.set_foam_threshold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_foam_threshold</span></code></a>(foam_threshold)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_foam_threshold" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_foam_threshold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_foam_threshold</span></code></a>(foam_threshold)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"foam_threshold":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_generate_new_mesh" title="holoocean.ocean.fftwaves.FFTWaveController.set_generate_new_mesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_generate_new_mesh</span></code></a>(generate_new_mesh)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_generate_new_mesh" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_generate_new_mesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_generate_new_mesh</span></code></a>(generate_new_mesh)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"generate_new_mesh":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_gravity" title="holoocean.ocean.fftwaves.FFTWaveController.set_gravity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_gravity</span></code></a>(gravity)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_gravity" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_gravity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_gravity</span></code></a>(gravity)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wave_speed":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_max_influence_depth" title="holoocean.ocean.fftwaves.FFTWaveController.set_max_influence_depth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_max_influence_depth</span></code></a>(max_influence_depth)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_max_influence_depth" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_max_influence_depth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_max_influence_depth</span></code></a>(max_influence_depth)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"max_influence_depth":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters)</p></td>
-<td><p>Changes the FFT wave settings.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters)</p></td>
+<td><p>Changes the FFT wave settings while FFT waves are the active wave model.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wave_force" title="holoocean.ocean.fftwaves.FFTWaveController.set_wave_force"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wave_force</span></code></a>(wave_force)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wave_force" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wave_force"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wave_force</span></code></a>(wave_force)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wave_force":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_direction" title="holoocean.ocean.fftwaves.FFTWaveController.set_wind_direction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_direction</span></code></a>(wind_direction)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_direction" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_direction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_direction</span></code></a>(wind_direction)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_direction":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_directionality" title="holoocean.ocean.fftwaves.FFTWaveController.set_wind_directionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_directionality</span></code></a>(wind_directionality)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_directionality" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_directionality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_directionality</span></code></a>(wind_directionality)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_directionality":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed" title="holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_speed</span></code></a>(wind_speed)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_speed</span></code></a>(wind_speed)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_speed":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_tighten" title="holoocean.ocean.fftwaves.FFTWaveController.set_wind_tighten"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_tighten</span></code></a>(wind_tighten)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_tighten" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_tighten"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_wind_tighten</span></code></a>(wind_tighten)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_tighten":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
 </tbody>
 </table>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state">
-<span class="sig-name descname"><span class="pre">fft_sea_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state">
+<span class="sig-name descname"><span class="pre">fft_sea_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_sea_state" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"sea_state":</span> <span class="pre">...})</span></code> instead.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1239,9 +1434,9 @@ increasing reduces them.</p></li>
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades">
-<span class="sig-name descname"><span class="pre">fft_wave_cascades</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings’ snake_case
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades">
+<span class="sig-name descname"><span class="pre">fft_wave_cascades</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_cascades" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings’ snake_case
 names (<code class="docutils literal notranslate"><span class="pre">{"wind_tighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindTighten":</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]}</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1251,9 +1446,9 @@ names (<code class="docutils literal notranslate"><span class="pre">{"wind_tight
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars">
-<span class="sig-name descname"><span class="pre">fft_wave_scalars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="holoocean.ocean.fftwaves.FFTWaveController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings’ snake_case
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars">
+<span class="sig-name descname"><span class="pre">fft_wave_scalars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.fft_wave_scalars" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead, with the settings’ snake_case
 names (<code class="docutils literal notranslate"><span class="pre">{"wind_speed":</span> <span class="pre">4}</span></code> for <code class="docutils literal notranslate"><span class="pre">{"WindSpeed":</span> <span class="pre">4}</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1263,97 +1458,85 @@ names (<code class="docutils literal notranslate"><span class="pre">{"wind_speed
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.load_config">
-<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.load_config" title="Link to this definition"></a></dt>
-<dd><p>Applies the scenario’s FFT wave settings.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The scenario’s <code class="docutils literal notranslate"><span class="pre">fft_waves</span></code> block. Takes the settings listed
-in the class description.</p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For an unknown setting or an invalid value.</p>
-</dd>
-</dl>
-</dd></dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_boat_buoyancy">
-<span class="sig-name descname"><span class="pre">set_boat_buoyancy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">boat_buoyancy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_boat_buoyancy" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_boat_buoyancy">
+<span class="sig-name descname"><span class="pre">set_boat_buoyancy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">boat_buoyancy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_boat_buoyancy" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"boat_buoyancy":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_foam_threshold">
-<span class="sig-name descname"><span class="pre">set_foam_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">foam_threshold</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_foam_threshold" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_foam_threshold">
+<span class="sig-name descname"><span class="pre">set_foam_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">foam_threshold</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_foam_threshold" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"foam_threshold":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_generate_new_mesh">
-<span class="sig-name descname"><span class="pre">set_generate_new_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generate_new_mesh</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_generate_new_mesh" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_generate_new_mesh">
+<span class="sig-name descname"><span class="pre">set_generate_new_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generate_new_mesh</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_generate_new_mesh" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"generate_new_mesh":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_gravity">
-<span class="sig-name descname"><span class="pre">set_gravity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gravity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_gravity" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_gravity">
+<span class="sig-name descname"><span class="pre">set_gravity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gravity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_gravity" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wave_speed":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_max_influence_depth">
-<span class="sig-name descname"><span class="pre">set_max_influence_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_influence_depth</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_max_influence_depth" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_max_influence_depth">
+<span class="sig-name descname"><span class="pre">set_max_influence_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_influence_depth</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_max_influence_depth" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"max_influence_depth":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_parameters">
-<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_parameters" title="Link to this definition"></a></dt>
-<dd><p>Changes the FFT wave settings. Settings left out keep their values.</p>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters">
+<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_parameters" title="Link to this definition"></a></dt>
+<dd><p>Changes the FFT wave settings while FFT waves are the active wave model. Settings
+left out keep their values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>parameters</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – Any of the settings listed in the class description.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – If <code class="docutils literal notranslate"><span class="pre">parameters</span></code> isn’t a dictionary, or for an unknown setting
-    or an invalid value. Nothing is sent if any setting is invalid.</p>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – If FFT waves aren’t the active wave model, if <code class="docutils literal notranslate"><span class="pre">parameters</span></code>
+    isn’t a dictionary, or for an unknown setting or an invalid value. Nothing is
+    sent if so.</p>
 </dd>
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_wave_force">
-<span class="sig-name descname"><span class="pre">set_wave_force</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_force</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wave_force" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wave_force">
+<span class="sig-name descname"><span class="pre">set_wave_force</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave_force</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wave_force" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wave_force":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_wind_direction">
-<span class="sig-name descname"><span class="pre">set_wind_direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_direction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_direction" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_direction">
+<span class="sig-name descname"><span class="pre">set_wind_direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_direction</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_direction" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_direction":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_wind_directionality">
-<span class="sig-name descname"><span class="pre">set_wind_directionality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_directionality</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_directionality" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_directionality">
+<span class="sig-name descname"><span class="pre">set_wind_directionality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_directionality</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_directionality" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_directionality":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed">
-<span class="sig-name descname"><span class="pre">set_wind_speed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_speed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_speed" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed">
+<span class="sig-name descname"><span class="pre">set_wind_speed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_speed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_speed" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_speed":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.fftwaves.FFTWaveController.set_wind_tighten">
-<span class="sig-name descname"><span class="pre">set_wind_tighten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_tighten</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fftwaves.FFTWaveController.set_wind_tighten" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_tighten">
+<span class="sig-name descname"><span class="pre">set_wind_tighten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wind_tighten</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.fft_wave_model.FFTWaveModel.set_wind_tighten" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"wind_tighten":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 </dd></dl>
 </section>
 <section id="tide-control-methods">
 <span id="tide-api"></span><h2>Tide Control Methods<a class="headerlink" href="#tide-control-methods" title="Link to this heading"></a></h2>
-<p>For these methods you will call them using env.tides.”Command”. See
+<p>For these methods you will call them using env.ocean.tide.”Command”. See
 <a class="reference internal" href="../env_appearance/tides/tide.html"><span class="doc">Tide Controller</span></a> for usage and scenario configuration.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.tides.</span></span><span class="sig-name descname"><span class="pre">TideController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.tide_controller.</span></span><span class="sig-name descname"><span class="pre">TideController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController" title="Link to this definition"></a></dt>
 <dd><p>Controls the water level in a HoloOcean world: a static level, a sinusoidal tide cycle,
 or both.</p>
 <p>All tide measurements (height, amplitude) are in meters and the cycle period is in seconds
-of simulation time. The scenario’s <code class="docutils literal notranslate"><span class="pre">tide</span></code> block is applied with <a class="reference internal" href="#holoocean.ocean.tides.TideController.load_config" title="holoocean.ocean.tides.TideController.load_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_config()</span></code></a>, and
-the tide is changed while the simulation runs with <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>. Both take a
+of simulation time. The scenario’s <code class="docutils literal notranslate"><span class="pre">tide</span></code> block is applied with <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.load_config" title="holoocean.ocean.tide_controller.TideController.load_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_config()</span></code></a>, and
+the tide is changed while the simulation runs with <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>. Both take a
 dictionary of the settings below.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">height</span></code>: The water level in meters. A tide cycle oscillates around it.</p></li>
@@ -1371,41 +1554,41 @@ last sent to the engine. Each tick it moves the sent level toward the target, by
 <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> meters per second if a maximum rate is set.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The older ways to set the tide still work but are deprecated: <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide" title="holoocean.ocean.tides.TideController.set_tide"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_tide()</span></code></a>,
-<a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide_cycle" title="holoocean.ocean.tides.TideController.set_tide_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_tide_cycle()</span></code></a> and the single-setting setters (<a class="reference internal" href="#holoocean.ocean.tides.TideController.set_amplitude" title="holoocean.ocean.tides.TideController.set_amplitude"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_amplitude()</span></code></a>,
-<a class="reference internal" href="#holoocean.ocean.tides.TideController.set_period" title="holoocean.ocean.tides.TideController.set_period"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_period()</span></code></a> and so on); assigning <a class="reference internal" href="#holoocean.ocean.tides.TideController.amplitude" title="holoocean.ocean.tides.TideController.amplitude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">amplitude</span></code></a>, <a class="reference internal" href="#holoocean.ocean.tides.TideController.active" title="holoocean.ocean.tides.TideController.active"><code class="xref py py-attr docutils literal notranslate"><span class="pre">active</span></code></a> or
-<a class="reference internal" href="#holoocean.ocean.tides.TideController.max_rate" title="holoocean.ocean.tides.TideController.max_rate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_rate</span></code></a>; reading <a class="reference internal" href="#holoocean.ocean.tides.TideController.base_water_level" title="holoocean.ocean.tides.TideController.base_water_level"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base_water_level</span></code></a> or <a class="reference internal" href="#holoocean.ocean.tides.TideController.offset" title="holoocean.ocean.tides.TideController.offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">offset</span></code></a>; a scenario
+<p>The older ways to set the tide still work but are deprecated: <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide" title="holoocean.ocean.tide_controller.TideController.set_tide"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_tide()</span></code></a>,
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_cycle" title="holoocean.ocean.tide_controller.TideController.set_tide_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_tide_cycle()</span></code></a> and the single-setting setters (<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_amplitude" title="holoocean.ocean.tide_controller.TideController.set_amplitude"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_amplitude()</span></code></a>,
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period" title="holoocean.ocean.tide_controller.TideController.set_period"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_period()</span></code></a> and so on); assigning <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.amplitude" title="holoocean.ocean.tide_controller.TideController.amplitude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">amplitude</span></code></a>, <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.active" title="holoocean.ocean.tide_controller.TideController.active"><code class="xref py py-attr docutils literal notranslate"><span class="pre">active</span></code></a> or
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.max_rate" title="holoocean.ocean.tide_controller.TideController.max_rate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_rate</span></code></a>; reading <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.base_water_level" title="holoocean.ocean.tide_controller.TideController.base_water_level"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base_water_level</span></code></a> or <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.offset" title="holoocean.ocean.tide_controller.TideController.offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">offset</span></code></a>; a scenario
 <code class="docutils literal notranslate"><span class="pre">tide</span></code> given as a number or a list; and the <code class="docutils literal notranslate"><span class="pre">period</span></code> (in ticks), <code class="docutils literal notranslate"><span class="pre">frequency</span></code> and
 <code class="docutils literal notranslate"><span class="pre">tide_type</span></code> settings.</p>
 </div>
 <p><strong>Attributes:</strong></p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.active" title="holoocean.ocean.tides.TideController.active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">active</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.active" title="holoocean.ocean.tide_controller.TideController.active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">active</span></code></a></p></td>
 <td><p>Whether the tide cycle runs.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.amplitude" title="holoocean.ocean.tides.TideController.amplitude"><code class="xref py py-obj docutils literal notranslate"><span class="pre">amplitude</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.amplitude" title="holoocean.ocean.tide_controller.TideController.amplitude"><code class="xref py py-obj docutils literal notranslate"><span class="pre">amplitude</span></code></a></p></td>
 <td><p>The tide cycle's amplitude in meters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.base_water_level" title="holoocean.ocean.tides.TideController.base_water_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base_water_level</span></code></a></p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.base_water_level" title="holoocean.ocean.tide_controller.TideController.base_water_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base_water_level</span></code></a></p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">height</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">height</span></code></a></p></td>
 <td><p>the water level the tide cycle oscillates around, with relative changes added.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.max_rate" title="holoocean.ocean.tides.TideController.max_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">max_rate</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.max_rate" title="holoocean.ocean.tide_controller.TideController.max_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">max_rate</span></code></a></p></td>
 <td><p>The fastest the water level may change, in meters per second, or None for no limit.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.offset" title="holoocean.ocean.tides.TideController.offset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">offset</span></code></a></p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.offset" title="holoocean.ocean.tide_controller.TideController.offset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">offset</span></code></a></p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.parameters" title="holoocean.ocean.tides.TideController.parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameters</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.parameters" title="holoocean.ocean.tide_controller.TideController.parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameters</span></code></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>, and <code class="docutils literal notranslate"><span class="pre">period_sec</span></code>, or <code class="docutils literal notranslate"><span class="pre">period</span></code> (in ticks) if the period was set in ticks.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.period" title="holoocean.ocean.tides.TideController.period"><code class="xref py py-obj docutils literal notranslate"><span class="pre">period</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.period" title="holoocean.ocean.tide_controller.TideController.period"><code class="xref py py-obj docutils literal notranslate"><span class="pre">period</span></code></a></p></td>
 <td><p>The tide cycle period in ticks.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.period_sec" title="holoocean.ocean.tides.TideController.period_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">period_sec</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.period_sec" title="holoocean.ocean.tide_controller.TideController.period_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">period_sec</span></code></a></p></td>
 <td><p>The tide cycle period in seconds of simulation time, or None if it was set in ticks and the ticks per second aren't known.</p></td>
 </tr>
 </tbody>
@@ -1413,84 +1596,84 @@ last sent to the engine. Each tick it moves the sent level toward the target, by
 <p><strong>Methods:</strong></p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_cycle_height" title="holoocean.ocean.tides.TideController.get_cycle_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_cycle_height</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height" title="holoocean.ocean.tide_controller.TideController.get_cycle_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_cycle_height</span></code></a>()</p></td>
 <td><p>Calculates the current cycle height in meters.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_target_level" title="holoocean.ocean.tides.TideController.get_target_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_target_level</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_target_level</span></code></a>()</p></td>
 <td><p>The water level the controller is moving toward, in meters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.get_water_level" title="holoocean.ocean.tides.TideController.get_water_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_water_level</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_water_level" title="holoocean.ocean.tide_controller.TideController.get_water_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_water_level</span></code></a>()</p></td>
 <td><p>The water level last sent to the engine, in meters.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.load_config" title="holoocean.ocean.tides.TideController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.load_config" title="holoocean.ocean.tide_controller.TideController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
 <td><p>Applies the scenario's tide.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_active" title="holoocean.ocean.tides.TideController.set_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_active</span></code></a>(active)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_active" title="holoocean.ocean.tide_controller.TideController.set_active"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_active</span></code></a>(active)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"active":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_amplitude" title="holoocean.ocean.tides.TideController.set_amplitude"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_amplitude</span></code></a>(amplitude)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_amplitude" title="holoocean.ocean.tide_controller.TideController.set_amplitude"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_amplitude</span></code></a>(amplitude)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"amplitude":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_frequency" title="holoocean.ocean.tides.TideController.set_frequency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_frequency</span></code></a>(frequency)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_frequency" title="holoocean.ocean.tide_controller.TideController.set_frequency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_frequency</span></code></a>(frequency)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_max_rate" title="holoocean.ocean.tides.TideController.set_max_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_max_rate</span></code></a>(max_rate)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_max_rate" title="holoocean.ocean.tide_controller.TideController.set_max_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_max_rate</span></code></a>(max_rate)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"max_rate":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters[, instant])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters[, instant])</p></td>
 <td><p>Changes the tide while the simulation runs.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_period" title="holoocean.ocean.tides.TideController.set_period"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_period</span></code></a>(period)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period" title="holoocean.ocean.tide_controller.TideController.set_period"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_period</span></code></a>(period)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_period_sec" title="holoocean.ocean.tides.TideController.set_period_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_period_sec</span></code></a>(period_sec)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period_sec" title="holoocean.ocean.tide_controller.TideController.set_period_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_period_sec</span></code></a>(period_sec)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide" title="holoocean.ocean.tides.TideController.set_tide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide</span></code></a>(tide_val[, absolute, choice, instant])</p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide" title="holoocean.ocean.tide_controller.TideController.set_tide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide</span></code></a>(tide_val[, absolute, choice, instant])</p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide_cycle" title="holoocean.ocean.tides.TideController.set_tide_cycle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide_cycle</span></code></a>(tide_cycle_val)</p></td>
-<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_cycle" title="holoocean.ocean.tide_controller.TideController.set_tide_cycle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide_cycle</span></code></a>(tide_cycle_val)</p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tides.TideController.set_tide_type" title="holoocean.ocean.tides.TideController.set_tide_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide_type</span></code></a>(tide_type)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_type" title="holoocean.ocean.tide_controller.TideController.set_tide_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_tide_type</span></code></a>(tide_type)</p></td>
 <td><p>Deprecated.</p></td>
 </tr>
 </tbody>
 </table>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.active">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">active</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.active" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.active">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">active</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.active" title="Link to this definition"></a></dt>
 <dd><p>Whether the tide cycle runs.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.amplitude">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">amplitude</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.amplitude" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.amplitude">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">amplitude</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.amplitude" title="Link to this definition"></a></dt>
 <dd><p>The tide cycle’s amplitude in meters.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.base_water_level">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">base_water_level</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.base_water_level" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead. The starting water level, 0 meters.</p>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.base_water_level">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">base_water_level</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.base_water_level" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead. The starting water level, 0 meters.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.get_cycle_height">
-<span class="sig-name descname"><span class="pre">get_cycle_height</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.get_cycle_height" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_cycle_height">
+<span class="sig-name descname"><span class="pre">get_cycle_height</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height" title="Link to this definition"></a></dt>
 <dd><p>Calculates the current cycle height in meters.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.get_target_level">
-<span class="sig-name descname"><span class="pre">get_target_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.get_target_level" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_target_level">
+<span class="sig-name descname"><span class="pre">get_target_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="Link to this definition"></a></dt>
 <dd><p>The water level the controller is moving toward, in meters.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.get_water_level">
-<span class="sig-name descname"><span class="pre">get_water_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.get_water_level" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_water_level">
+<span class="sig-name descname"><span class="pre">get_water_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_water_level" title="Link to this definition"></a></dt>
 <dd><p>The water level last sent to the engine, in meters. Differs from
-<a class="reference internal" href="#holoocean.ocean.tides.TideController.get_target_level" title="holoocean.ocean.tides.TideController.get_target_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_target_level()</span></code></a> while a change is being limited by <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>.</p>
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_target_level()</span></code></a> while a change is being limited by <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.height">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">height</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.height" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.height">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">height</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.height" title="Link to this definition"></a></dt>
 <dd><p>the water level the tide cycle oscillates around,
 with relative changes added. This is the setting, not the water level right now, which
 moves toward it over time while a cycle runs or <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> limits a change.</p>
@@ -1501,14 +1684,14 @@ moves toward it over time while a cycle runs or <code class="docutils literal no
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.load_config">
-<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.load_config" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.load_config">
+<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.load_config" title="Link to this definition"></a></dt>
 <dd><p>Applies the scenario’s tide. The scenario’s tide is the starting water level, so it
 is applied at once, regardless of <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The scenario’s <code class="docutils literal notranslate"><span class="pre">tide</span></code> block. Takes the settings listed in
-the class description.</p>
+<dd class="field-odd"><p><strong>config</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The scenario’s <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code> block. Takes the settings listed
+in the class description.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For an unknown setting or an invalid value.</p>
@@ -1516,23 +1699,23 @@ the class description.</p>
 </dl>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.max_rate">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">max_rate</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.max_rate" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.max_rate">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">max_rate</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.max_rate" title="Link to this definition"></a></dt>
 <dd><p>The fastest the water level may change, in meters per second, or None for no
 limit.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.offset">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.offset" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead. How far <a class="reference internal" href="#holoocean.ocean.tides.TideController.height" title="holoocean.ocean.tides.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> is from the
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.offset">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.offset" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> instead. How far <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> is from the
 starting water level, in meters.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.parameters">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parameters</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.parameters" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.parameters">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parameters</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.parameters" title="Link to this definition"></a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code>,
 <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>, and <code class="docutils literal notranslate"><span class="pre">period_sec</span></code>, or <code class="docutils literal notranslate"><span class="pre">period</span></code> (in ticks) if the period
-was set in ticks. Passing it to <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> restores these settings (with a
+was set in ticks. Passing it to <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> restores these settings (with a
 deprecation warning if it holds <code class="docutils literal notranslate"><span class="pre">period</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1541,40 +1724,40 @@ deprecation warning if it holds <code class="docutils literal notranslate"><span
 </dl>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.period">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">period</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.period" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.period">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">period</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.period" title="Link to this definition"></a></dt>
 <dd><p>The tide cycle period in ticks. If the period was set in seconds, it is converted with
 the current ticks per second.</p>
 </dd></dl>
 <dl class="py property">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.period_sec">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">period_sec</span></span><a class="headerlink" href="#holoocean.ocean.tides.TideController.period_sec" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.period_sec">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">period_sec</span></span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.period_sec" title="Link to this definition"></a></dt>
 <dd><p>The tide cycle period in seconds of simulation time, or None if it was set in ticks
 and the ticks per second aren’t known.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_active">
-<span class="sig-name descname"><span class="pre">set_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">active</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_active" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_active">
+<span class="sig-name descname"><span class="pre">set_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">active</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_active" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"active":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_amplitude">
-<span class="sig-name descname"><span class="pre">set_amplitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_amplitude" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_amplitude">
+<span class="sig-name descname"><span class="pre">set_amplitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_amplitude" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"amplitude":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_frequency">
-<span class="sig-name descname"><span class="pre">set_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_frequency" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_frequency">
+<span class="sig-name descname"><span class="pre">set_frequency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_frequency" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_max_rate">
-<span class="sig-name descname"><span class="pre">set_max_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_rate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_max_rate" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_max_rate">
+<span class="sig-name descname"><span class="pre">set_max_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_rate</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_max_rate" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"max_rate":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_parameters">
-<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_parameters" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_parameters">
+<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="Link to this definition"></a></dt>
 <dd><p>Changes the tide while the simulation runs. Settings left out keep their values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1592,19 +1775,19 @@ water state discard it and restart calm at the new level.</p></li>
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_period">
-<span class="sig-name descname"><span class="pre">set_period</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">period</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_period" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_period">
+<span class="sig-name descname"><span class="pre">set_period</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">period</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_period" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_period_sec">
-<span class="sig-name descname"><span class="pre">set_period_sec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">period_sec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_period_sec" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_period_sec">
+<span class="sig-name descname"><span class="pre">set_period_sec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">period_sec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_period_sec" title="Link to this definition"></a></dt>
 <dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">set_parameters({"period_sec":</span> <span class="pre">...})</span></code> instead.</p>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_tide">
-<span class="sig-name descname"><span class="pre">set_tide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">choice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_tide" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_tide">
+<span class="sig-name descname"><span class="pre">set_tide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_val</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">choice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_tide" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p>
 <p>Sets or offsets the water level, or configures the tide cycle.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1612,15 +1795,15 @@ water state discard it and restart calm at the new level.</p></li>
 <li><p><strong>tide_val</strong> – float (meters), list [height, absolute], or dict of settings.</p></li>
 <li><p><strong>absolute</strong> – 1 for absolute level (default), 0 for relative offset.</p></li>
 <li><p><strong>choice</strong> – Deprecated alias for <code class="docutils literal notranslate"><span class="pre">absolute</span></code>.</p></li>
-<li><p><strong>instant</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – As in <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>.</p></li>
+<li><p><strong>instant</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – As in <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a>.</p></li>
 </ul>
 </dd>
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_tide_cycle">
-<span class="sig-name descname"><span class="pre">set_tide_cycle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_cycle_val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_tide_cycle" title="Link to this definition"></a></dt>
-<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tides.TideController.set_parameters" title="holoocean.ocean.tides.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_tide_cycle">
+<span class="sig-name descname"><span class="pre">set_tide_cycle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_cycle_val</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_tide_cycle" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_parameters" title="holoocean.ocean.tide_controller.TideController.set_parameters"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_parameters()</span></code></a> instead.</p>
 <p>Configures the tide cycle without moving the water this tick; the next tick moves it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1629,8 +1812,8 @@ water state discard it and restart calm at the new level.</p></li>
 </dl>
 </dd></dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="holoocean.ocean.tides.TideController.set_tide_type">
-<span class="sig-name descname"><span class="pre">set_tide_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tides.TideController.set_tide_type" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.set_tide_type">
+<span class="sig-name descname"><span class="pre">set_tide_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tide_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.set_tide_type" title="Link to this definition"></a></dt>
 <dd><p>Deprecated. Only sinusoidal tides exist, so this does nothing.</p>
 </dd></dl>
 </dd></dl>

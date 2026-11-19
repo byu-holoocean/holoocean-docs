@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FFT Wave Controller &mdash; HoloOcean 2.4.0 documentation</title>
+  <title>FFT Waves &mdash; HoloOcean 2.4.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -67,7 +67,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../water_appearance/water_appearance.html">Water Appearance Commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../weather/weather.html">Weather Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../air_fog/air_fog.html">Air Fog Command</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">FFT Wave Controller</a><ul>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">FFT Waves</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#configuring-fft-waves">Configuring FFT Waves</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#worlds-without-fft-waves">Worlds Without FFT waves</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#buoyancy-configuration">Buoyancy Configuration</a></li>
@@ -115,7 +115,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../env_appearance.html">Environment Appearance</a></li>
-      <li class="breadcrumb-item active">FFT Wave Controller</li>
+      <li class="breadcrumb-item active">FFT Waves</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../_sources/env_appearance/waves/waves.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -125,8 +125,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="fft-wave-controller">
-<span id="wave-controller"></span><h1>FFT Wave Controller<a class="headerlink" href="#fft-wave-controller" title="Link to this heading"></a></h1>
+  <section id="fft-waves">
+<span id="wave-controller"></span><h1>FFT Waves<a class="headerlink" href="#fft-waves" title="Link to this heading"></a></h1>
 <p>HoloOcean worlds have FFT wave settings that can be configured, either with the scenario or real time with commands. The FFT waves will impact the buoyancy of the surface vessel and the movement of underwater vehicles while they are close to the surface.</p>
 <figure class="align-center" id="id1">
 <a class="reference internal image-reference" href="../../_images/ss1.gif"><img alt="Sea state 1 on pier harbor" src="../../_images/ss1.gif" style="width: 800px;" /></a>
@@ -148,50 +148,56 @@
 </figure>
 <section id="configuring-fft-waves">
 <h2>Configuring FFT Waves<a class="headerlink" href="#configuring-fft-waves" title="Link to this heading"></a></h2>
-<p>Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. If you want FFT waves in your world you must include the fft_waves config, otherwise they will not spawn.</p>
+<p>Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under <code class="docutils literal notranslate"><span class="pre">&quot;waves&quot;</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by the wave model: <code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code> for FFT waves. Without it the water is calm, and FFT waves don’t spawn.</p>
 <section id="in-a-scenario">
 <h3>In a Scenario<a class="headerlink" href="#in-a-scenario" title="Link to this heading"></a></h3>
 <p>To setup FFT waves in your config file, you can either define a sea state or define various wave parameters.</p>
 <p><strong>Sea State Config:</strong></p>
 <p>This config introduces FFT waves into the world which can then be modified with commands during simulation.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-<span class="s2">"name"</span><span class="p">:</span> <span class="s2">"waves"</span><span class="p">,</span>
-<span class="s2">"world"</span><span class="p">:</span> <span class="s2">"OpenWater"</span><span class="p">,</span>
-<span class="s2">"main_agent"</span><span class="p">:</span> <span class="s2">"sv0"</span><span class="p">,</span>
-<span class="s2">"fft_waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"waves"</span><span class="p">,</span>
+    <span class="s2">"world"</span><span class="p">:</span> <span class="s2">"OpenWater"</span><span class="p">,</span>
+    <span class="s2">"main_agent"</span><span class="p">:</span> <span class="s2">"sv0"</span><span class="p">,</span>
+    <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}},</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p><strong>Wave Parameters Config:</strong></p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"fft_waves"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-        <span class="s2">"wind_directionality"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
-        <span class="s2">"wind_tighten"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
-        <span class="s2">"wind_direction"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
-        <span class="s2">"foam_threshold"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-        <span class="s2">"wave_speed"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-        <span class="s2">"boat_buoyancy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s2">"wave_force"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
-        <span class="s2">"max_influence_depth"</span><span class="p">:</span> <span class="mi">5</span>
+    <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                <span class="s2">"wind_directionality"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+                <span class="s2">"wind_tighten"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span>
+                <span class="s2">"wind_direction"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
+                <span class="s2">"foam_threshold"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+                <span class="s2">"boat_buoyancy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="s2">"wave_force"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
+                <span class="s2">"max_influence_depth"</span><span class="p">:</span> <span class="mi">5</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
     <span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">{&quot;calm&quot;:</span> <span class="pre">{}}</span></code> instead of <code class="docutils literal notranslate"><span class="pre">{&quot;fft&quot;:</span> <span class="pre">{...}}</span></code> gives calm water, the same as leaving <code class="docutils literal notranslate"><span class="pre">waves</span></code>
+out.</p>
 <p>Every FFT wave setting can be given in the scenario. The settings that take one value per cascade
 (<code class="docutils literal notranslate"><span class="pre">wind_directionality</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_tighten</span></code>, <code class="docutils literal notranslate"><span class="pre">long_wave_cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">short_wave_cutoff</span></code>,
 <code class="docutils literal notranslate"><span class="pre">choppiness</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">patch_length</span></code>) take a list of four values, or one number to
-use for all four cascades. An unknown setting raises a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>.</p>
+use for all four cascades. An unknown setting or an invalid value raises a
+<code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and nothing is sent.</p>
 <p><code class="docutils literal notranslate"><span class="pre">sea_state</span></code> sets the wind speed from a table (see <a class="reference internal" href="#sea-state-values">Sea State values</a>), so a <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>
 given with it replaces the sea state’s wind speed.</p>
 <p>Every setting is described in the <a class="reference internal" href="../../holoocean/environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p>
 </section>
 <section id="during-a-simulation">
 <h3>During a Simulation<a class="headerlink" href="#during-a-simulation" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">env.fftwaves.set_parameters()</span></code> takes the same settings as the scenario:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters()</span></code> takes the same settings as the scenario:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
 
-<span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span>
     <span class="s2">"wind_speed"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
     <span class="s2">"wind_direction"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
     <span class="s2">"wind_directionality"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
@@ -199,15 +205,18 @@ given with it replaces the sea state’s wind speed.</p>
 <span class="p">})</span>
 </pre></div>
 </div>
+<p>These changes need FFT waves in the scenario; without them they raise a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>.</p>
 <p>While you are able to change every parameter regarding FFT waves, the best ones to change are <code class="docutils literal notranslate"><span class="pre">sea_state</span></code> or <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_direction</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_directionality</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_tighten</span></code>, as they have the most influence while retaining realism.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">env.fftwaves.fft_sea_state()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code> and the
-single-setting setters (<code class="docutils literal notranslate"><span class="pre">set_wind_speed()</span></code> and so on) still work but are deprecated: use
-<code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code>. <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code> and <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code> take the engine’s
-names (<code class="docutils literal notranslate"><span class="pre">WindSpeed</span></code>); <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> takes the snake_case names (<code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>).
-<code class="docutils literal notranslate"><span class="pre">set_sea_state()</span></code> has been removed, because it used its own sea state table; use
-<code class="docutils literal notranslate"><span class="pre">set_parameters({&quot;sea_state&quot;:</span> <span class="pre">n})</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.fftwaves</span></code> and its <code class="docutils literal notranslate"><span class="pre">fft_sea_state()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code>
+and single-setting setters (<code class="docutils literal notranslate"><span class="pre">set_wind_speed()</span></code> and so on) still work but are deprecated:
+use <code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters()</span></code>. <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code> and <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code>
+take the engine’s names (<code class="docutils literal notranslate"><span class="pre">WindSpeed</span></code>); <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> takes the snake_case names
+(<code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>). <code class="docutils literal notranslate"><span class="pre">env.fftwaves.set_sea_state()</span></code> has been removed, because it used its own
+sea state table; use <code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters({&quot;sea_state&quot;:</span> <span class="pre">n})</span></code>. The top-level
+<code class="docutils literal notranslate"><span class="pre">fft_waves</span></code> scenario key still works but is deprecated: use
+<code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;:</span> <span class="pre">{&quot;waves&quot;:</span> <span class="pre">{&quot;fft&quot;:</span> <span class="pre">{...}}}</span></code>. Setting the waves both ways is an error.</p>
 </div>
 </section>
 <section id="default-values">
@@ -263,7 +272,7 @@ without any of the wave visuals. To see FFT waves, update your worlds to version
 <h2>Buoyancy Configuration<a class="headerlink" href="#buoyancy-configuration" title="Link to this heading"></a></h2>
 <p>When using FFT waves, you may still want to use the old buoyancy system so that you can have the visuals of large FFT waves and calm water for underwater agents. This can be done by adding the buoyancy config.
 Without this config option, the buoyancy will default to the mesh based system compatible with FFT waves.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="s2">"fft_waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}}},</span>
 <span class="s2">"buoyancy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
 </pre></div>
 </div>
