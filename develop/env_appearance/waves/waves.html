@@ -178,29 +178,37 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>In addition to these parameters, you can also set the wind_speed parameter. However, there is no point in setting both wind_speed and sea_state as they both change the height of the waves.</p>
-<p>Parameter definitions can be found at <a class="reference internal" href="../../holoocean/environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a> under fft_wave_scalars and fft_wave_cascades.</p>
+<p>Every FFT wave setting can be given in the scenario. The settings that take one value per cascade
+(<code class="docutils literal notranslate"><span class="pre">wind_directionality</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_tighten</span></code>, <code class="docutils literal notranslate"><span class="pre">long_wave_cutoff</span></code>, <code class="docutils literal notranslate"><span class="pre">short_wave_cutoff</span></code>,
+<code class="docutils literal notranslate"><span class="pre">choppiness</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">patch_length</span></code>) take a list of four values, or one number to
+use for all four cascades. An unknown setting raises a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sea_state</span></code> sets the wind speed from a table (see <a class="reference internal" href="#sea-state-values">Sea State values</a>), so a <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>
+given with it replaces the sea state’s wind speed.</p>
+<p>Every setting is described in the <a class="reference internal" href="../../holoocean/environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p>
 </section>
-<section id="with-a-command">
-<h3>With a Command<a class="headerlink" href="#with-a-command" title="Link to this heading"></a></h3>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_sea_state</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<section id="during-a-simulation">
+<h3>During a Simulation<a class="headerlink" href="#during-a-simulation" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">env.fftwaves.set_parameters()</span></code> takes the same settings as the scenario:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
 
-<span class="n">fft_wave_scalers_config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"WindSpeed"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-    <span class="s2">"WaveSpeed"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-    <span class="s2">"WindDirection"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_wave_scalars</span><span class="p">(</span><span class="n">fft_wave_scalers_config</span><span class="p">)</span>
-
-<span class="n">fft_wave_cascades_config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"WindDirectionality"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
-    <span class="s2">"WindTighten"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-<span class="p">}</span>
-<span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">fft_wave_cascades</span><span class="p">(</span><span class="n">fft_wave_cascades_config</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">fftwaves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span>
+    <span class="s2">"wind_speed"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+    <span class="s2">"wind_direction"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
+    <span class="s2">"wind_directionality"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s2">"wind_tighten"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">})</span>
 </pre></div>
 </div>
-<p>There are a few basic FFT wave commands. env.fftwaves.fft_sea_state just sets the sea state from 0 - 9. env.fftwaves.fft_wave_scalars allows you to set various wave parameters that only take in one value. env.fftwaves.fft_wave_cascades allows to set the wave parameters with 4 values, one for each cascade. While you are able to change every parameter regarding FFT waves, the best ones to change are the ones available through the config as they have the most influence while retaining realism.
-You can see which parameters work with each command here: <a class="reference internal" href="../../holoocean/environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p>
+<p>While you are able to change every parameter regarding FFT waves, the best ones to change are <code class="docutils literal notranslate"><span class="pre">sea_state</span></code> or <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_direction</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_directionality</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_tighten</span></code>, as they have the most influence while retaining realism.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.fftwaves.fft_sea_state()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code> and the
+single-setting setters (<code class="docutils literal notranslate"><span class="pre">set_wind_speed()</span></code> and so on) still work but are deprecated: use
+<code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code>. <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code> and <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code> take the engine’s
+names (<code class="docutils literal notranslate"><span class="pre">WindSpeed</span></code>); <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> takes the snake_case names (<code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>).
+<code class="docutils literal notranslate"><span class="pre">set_sea_state()</span></code> has been removed, because it used its own sea state table; use
+<code class="docutils literal notranslate"><span class="pre">set_parameters({&quot;sea_state&quot;:</span> <span class="pre">n})</span></code>.</p>
+</div>
 </section>
 <section id="default-values">
 <span id="default-wave-values"></span><h3>Default Values<a class="headerlink" href="#default-values" title="Link to this heading"></a></h3>
@@ -230,13 +238,14 @@ You can see which parameters work with each command here: <a class="reference in
 </section>
 <section id="sea-state-values">
 <h3>Sea State values<a class="headerlink" href="#sea-state-values" title="Link to this heading"></a></h3>
-<p>Sea states are preset wind speed values that approximate the WMO sea state code</p>
+<p>Sea states are preset wind speeds, in m/s, that approximate the WMO sea state code</p>
 <ul class="simple">
-<li><p>SS1: 2</p></li>
-<li><p>SS2: 4</p></li>
+<li><p>SS0: 0</p></li>
+<li><p>SS1: 3</p></li>
+<li><p>SS2: 5</p></li>
 <li><p>SS3: 6</p></li>
 <li><p>SS4: 8</p></li>
-<li><p>SS5: 10</p></li>
+<li><p>SS5: 11</p></li>
 <li><p>SS6: 13</p></li>
 <li><p>SS7: 16</p></li>
 <li><p>SS8: 20</p></li>

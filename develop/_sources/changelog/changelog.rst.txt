@@ -19,6 +19,15 @@ Changes
 -------
 
 - Moved the tide and wave controllers into ``holoocean.ocean``; the old import paths still work
+- Changed the tide and FFT wave controllers to take their settings as one dictionary, the same in the scenario and at runtime with ``set_parameters()``. FFT settings use snake_case names, and per-cascade settings take a list of four values or one number. Unknown or invalid settings raise a ``HoloOceanException`` and change nothing (tide errors were ``ValueError``)
+- Added the tide controller's ``height`` and ``parameters``, which report its current settings
+- Deprecated, still working for one release: ``env.tide()``; the tide controller's ``set_tide``, ``set_tide_cycle`` and single-setting setters, assigning its ``amplitude``, ``active`` or ``max_rate``, and its ``base_water_level`` and ``offset``, replaced by ``height``; tides given as a number or a list; the tide's ``period`` (in ticks), ``frequency`` and ``tide_type`` settings; and the FFT controller's ``fft_sea_state``, ``fft_wave_scalars``, ``fft_wave_cascades`` and single-setting setters
+- Removed the FFT controller's ``set_sea_state()``, which used a different sea state table than the scenario's ``sea_state``; set ``sea_state`` with ``set_parameters()`` instead. Removed the tide controller's constructor arguments for its starting settings
+
+Bug Fixes
+---------
+
+- Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
 
 HoloOcean 2.4.0
 ===============

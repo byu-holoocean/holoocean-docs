@@ -11,11 +11,12 @@ Environments
 FFT Wave Control Methods
 ------------------------
 
-For these methods you will call them using env.fftwaves."Command":
+For these methods you will call them using env.fftwaves."Command". See
+:doc:`../env_appearance/waves/waves` for usage and scenario configuration.
 
-.. automethod:: holoocean.ocean.fftwaves.FFTWaveController.fft_sea_state
-.. automethod:: holoocean.ocean.fftwaves.FFTWaveController.fft_wave_scalars
-.. automethod:: holoocean.ocean.fftwaves.FFTWaveController.fft_wave_cascades
+.. autoclass:: holoocean.ocean.fftwaves.FFTWaveController
+   :members:
+   :exclude-members: reset
 
 .. _tide-api:
 

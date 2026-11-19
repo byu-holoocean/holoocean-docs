@@ -66,32 +66,42 @@ This config introduces FFT waves into the world which can then be modified with 
             "max_influence_depth": 5
         },
     }
-In addition to these parameters, you can also set the wind_speed parameter. However, there is no point in setting both wind_speed and sea_state as they both change the height of the waves.
 
-Parameter definitions can be found at :ref:`FFT Wave API<fft-wave-api>` under fft_wave_scalars and fft_wave_cascades.
+Every FFT wave setting can be given in the scenario. The settings that take one value per cascade
+(``wind_directionality``, ``wind_tighten``, ``long_wave_cutoff``, ``short_wave_cutoff``,
+``choppiness``, ``amplitude``, ``patch_length``) take a list of four values, or one number to
+use for all four cascades. An unknown setting raises a ``HoloOceanException``.
 
-With a Command
-^^^^^^^^^^^^^^
+``sea_state`` sets the wind speed from a table (see `Sea State values`_), so a ``wind_speed``
+given with it replaces the sea state's wind speed.
+
+Every setting is described in the :ref:`FFT Wave API<fft-wave-api>`.
+
+During a Simulation
+^^^^^^^^^^^^^^^^^^^
+
+``env.fftwaves.set_parameters()`` takes the same settings as the scenario:
 
 .. code-block:: Python
 
-    env.fftwaves.fft_sea_state(6)
+    env.fftwaves.set_parameters({"sea_state": 6})
 
-    fft_wave_scalers_config = {
-        "WindSpeed": 4,
-        "WaveSpeed": 3,
-        "WindDirection": 180,
-    }
-    env.fftwaves.fft_wave_scalars(fft_wave_scalers_config)
+    env.fftwaves.set_parameters({
+        "wind_speed": 4,
+        "wind_direction": 180,
+        "wind_directionality": [1, 1, 1, 1],
+        "wind_tighten": 0,
+    })
 
-    fft_wave_cascades_config = {
-        "WindDirectionality": [1, 1, 1, 1],
-        "WindTighten": [0, 0, 0, 0]
-    }
-    env.fftwaves.fft_wave_cascades(fft_wave_cascades_config)
+While you are able to change every parameter regarding FFT waves, the best ones to change are ``sea_state`` or ``wind_speed``, ``wind_direction``, ``wind_directionality`` and ``wind_tighten``, as they have the most influence while retaining realism.
 
-There are a few basic FFT wave commands. env.fftwaves.fft_sea_state just sets the sea state from 0 - 9. env.fftwaves.fft_wave_scalars allows you to set various wave parameters that only take in one value. env.fftwaves.fft_wave_cascades allows to set the wave parameters with 4 values, one for each cascade. While you are able to change every parameter regarding FFT waves, the best ones to change are the ones available through the config as they have the most influence while retaining realism.
-You can see which parameters work with each command here: :ref:`FFT Wave API<fft-wave-api>`.
+.. note::
+   ``env.fftwaves.fft_sea_state()``, ``fft_wave_scalars()``, ``fft_wave_cascades()`` and the
+   single-setting setters (``set_wind_speed()`` and so on) still work but are deprecated: use
+   ``set_parameters()``. ``fft_wave_scalars()`` and ``fft_wave_cascades()`` take the engine's
+   names (``WindSpeed``); ``set_parameters()`` takes the snake_case names (``wind_speed``).
+   ``set_sea_state()`` has been removed, because it used its own sea state table; use
+   ``set_parameters({"sea_state": n})``.
 
 .. _default-wave-values:
 Default Values
@@ -120,13 +130,14 @@ Default Values
 
 Sea State values
 ^^^^^^^^^^^^^^^^
-Sea states are preset wind speed values that approximate the WMO sea state code
+Sea states are preset wind speeds, in m/s, that approximate the WMO sea state code
 
-* SS1: 2
-* SS2: 4
+* SS0: 0
+* SS1: 3
+* SS2: 5
 * SS3: 6
 * SS4: 8
-* SS5: 10
+* SS5: 11
 * SS6: 13
 * SS7: 16
 * SS8: 20
