@@ -60,7 +60,8 @@ default, given below, when its key is absent.
       "agents": ["array of agent objects"],
       "ocean": {
         "tide": {"height": 1.0},
-        "waves": {"fft": {"sea_state": 3}}
+        "waves": {"fft": {"sea_state": 3}},
+        "currents": {"uniform": {}, "vehicle_debugging": True}
       }
     }
 
@@ -68,6 +69,8 @@ default, given below, when its key is absent.
   :doc:`tides <../env_appearance/tides/tide>`.
 * ``waves``: exactly one wave model, ``"calm"`` or ``"fft"``, with that model's settings as its
   value. Default: calm water. See :ref:`waves <wave-controller>`.
+* ``currents``: the current model, and ``vehicle_debugging`` beside it. Default: no current.
+  See :ref:`currents`.
 
 Any other key in the block is an error. At runtime each phenomenon's controller is on
 ``env.ocean`` under the same name, such as ``env.ocean.tide``.
@@ -83,6 +86,8 @@ Weather is appearance rather than ocean state, so it keeps its own top-level ``"
      and ``env.ocean.tide``.
    - The top-level ``"fft_waves"`` key, and ``env.fftwaves``. Use ``ocean.waves`` and
      ``env.ocean.waves``.
+   - The top-level ``"current"`` key, and ``env.set_ocean_currents()``. Use ``ocean.currents``
+     and ``env.ocean.currents.set_agent_current()``.
 
 .. _`step`:
 

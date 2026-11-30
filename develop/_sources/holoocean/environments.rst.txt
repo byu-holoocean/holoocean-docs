@@ -22,6 +22,10 @@ scenario's ``ocean`` block.
    :members:
    :exclude-members: reset, config_from_old_keys, OLD_SCENARIO_KEYS
 
+.. autoclass:: holoocean.ocean.currents_controller.CurrentsController
+   :members:
+   :exclude-members: reset, config_from_old_keys, OLD_SCENARIO_KEYS
+
 .. _fft-wave-api:
 
 FFT Wave Model

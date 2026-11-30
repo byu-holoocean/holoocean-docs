@@ -21,31 +21,48 @@ Currents are defined as velocity vectors that are applied to the vehicle.
 
    This ocean currents vector is in the global frame.
    
-Currents are always active, and naturally default to a velocity of [0, 0, 0] for everywhere in the world. 
-There are optional debugging lines that can be turned on within the config by adding the following to the outermost layer:
+Currents are always active, and naturally default to a velocity of [0, 0, 0] for everywhere in the world.
+The currents go under ``"currents"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by
+the current model:
+
+* ``"uniform"``: no current across the level; each vehicle's own current is set at runtime. It
+  is also the model when ``currents`` is left out.
+
+Optional debugging lines can be turned on with ``vehicle_debugging``, beside the model key:
 
 .. code-block:: python
 
-   "current": {
-      "vehicle_debugging": True
+   "ocean": {
+      "currents": {"uniform": {}, "vehicle_debugging": True}
    }
 
-Turning on debug lines will generate three debugging lines per vehicle, indicating gravity force, buoyancy force, 
+Turning on debug lines will generate three debugging lines per vehicle, indicating gravity force, buoyancy force,
 and ocean current velocity, all at the center of mass of the vehicle. The image below demonstrates this:
 
 .. image:: ./images/CurrentDebugLines.png
+
+The debug lines can also be turned on or off during a run:
+
+.. code-block:: python
+
+   env.ocean.currents.set_parameters({"vehicle_debugging": True})
 
 
 Change Current
 ==============
 
-To change the current during a live game, call set_ocean_currents() from your environment object and 
-pass in the name of the vehicle that you would like to apply the new current vector to, along with that vector.
-
+To give one vehicle its own current, call ``env.ocean.currents.set_agent_current()`` with the
+name of the vehicle and the current vector in m/s. ``clear_agent_current()`` removes it.
 
 .. code-block:: python
 
-   env.set_ocean_current("auv0", [1.5, 1, 0])
+   env.ocean.currents.set_agent_current("auv0", [1.5, 1, 0])
+   env.ocean.currents.clear_agent_current("auv0")
+
+.. note::
+
+   ``env.set_ocean_currents()`` and the top-level ``"current"`` scenario key still work but are
+   deprecated. Setting the currents both in ``"current"`` and in ``ocean.currents`` is an error.
 
 
 Custom Currents
@@ -73,7 +90,7 @@ and apply that to each vehicle individually. Here's a short example of what that
       for vehicle in vehicles:
          location = tick_info[vehicle]["LocationSensor"]
          ocean_current_velocity = vector_field(location)
-         env.set_ocean_currents(vehicle, ocean_current_velocity)
+         env.ocean.currents.set_agent_current(vehicle, ocean_current_velocity)
 
 If you wish to implement time dependent currents, you can create a new vector field function that takes 
 in time as a parameter and outputs a vector for ocean currents at that time. You can also try adding location 
@@ -97,7 +114,7 @@ and apply that current to each. Here's an example:
       time += 1
 
       for vehicle in vehicles:
-         env.set_ocean_currents(vehicle, ocean_current_velocity)
+         env.ocean.currents.set_agent_current(vehicle, ocean_current_velocity)
 
 
 Drawing Vector Fields

@@ -129,8 +129,8 @@ in the simulation, and the user can control one of the vehicles using keyboard i
     <span class="s2">"main_agent"</span><span class="p">:</span> <span class="s2">"auv0"</span><span class="p">,</span>
     <span class="s2">"ticks_per_sec"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
     <span class="s2">"frames_per_sec"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span>
-    <span class="s2">"current"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span>
+    <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
     <span class="p">},</span>
     <span class="s2">"ticks_per_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
     <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span>
@@ -240,7 +240,7 @@ in the simulation, and the user can control one of the vehicles using keyboard i
         <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
             <span class="n">location</span> <span class="o">=</span> <span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s1">'LocationSensor'</span><span class="p">]</span>
             <span class="n">current_velocity</span> <span class="o">=</span> <span class="n">vortex_field</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">set_ocean_currents</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">current_velocity</span><span class="p">)</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">current_velocity</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

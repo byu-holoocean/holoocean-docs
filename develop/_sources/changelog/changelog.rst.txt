@@ -27,6 +27,8 @@ Changes
 - Renamed the FFT wave controller to the FFT wave model, ``holoocean.ocean.fft_wave_model.FFTWaveModel``. Its settings, including the deprecated setters, now raise a ``HoloOceanException`` unless FFT waves are the active wave model, where they used to crash the engine
 - Added the scenario's ``ocean`` block and ``env.ocean``. ``ocean.tide`` sets the water level and ``ocean.waves`` picks one wave model, ``{"calm": {}}`` or ``{"fft": {...}}``; at runtime ``env.ocean.tide`` and ``env.ocean.waves`` take the same settings. Unknown keys in ``ocean``, and setting a phenomenon both in ``ocean`` and with an old key, raise a ``HoloOceanException``
 - Deprecated, still working for one release: the top-level ``tide``, ``tide_cycle`` and ``fft_waves`` scenario keys, replaced by the ``ocean`` block; and ``env.tides``, ``env.tide_cycle`` and ``env.fftwaves``, replaced by ``env.ocean.tide`` and ``env.ocean.waves``
+- Added ``ocean.currents`` and ``env.ocean.currents``. The block takes the current model, ``{"uniform": {}}``, with ``vehicle_debugging`` beside it; each agent's current is set with ``env.ocean.currents.set_agent_current()`` and removed with ``clear_agent_current()``
+- Deprecated, still working for one release: the top-level ``current`` scenario key, replaced by ``ocean.currents``; and ``env.set_ocean_currents()``, replaced by ``env.ocean.currents.set_agent_current()``
 
 Bug Fixes
 ---------

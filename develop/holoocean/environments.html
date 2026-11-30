@@ -121,6 +121,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController"><code class="docutils literal notranslate"><span class="pre">OceanController</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.tide"><code class="docutils literal notranslate"><span class="pre">OceanController.tide</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.waves"><code class="docutils literal notranslate"><span class="pre">OceanController.waves</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.currents"><code class="docutils literal notranslate"><span class="pre">OceanController.currents</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.ocean_controller.OceanController.load_config"><code class="docutils literal notranslate"><span class="pre">OceanController.load_config()</span></code></a></li>
 </ul>
 </li>
@@ -129,6 +130,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.load_config"><code class="docutils literal notranslate"><span class="pre">WaveController.load_config()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.model"><code class="docutils literal notranslate"><span class="pre">WaveController.model</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController.set_parameters"><code class="docutils literal notranslate"><span class="pre">WaveController.set_parameters()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController"><code class="docutils literal notranslate"><span class="pre">CurrentsController</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.clear_agent_current"><code class="docutils literal notranslate"><span class="pre">CurrentsController.clear_agent_current()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.load_config"><code class="docutils literal notranslate"><span class="pre">CurrentsController.load_config()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.model"><code class="docutils literal notranslate"><span class="pre">CurrentsController.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.set_agent_current"><code class="docutils literal notranslate"><span class="pre">CurrentsController.set_agent_current()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.set_parameters"><code class="docutils literal notranslate"><span class="pre">CurrentsController.set_parameters()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -340,7 +349,7 @@ turned on. If an integer, will set to that value. Defaults to true.</p></li>
 <td><p>Sets the frames per second of the environment.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ocean_currents" title="holoocean.environments.HoloOceanEnvironment.set_ocean_currents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_ocean_currents</span></code></a>(agent_name, velocity)</p></td>
-<td><p>Send the ocean current velocity at the location of the vehicle to the server to be transformed into a force vector and applied to the vehicle.</p></td>
+<td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> instead.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_rain_parameters" title="holoocean.environments.HoloOceanEnvironment.set_rain_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_rain_parameters</span></code></a>(vel_x, vel_y, vel_z, ...)</p></td>
 <td><p>Changes the rain's velocity and spawn rate.</p></td>
@@ -878,10 +887,8 @@ alter the state of the world.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.set_ocean_currents">
 <span class="sig-name descname"><span class="pre">set_ocean_currents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_ocean_currents" title="Link to this definition"></a></dt>
-<dd><p>Send the ocean current velocity at the location of the vehicle to the server to be transformed into a force vector and applied to the vehicle.
-Note that if the following config parameter is set, three debugging lines will be graphed at the location of all vehicles
-that current is applied to. Of the debugging lines, blue will be the buoyancy force, green will be the gravity force, and
-red will be the ocean currents velocity applied to the center of mass of the vehicle.</p>
+<dd><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> instead.</p>
+<p>Gives one agent its own current.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1172,11 +1179,12 @@ block and maps its own deprecated top-level scenario keys.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
     <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
     <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
+    <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>A phenomenon whose key is absent keeps the level’s default: the level’s water level and
-calm water.</p>
+<p>A phenomenon whose key is absent keeps the level’s default: the level’s water level, calm
+water, and no current.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>client</strong> – The HoloOcean client the controllers send commands through.</p>
@@ -1199,6 +1207,17 @@ calm water.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#holoocean.ocean.wave_controller.WaveController" title="holoocean.ocean.wave_controller.WaveController"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveController</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="holoocean.ocean.ocean_controller.OceanController.currents">
+<span class="sig-name descname"><span class="pre">currents</span></span><a class="headerlink" href="#holoocean.ocean.ocean_controller.OceanController.currents" title="Link to this definition"></a></dt>
+<dd><p>The
+ocean currents.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController" title="holoocean.ocean.currents_controller.CurrentsController"><code class="xref py py-class docutils literal notranslate"><span class="pre">CurrentsController</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1305,6 +1324,120 @@ settings as the value. An empty dictionary means calm water.</p>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For a setting the active model doesn’t take, or an invalid
     value. Nothing is sent if any setting is invalid.</p>
+</dd>
+</dl>
+</dd></dl>
+</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.ocean.currents_controller.</span></span><span class="sig-name descname"><span class="pre">CurrentsController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController" title="Link to this definition"></a></dt>
+<dd><p>Sets the ocean currents: the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> block, and each agent’s own
+current at runtime.</p>
+<p>The block names one current model, with that model’s settings as its value, and may set
+<code class="docutils literal notranslate"><span class="pre">vehicle_debugging</span></code> beside it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Models (see each model class for its settings):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>: No level-wide current; each agent’s own current is set with
+<a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.set_agent_current" title="holoocean.ocean.currents_controller.CurrentsController.set_agent_current"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_agent_current()</span></code></a> (<code class="xref py py-class docutils literal notranslate"><span class="pre">UniformCurrents</span></code>). It is the model when the block
+names none.</p></li>
+</ul>
+<p>Settings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vehicle_debugging</span></code>: Draws debug lines (buoyancy, gravity and current) at each agent
+given its own current. Default False.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The older <code class="docutils literal notranslate"><span class="pre">env.set_ocean_currents()</span></code> and the top-level <code class="docutils literal notranslate"><span class="pre">current.vehicle_debugging</span></code>
+scenario key still work but are deprecated.</p>
+</div>
+<p><strong>Methods:</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.clear_agent_current" title="holoocean.ocean.currents_controller.CurrentsController.clear_agent_current"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear_agent_current</span></code></a>(agent_name)</p></td>
+<td><p>Removes an agent's own current.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.load_config" title="holoocean.ocean.currents_controller.CurrentsController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
+<td><p>Applies the scenario's <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.set_agent_current" title="holoocean.ocean.currents_controller.CurrentsController.set_agent_current"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_agent_current</span></code></a>(agent_name, velocity)</p></td>
+<td><p>Gives one agent its own current.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.set_parameters" title="holoocean.ocean.currents_controller.CurrentsController.set_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_parameters</span></code></a>(parameters)</p></td>
+<td><p>Changes the currents while the simulation runs: the settings listed in the class description.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Attributes:</strong></p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.currents_controller.CurrentsController.model" title="holoocean.ocean.currents_controller.CurrentsController.model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model</span></code></a></p></td>
+<td><p>The name of the current model.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController.clear_agent_current">
+<span class="sig-name descname"><span class="pre">clear_agent_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController.clear_agent_current" title="Link to this definition"></a></dt>
+<dd><p>Removes an agent’s own current.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>agent_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – The agent’s name.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController.load_config">
+<span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController.load_config" title="Link to this definition"></a></dt>
+<dd><p>Applies the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – At most one model name, with that model’s settings as its
+value, and the settings listed in the class description.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – For more than one model, an unknown model or key, or an
+    invalid value.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController.model">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController.model" title="Link to this definition"></a></dt>
+<dd><p>The name of the current model.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController.set_agent_current">
+<span class="sig-name descname"><span class="pre">set_agent_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController.set_agent_current" title="Link to this definition"></a></dt>
+<dd><p>Gives one agent its own current.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>agent_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – The agent’s name, e.g. <code class="docutils literal notranslate"><span class="pre">"auv0"</span></code>.</p></li>
+<li><p><strong>velocity</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>) – The current [x, y, z] in m/s, in the global
+frame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – If velocity isn’t three numbers.</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.ocean.currents_controller.CurrentsController.set_parameters">
+<span class="sig-name descname"><span class="pre">set_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.currents_controller.CurrentsController.set_parameters" title="Link to this definition"></a></dt>
+<dd><p>Changes the currents while the simulation runs: the settings listed in the class
+description. Settings left out keep their values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameters</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – Settings, e.g. <code class="docutils literal notranslate"><span class="pre">{"vehicle_debugging":</span> <span class="pre">True}</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanException" title="holoocean.exceptions.HoloOceanException"><strong>HoloOceanException</strong></a> – If <code class="docutils literal notranslate"><span class="pre">parameters</span></code> isn’t a dictionary, or for an unknown
+    setting or an invalid value.</p>
 </dd>
 </dl>
 </dd></dl>

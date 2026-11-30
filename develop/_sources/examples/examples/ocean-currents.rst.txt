@@ -22,8 +22,8 @@ in the simulation, and the user can control one of the vehicles using keyboard i
         "main_agent": "auv0",
         "ticks_per_sec": 30,
         "frames_per_sec": 90,
-        "current": {
-            "vehicle_debugging": True
+        "ocean": {
+            "currents": {"uniform": {}, "vehicle_debugging": True}
         },
         "ticks_per_sec": 60,
         "agents": [
@@ -133,4 +133,4 @@ in the simulation, and the user can control one of the vehicles using keyboard i
             for vehicle in vehicles:
                 location = tick_info[vehicle]['LocationSensor']
                 current_velocity = vortex_field(location)
-                env.set_ocean_currents(vehicle, current_velocity)
+                env.ocean.currents.set_agent_current(vehicle, current_velocity)

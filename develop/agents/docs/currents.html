@@ -129,22 +129,38 @@ that currents could pose to completing a vehicle mission.</p>
 <p>This ocean currents vector is in the global frame.</p>
 </div>
 <p>Currents are always active, and naturally default to a velocity of [0, 0, 0] for everywhere in the world.
-There are optional debugging lines that can be turned on within the config by adding the following to the outermost layer:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"current"</span><span class="p">:</span> <span class="p">{</span>
-   <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span>
+The currents go under <code class="docutils literal notranslate"><span class="pre">"currents"</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by
+the current model:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"uniform"</span></code>: no current across the level; each vehicle’s own current is set at runtime. It
+is also the model when <code class="docutils literal notranslate"><span class="pre">currents</span></code> is left out.</p></li>
+</ul>
+<p>Optional debugging lines can be turned on with <code class="docutils literal notranslate"><span class="pre">vehicle_debugging</span></code>, beside the model key:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+   <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>Turning on debug lines will generate three debugging lines per vehicle, indicating gravity force, buoyancy force,
 and ocean current velocity, all at the center of mass of the vehicle. The image below demonstrates this:</p>
 <img alt="../../_images/CurrentDebugLines.png" src="../../_images/CurrentDebugLines.png"/>
+<p>The debug lines can also be turned on or off during a run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+</pre></div>
+</div>
 </section>
 <section id="change-current">
 <h2>Change Current<a class="headerlink" href="#change-current" title="Link to this heading"></a></h2>
-<p>To change the current during a live game, call set_ocean_currents() from your environment object and
-pass in the name of the vehicle that you would like to apply the new current vector to, along with that vector.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">set_ocean_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<p>To give one vehicle its own current, call <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> with the
+name of the vehicle and the current vector in m/s. <code class="docutils literal notranslate"><span class="pre">clear_agent_current()</span></code> removes it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">clear_agent_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">)</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.set_ocean_currents()</span></code> and the top-level <code class="docutils literal notranslate"><span class="pre">"current"</span></code> scenario key still work but are
+deprecated. Setting the currents both in <code class="docutils literal notranslate"><span class="pre">"current"</span></code> and in <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> is an error.</p>
 </div>
 </section>
 <section id="custom-currents">
@@ -168,7 +184,7 @@ and apply that to each vehicle individually. Here’s a short example of what th
    <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
       <span class="n">location</span> <span class="o">=</span> <span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s2">"LocationSensor"</span><span class="p">]</span>
       <span class="n">ocean_current_velocity</span> <span class="o">=</span> <span class="n">vector_field</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
-      <span class="n">env</span><span class="o">.</span><span class="n">set_ocean_currents</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
+      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If you wish to implement time dependent currents, you can create a new vector field function that takes
@@ -190,7 +206,7 @@ and apply that current to each. Here’s an example:</p>
    <span class="n">time</span> <span class="o">+=</span> <span class="mi">1</span>
 
    <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
-      <span class="n">env</span><span class="o">.</span><span class="n">set_ocean_currents</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
+      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
