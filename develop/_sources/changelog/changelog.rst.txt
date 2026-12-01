@@ -29,6 +29,7 @@ Changes
 - Deprecated, still working for one release: the top-level ``tide``, ``tide_cycle`` and ``fft_waves`` scenario keys, replaced by the ``ocean`` block; and ``env.tides``, ``env.tide_cycle`` and ``env.fftwaves``, replaced by ``env.ocean.tide`` and ``env.ocean.waves``
 - Added ``ocean.currents`` and ``env.ocean.currents``. The block takes the current model, ``{"uniform": {}}``, with ``vehicle_debugging`` beside it; each agent's current is set with ``env.ocean.currents.set_agent_current()`` and removed with ``clear_agent_current()``
 - Deprecated, still working for one release: the top-level ``current`` scenario key, replaced by ``ocean.currents``; and ``env.set_ocean_currents()``, replaced by ``env.ocean.currents.set_agent_current()``
+- Added ``AHolodeckOcean``, the engine's ocean owner. It holds the water level, moves the water plane and post-process volumes with it, and agents, the depth sensor and the GPS sensor read the level from it
 
 Bug Fixes
 ---------
