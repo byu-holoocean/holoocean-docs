@@ -13,7 +13,7 @@ Changelog
   - see https://github.com/BYU-PCCL/holodeck/wiki/Holodeck-Release-Notes-Template
 
 HoloOcean (next release)
-========================
+===============
 
 Changes
 -------
@@ -35,6 +35,18 @@ Bug Fixes
 ---------
 
 - Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
+
+
+HoloOcean 2.4.1
+===============
+*12/2/2026*
+
+Bug Fixes
+---------
+
+- Fixed the water surface rendering incorrectly when ``fft_waves`` wasn't specified; the FFT wave system runs by default again, giving small ripples
+- Fixed the Vulkan crash when FFT waves ran with the viewport not rendering, by discarding Niagara's queued GPU ticks; 2.4.0's fix kept them queued, so memory grew without bound
+
 
 HoloOcean 2.4.0
 ===============
