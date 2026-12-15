@@ -38,7 +38,9 @@ can't be more than ``ticks_per_sec``.
 
 Expensive sensors (sonars, cameras and lidars) only compute a measurement on the ticks
 they are measured on, and the simulation waits for each measurement to finish before the
-tick ends, so every measurement in the state is from the tick it is reported on.
+tick ends, so every measurement in the state is from the tick it is reported on. The
+engine keeps the tick, and the client reads it from the engine, so the two can't disagree
+about which ticks a sensor is measured on.
 
 :meth:`~holoocean.environments.HoloOceanEnvironment.set_sensor_rate` changes the rate
 while running, and a sensor keeps its rate in Hz if

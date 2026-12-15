@@ -805,8 +805,20 @@ requires constructing the sensor once already (see <cite>_probe_shape_dtype()</c
 independent-derivation risk, since it constructs the <em>same</em> sensor class via the <em>same</em>
 code path <cite>SensorFactory.build_sensor()</cite> uses for the real add, just against a throwaway
 client, so there’s no separate/divergent computation that could disagree with the real one.</p>
+<p>A definition given a rate in Hz has its <code class="docutils literal notranslate"><span class="pre">tick_every</span></code> worked out here, at the
+environment’s tick rate.</p>
 <dl class="simple">
 <dt>:param sensor_defs (<a class="reference internal" href="sensors.html#holoocean.sensors.HoloOceanSensor" title="holoocean.sensors.HoloOceanSensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">HoloOceanSensor</span></code></a> or:          list of <a class="reference internal" href="sensors.html#holoocean.sensors.HoloOceanSensor" title="holoocean.sensors.HoloOceanSensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">HoloOceanSensor</span></code></a>):</dt><dd><p>Sensors to add to the agent.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="exceptions.html#holoocean.exceptions.HoloOceanConfigurationException" title="holoocean.exceptions.HoloOceanConfigurationException"><strong>HoloOceanConfigurationException</strong></a> – If a definition has a rate in Hz and the
+    agent wasn’t added by an environment, so there’s no tick rate to work
+    <code class="docutils literal notranslate"><span class="pre">tick_every</span></code> out from.</p></li>
+<li><p><strong>ValueError</strong> – If a rate in Hz is not positive or exceeds the tick rate.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>

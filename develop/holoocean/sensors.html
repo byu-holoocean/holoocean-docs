@@ -2584,10 +2584,15 @@ relative to agent (see <a class="reference internal" href="../usage/units-and-co
 world, rather than spawned.</p></li>
 <li><p><strong>lcm_channel</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>, optional) – The LCM channel to publish the sensor on.</p></li>
 <li><p><strong>tick_every</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>, optional) – Ticks between measurements: the sensor is
-measured on the ticks that are a multiple of it. Defaults to every tick.</p></li>
-<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>, optional) – The rate in Hz <code class="docutils literal notranslate"><span class="pre">tick_every</span></code> was worked out from, if
-any. The sensor keeps this rate if the tick rate changes; without it, it keeps
-<code class="docutils literal notranslate"><span class="pre">tick_every</span></code>.</p></li>
+measured on the ticks that are a multiple of it, and keeps that number of ticks
+if the tick rate changes. Defaults to every tick.</p></li>
+<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>, optional) – The rate in Hz to measure the sensor at, in place of
+<code class="docutils literal notranslate"><span class="pre">tick_every</span></code>. The definition doesn’t know the tick rate, so the number of
+ticks is worked out when the sensor is added to an agent in an environment
+(<a class="reference internal" href="environments.html#holoocean.environments.HoloOceanEnvironment.add_agent" title="holoocean.environments.HoloOceanEnvironment.add_agent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_agent()</span></code></a> or
+<a class="reference internal" href="agents.html#holoocean.agents.HoloOceanAgent.add_sensors" title="holoocean.agents.HoloOceanAgent.add_sensors"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_sensors()</span></code></a>), at its <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>,
+as for the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> key of a scenario. The sensor keeps this rate if the tick rate
+changes. If both are given, <code class="docutils literal notranslate"><span class="pre">hz</span></code> is used.</p></li>
 </ul>
 </dd>
 </dl>

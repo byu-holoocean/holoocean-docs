@@ -201,8 +201,11 @@ the run speed, you will need to add it to the list of _engine_rated_sensors or _
 gate themselves in the engine: capture only on frames where ``IsCaptureTick(TicksPerCapture)`` is true, the ticks
 the client reports the sensor on, and keep no tick count of your own. Have the data in ``Buffer`` before the frame
 ends, since the client reads it right after; work that finishes on another thread must be waited for (camera
-readbacks through ``FRenderRequest`` are waited for automatically). Override ``UHolodeckSensor::SetTicksPerCapture``
-so that :meth:`~holoocean.environments.HoloOceanEnvironment.set_sensor_rate` can change it at runtime.
+readbacks through ``FRenderRequest`` are waited for automatically). A sensor that renders the scene should render it
+during its tick, on capture ticks only: turn off the scene capture's ``bCaptureEveryFrame``, which renders after the
+sensors have ticked, and call ``SendPendingRenderUpdates()`` and then ``CaptureScene()`` (cameras derived from
+``UHolodeckCamera`` can call ``CaptureNow()``). Override ``UHolodeckSensor::SetTicksPerCapture`` so that
+:meth:`~holoocean.environments.HoloOceanEnvironment.set_sensor_rate` can change it at runtime.
 
 Next, in ``engine/Source/Holodeck/ClientCommands/Public/AddSensorCommand.h``, add an include statement 
 for your sensor's .h file:

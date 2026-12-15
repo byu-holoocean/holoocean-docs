@@ -30,10 +30,11 @@ Changes
 - Added ``ocean.currents`` and ``env.ocean.currents``. The block takes the current model, ``{"uniform": {}}``, with ``vehicle_debugging`` beside it; each agent's current is set with ``env.ocean.currents.set_agent_current()`` and removed with ``clear_agent_current()``
 - Deprecated, still working for one release: the top-level ``current`` scenario key, replaced by ``ocean.currents``; and ``env.set_ocean_currents()``, replaced by ``env.ocean.currents.set_agent_current()``
 - Added ``AHolodeckOcean``, the engine's ocean owner. It holds the water level, moves the water plane and post-process volumes with it, and agents, the depth sensor and the GPS sensor read the level from it
-- Added a simulation clock to the engine. The client tells it, tick by tick, whether the tick counts toward simulation time, so the engine counts the same ticks the client does, and sensors are measured on the ticks that are a multiple of their tick count on both sides. See :ref:`sensor-rates`
+- Added a simulation clock to the engine. The client tells it, tick by tick, whether the tick counts toward simulation time, and the engine keeps the tick in shared memory, where the client reads it: the two share one tick rather than each counting. Sensors are measured on the ticks that are a multiple of their tick count. See :ref:`sensor-rates`
+- Added ``hz`` to ``SensorDefinition``, a rate in Hz as a scenario's ``Hz`` key gives. It is turned into ticks when the sensor is added to an agent in an environment, and the sensor keeps the rate when the tick rate changes
 - Changed simulation time to start again at 0 on every reset, with the engine's clock: ``state["t"]`` and LCM timestamps used to carry on across resets
 - Changed ``reset()`` to put the time of day back to the scenario's, as it does the tide. A day cycle turned on with ``env.time_cycle`` used to carry on across resets, while a scenario's started over
-- Changed the simulation to wait for camera images before the tick ends, as it already did for the other sensors, so every measurement is from the tick it is reported on
+- Changed cameras to capture when they are measured, as the tick's sensors run, instead of every frame as it is drawn, and the simulation to wait for their images before the tick ends. A camera's image is now of the tick it is reported on, and a camera at a lower ``Hz`` than ``ticks_per_sec`` no longer renders on the ticks it skips
 - Changed sensors without ``Hz`` to be measured every tick at any tick rate. Their ``Hz`` used to be filled in, and written into the scenario, as the ``ticks_per_sec`` at load, so after ``set_ticks_per_sec()`` and a reset they ran at the old rate
 
 Bug Fixes
@@ -42,7 +43,9 @@ Bug Fixes
 - Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
 - Fixed engine-rated sensors (sonars, cameras and lidars) reporting a measurement up to N-1 ticks old as new, depending on ``pre_start_steps`` and their rate (`#370 <https://github.com/byu-holoocean/HoloOcean/issues/370>`_)
 - Fixed ``DepthCamera``, ``RaycastLidar``, ``RaycastSemanticLidar`` and ``BSTSensor`` reporting every tick regardless of their ``Hz``
-- Fixed cameras sometimes being read before, or while, their image was copied in
+- Fixed cameras reporting the image of the frame before, and sometimes being read before, or while, their image was copied in
+- Fixed GPU sonars showing anything that moved during the tick where it was the tick before
+- Fixed LCM timestamps being a tick ahead of ``state["t"]``
 - Fixed octree sonars reporting blank data for their first several ticks while their octrees were built. The octrees are now built during the reset
 - Fixed sensor rates in ``Hz`` that don't divide ``ticks_per_sec``: the message gave the wrong rate, and decimal rates such as 1.1 Hz at 33 ticks per second could come out a tick short
 - Fixed ``set_ticks_per_sec()`` changing every sensor's rate in Hz. Sensors given a rate in Hz now keep it
