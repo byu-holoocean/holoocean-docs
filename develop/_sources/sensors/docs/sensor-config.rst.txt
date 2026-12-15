@@ -24,29 +24,6 @@ dictionary in the list.
       }
    ]
 
-.. _`sensor-rates`:
-
-Sensor Rates
-============
-
-``Hz`` sets how often the sensor is measured. Without it, the sensor is measured every
-tick. A sensor at ``Hz`` is measured every ``ticks_per_sec / Hz`` ticks, on the ticks that
-are a multiple of that count, starting with tick 0 after each reset, and is left out of the
-state on the other ticks. When ``Hz`` doesn't divide ``ticks_per_sec``, the sensor is
-measured every ``floor(ticks_per_sec / Hz)`` ticks, a little faster than ``Hz``. ``Hz``
-can't be more than ``ticks_per_sec``.
-
-Expensive sensors (sonars, cameras and lidars) only compute a measurement on the ticks
-they are measured on, and the simulation waits for each measurement to finish before the
-tick ends, so every measurement in the state is from the tick it is reported on. The
-engine keeps the tick, and the client reads it from the engine, so the two can't disagree
-about which ticks a sensor is measured on.
-
-:meth:`~holoocean.environments.HoloOceanEnvironment.set_sensor_rate` changes the rate
-while running, and a sensor keeps its rate in Hz if
-:meth:`~holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec` changes the tick
-rate.
-
 .. _`sockets`:
 
 Sensor Placement & Sockets

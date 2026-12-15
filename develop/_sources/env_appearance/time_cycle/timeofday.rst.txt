@@ -64,16 +64,6 @@ In a scenario
       }
    }
 
-The cycle starts at midnight when it's turned on, which for a scenario's cycle is when the
-simulation starts.
-
-Resets
-~~~~~~
-
-:meth:`~holoocean.environments.HoloOceanEnvironment.reset` puts the time of day back to
-the scenario's ``time_cycle``. Changes made since the last reset are discarded, and a day
-cycle starts again from midnight, as simulation time starts again from 0.
-
 
 .. note::
       For more information on how to use this command, please refer to the API Documentation: 

@@ -66,7 +66,6 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Time of Day Controller</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#time">Time</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#day-cycle">Day cycle</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#resets">Resets</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../water_appearance/water_appearance.html">Water Appearance Commands</a></li>
@@ -173,20 +172,12 @@ For example, if <cite>ticks_per_sec = 60</cite> and the <cite>time_cycle</cite> 
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The cycle starts at midnight when it’s turned on, which for a scenario’s cycle is when the
-simulation starts.</p>
-</section>
-</section>
-<section id="resets">
-<h2>Resets<a class="headerlink" href="#resets" title="Link to this heading"></a></h2>
-<p><a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.reset" title="holoocean.environments.HoloOceanEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> puts the time of day back to
-the scenario’s <code class="docutils literal notranslate"><span class="pre">time_cycle</span></code>. Changes made since the last reset are discarded, and a day
-cycle starts again from midnight, as simulation time starts again from 0.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For more information on how to use this command, please refer to the API Documentation:
 <a class="reference internal" href="../../holoocean/commands.html#holoocean.command.ChangeTimeOfDayCommand" title="holoocean.command.ChangeTimeOfDayCommand"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChangeTimeOfDayCommand</span></code></a>.</p>
 </div>
+</section>
 </section>
 </section>
 
