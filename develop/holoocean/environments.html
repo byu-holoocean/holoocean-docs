@@ -944,17 +944,20 @@ alter the state of the world.</p>
 <dd><p>Sets how often a sensor is sampled, in Hz.</p>
 <p>This is the runtime equivalent of the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> key in the scenario
 configuration, and is subject to the same limits: the rate must not
-exceed <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, and is rounded down to a divisor of it.</p>
+exceed <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>. The sensor samples every <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span> <span class="pre">/</span> <span class="pre">hz</span></code>
+ticks; when that isn’t a whole number it samples every
+<code class="docutils literal notranslate"><span class="pre">floor(ticks_per_sec</span> <span class="pre">/</span> <span class="pre">hz)</span></code> ticks, a little faster than <code class="docutils literal notranslate"><span class="pre">hz</span></code>.</p>
 <p>Sensors that are rate limited in the engine (see
 <code class="xref py py-attr docutils literal notranslate"><span class="pre">_engine_rated_sensors</span></code>) are
-changed on both sides.</p>
+changed on both sides. The sensor keeps this rate in Hz if
+<a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_sec()</span></code></a> later changes the tick rate.</p>
 <p>This will not persist after a call to reset().</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>agent_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – Name of the agent the sensor is on.</p></li>
 <li><p><strong>sensor_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – Name of the sensor to change.</p></li>
-<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – The desired rate in Hz.</p></li>
+<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>) – The desired rate in Hz.</p></li>
 </ul>
 </dd>
 </dl>
@@ -978,10 +981,20 @@ changed on both sides.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec">
 <span class="sig-name descname"><span class="pre">set_ticks_per_sec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks_per_sec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="Link to this definition"></a></dt>
-<dd><p>Sets the ticks per second of the environment.</p>
+<dd><p>Sets the ticks per second of the environment. The new rate lasts through
+<a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.reset" title="holoocean.environments.HoloOceanEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a>.</p>
+<p>Sensors keep their rates in Hz: each sensor given a rate in Hz (the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> key of
+the scenario, or <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a>) samples at that rate under the new tick
+rate, and sensors without one keep sampling every tick, or every
+<code class="docutils literal notranslate"><span class="pre">ticks_per_capture</span></code> ticks if one was set with
+<a class="reference internal" href="sensors.html#holoocean.sensors.HoloOceanSensor.set_ticks_per_capture" title="holoocean.sensors.HoloOceanSensor.set_ticks_per_capture"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_capture()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ticks_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – The desired ticks per second.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a sensor’s rate in Hz exceeds the new <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.
+    Nothing is changed.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1054,6 +1067,12 @@ terminal sensors. Reward and terminals can also be gotten through <a class="refe
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>num_ticks</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – Number of ticks to perform. Defaults to 1.</p></li>
 <li><p><strong>publish</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – Whether or not to publish as defined by scenario. Defaults to True.</p></li>
+<li><p><strong>tick_clock</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – Whether these ticks count toward simulation time. False
+holds the clock: the engine still runs the frames, physics included, but the
+time, the tide, the time of day and the sensor schedule stay where they are.
+Held ticks report the sensors due on the tick the clock is held at, so every
+sensor reports on a held tick at 0, and only those due on it at any other tick.
+Defaults to True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
