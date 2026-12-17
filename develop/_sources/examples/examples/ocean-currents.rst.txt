@@ -4,133 +4,183 @@
 Ocean Currents
 ==============
 
-This example demonstrates how to implement ocean currents in a HoloOcean simulation. The current is defined by a
-function that takes in a vehicle's location and returns the ocean current velocity at that location. In this example, we
-define a vortex current field that simulates a swirling water current. The current is applied to two underwater vehicles
-in the simulation, and the user can control one of the vehicles using keyboard inputs.
+This example shows the two ways to set ocean currents in a HoloOcean simulation (see
+:ref:`currents`):
+
+1. A **current model** that sets the current for the whole world: ``uniform``, ``gaussian`` or
+   ``linear``.
+2. An **individual vehicle current**, which replaces the model's current for that vehicle. Here each
+   vehicle follows a swirling vortex computed in Python.
+
+Both parts use the scenario below: two vehicles that hold no thrust, so they drift with the
+current. ``auv0`` starts 3 m from the origin along -x and ``auv1`` 10 m along +y, so a current
+that weakens away from a centerline pushes them differently. Each part prints where the vehicles
+are every few seconds.
 
 .. code-block:: python
 
     import holoocean
     import numpy as np
-    from pynput import keyboard
 
     scenario = {
-        "name": "test_currents",
+        "name": "ocean_currents",
         "world": "SimpleUnderwater",
         "package_name": "Ocean",
         "main_agent": "auv0",
-        "ticks_per_sec": 30,
-        "frames_per_sec": 90,
-        "ocean": {
-            "currents": {"uniform": {}, "vehicle_debugging": True}
-        },
         "ticks_per_sec": 60,
+        "frames_per_sec": 60,
         "agents": [
             {
                 "agent_name": "auv0",
                 "agent_type": "HoveringAUV",
-                "sensors": [
-                    {
-                        "sensor_type": "LocationSensor",
-                        "socket": "COM",
-                        "configuration": {
-                            "Sigma": 0
-                        }
-                    }
-                ],
+                "sensors": [{"sensor_type": "LocationSensor", "socket": "COM"}],
                 "control_scheme": 0,
-                "location": [5, -5, -15]
+                "location": [-3, 0, -15],
             },
             {
                 "agent_name": "auv1",
                 "agent_type": "HoveringAUV",
-                "sensors": [
-                    {
-                        "sensor_type": "LocationSensor",
-                        "socket": "COM",
-                        "configuration": {
-                            "Sigma": 0
-                        }
-                    }
-                ],
+                "sensors": [{"sensor_type": "LocationSensor", "socket": "COM"}],
                 "control_scheme": 0,
-                "location": [-5, -5, -15]
-            }
-        ]
+                "location": [0, 10, -15],
+            },
+        ],
     }
+    vehicles = ["auv0", "auv1"]
+    TICKS_PER_SEC = scenario["ticks_per_sec"]
 
-    pressed_keys = list()
-    force = 10
+    def print_locations(seconds, tick_info):
+        where = ", ".join(
+            f"{vehicle} at {np.round(tick_info[vehicle]['LocationSensor'], 1)}"
+            for vehicle in vehicles
+        )
+        print(f"{seconds:3.0f} s: {where}")
 
-    def on_press(key):
-        global pressed_keys
-        if hasattr(key, 'char'):
-            pressed_keys.append(key.char)
-            pressed_keys = list(set(pressed_keys))
+Part 1: Current Models
+======================
 
-    def on_release(key):
-        global pressed_keys
-        if hasattr(key, 'char'):
-            pressed_keys.remove(key.char)
+The scenario names the model, and ``env.ocean.currents.set_parameters()`` changes its settings
+while the simulation runs. Set ``MODEL`` to try each one:
 
-    listener = keyboard.Listener(
-        on_press=on_press,
-        on_release=on_release)
-    listener.start()
+* ``uniform``: both vehicles drift the same way at the same speed.
+* ``gaussian``: a jet along the x axis, about 10 m wide. ``auv0`` sits on its centerline;
+  ``auv1``, 10 m to the side, feels about 60% of the peak speed.
+* ``linear``: the same jet, weakening by 0.1 m/s for each meter from its centerline, so ``auv1``
+  feels none of it.
 
-    def parse_keys(keys, val):
-        command = np.zeros(8)
-        if 'i' in keys:
-            command[0:4] += val
-        if 'k' in keys:
-            command[0:4] -= val
-        if 'j' in keys:
-            command[[4,7]] += .25 * val
-            command[[5,6]] -= .25 * val
-        if 'l' in keys:
-            command[[4,7]] -= .25 * val
-            command[[5,6]] += .25 * val
+Every 10 seconds the current turns a quarter turn counter-clockwise. Turning a ``gaussian`` or
+``linear`` current turns its centerline around ``location``, so after the first turn the jet
+flows along the y axis, through both vehicles.
 
-        if 'w' in keys:
-            command[4:8] += val
-        if 's' in keys:
-            command[4:8] -= val
-        if 'a' in keys:
-            command[[4,6]] += val
-            command[[5,7]] -= val
-        if 'd' in keys:
-            command[[4,6]] -= val
-            command[[5,7]] += val
+Arrows show the current around the vehicles. ``env.draw_debug_vector_field()`` draws a function
+you give it, not the engine's model, so ``model_current`` works out the model's current the same
+way the engine does (see :ref:`currents`). The arrows are drawn again at each turn.
 
-        return command
+.. code-block:: python
 
-    def vortex_field(location):
-        x, y, z = location
-        if z > 0:
-            return [0, 0, 0]
-        strength = 5.0
-        r_squared = x**2 + y**2 + 1e-5  # avoid divide by zero
-        dx = -y / r_squared * strength
-        dy = x / r_squared * strength
-        dz = 0.2 * np.cos(0.1 * r_squared)
-        return [3*dx, 3*dy, 3*dz]
+    MODELS = {
+        "uniform": {"speed": 0.5, "direction": 0},
+        "gaussian": {"speed": 1.0, "direction": 0, "location": [0, 0, 0], "sigma": 10},
+        "linear": {"speed": 1.0, "direction": 0, "location": [0, 0, 0], "shear": 0.1},
+    }
+    MODEL = "gaussian"
+    settings = MODELS[MODEL]
 
-    vehicles = ['auv0', 'auv1']
-    map_dimensions = [100, 100, 35]
+    def model_current(location):
+        """The model's current at a location: its speed in m/s and direction in degrees."""
+        speed, direction = settings["speed"], settings["direction"]
+        if MODEL == "uniform":
+            return speed, direction
+        # The horizontal distance from the centerline
+        x, y, _ = np.subtract(location, settings["location"])
+        angle = np.radians(direction)
+        distance = abs(y * np.cos(angle) - x * np.sin(angle))
+        if MODEL == "gaussian":
+            return speed * np.exp(-(distance**2) / (2 * settings["sigma"] ** 2)), direction
+        return max(0.0, speed - settings["shear"] * distance), direction
 
-    with holoocean.make(scenario_cfg=scenario, start_world=False) as env:
-        clock = 0
-        while True:
-            clock += 1
-            if clock == 2000:
-                env.draw_debug_vector_field(vortex_field, location=[0, 0, 0], vector_field_dimensions=map_dimensions, arrow_thickness=7, arrow_size=.25, spacing=3)
+    def draw_current(env):
+        # Arrows 5 m apart, from the surface down to the vehicles, lasting until the next turn
+        env.draw_debug_vector_field(
+            model_current,
+            location=[0, 5, 0],
+            vector_field_dimensions=[40, 40, 16],
+            spacing=5,
+            arrow_thickness=7,
+            arrow_size=3,
+            lifetime=10,
+        )
+
+    scenario["ocean"] = {"currents": {MODEL: settings}}
+
+    with holoocean.make(scenario_cfg=scenario) as env:
+        draw_current(env)
+        for tick in range(60 * TICKS_PER_SEC):
+            seconds = tick / TICKS_PER_SEC
+            if tick > 0 and tick % (10 * TICKS_PER_SEC) == 0:
+                direction = 90 * (tick // (10 * TICKS_PER_SEC))
+                settings["direction"] = direction
+                env.ocean.currents.set_parameters({"direction": direction})
+                draw_current(env)
+                print(f"{seconds:3.0f} s: the current turns to {direction}°")
+
             tick_info = env.tick()
-            command = parse_keys(pressed_keys, force)
-            env.act("auv0", command)
+            if tick % (5 * TICKS_PER_SEC) == 0:
+                print_locations(seconds, tick_info)
 
-            # Apply currents
-            for vehicle in vehicles:
-                location = tick_info[vehicle]['LocationSensor']
-                current_velocity = vortex_field(location)
-                env.ocean.currents.set_agent_current(vehicle, current_velocity)
+Part 2: Individual Vehicle Currents
+===================================
+
+Here the model is a gentle uniform current along +x, and each vehicle is given its own current
+every tick: the current of a vortex around the origin, at that vehicle's location. A vehicle's
+own current replaces the model's, so the vehicles circle the vortex. After 30 seconds their own
+currents are cleared, and they follow the uniform current again.
+
+``vortex_current`` gives the current as a speed and direction, which both
+``env.draw_debug_vector_field()`` and ``set_agent_current()`` take, so the arrows show the
+current the vehicles are given.
+
+.. code-block:: python
+
+    def vortex_current(location):
+        """The vortex's current at a location: its speed in m/s and direction in degrees."""
+        x, y, z = location
+        if z > 0:  # Above the water
+            return 0, 0
+        distance = np.hypot(x, y)
+        # Faster closer to the center, up to 5 m/s
+        speed = min(50 / max(distance, 1e-3), 5.0)
+        # Counter-clockwise around the origin
+        direction = np.degrees(np.arctan2(y, x)) + 90
+        return speed, direction
+
+    scenario["ocean"] = {"currents": {"uniform": {"speed": 5.0, "direction": 0}}}
+
+    with holoocean.make(scenario_cfg=scenario) as env:
+        tick_info = env.tick()
+        # The arrows show the vortex for a minute
+        env.draw_debug_vector_field(
+            vortex_current,
+            location=[0, 0, 0],
+            vector_field_dimensions=[100, 100, 35],
+            spacing=3,
+            arrow_thickness=7,
+            arrow_size=0.5,
+            lifetime=60,
+        )
+
+        for tick in range(60 * TICKS_PER_SEC):
+            seconds = tick / TICKS_PER_SEC
+            if tick < 30 * TICKS_PER_SEC:
+                for vehicle in vehicles:
+                    location = tick_info[vehicle]["LocationSensor"]
+                    speed, direction = vortex_current(location)
+                    env.ocean.currents.set_agent_current(vehicle, speed, direction)
+            elif tick == 30 * TICKS_PER_SEC:
+                for vehicle in vehicles:
+                    env.ocean.currents.clear_agent_current(vehicle)
+                print(f"{seconds:3.0f} s: the vehicles follow the uniform current again")
+
+            tick_info = env.tick()
+            if tick % (5 * TICKS_PER_SEC) == 0:
+                print_locations(seconds, tick_info)

@@ -59,7 +59,11 @@
 <li class="toctree-l2"><a class="reference internal" href="custom-dynamics.html">Manually Defining Dynamics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-agent.html">Multi Agent Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-coms.html">Multi-Agent Communications</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Ocean Currents</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Ocean Currents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#part-1-current-models">Part 1: Current Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#part-2-individual-vehicle-currents">Part 2: Individual Vehicle Currents</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="pd-controllers.html">Example: PD Controller</a></li>
 <li class="toctree-l2"><a class="reference internal" href="raycast-lidar.html">Visualizing Raycast LIDAR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="retrieve-bounding-boxes.html">Retriving Object Bounding Boxes</a></li>
@@ -114,135 +118,179 @@
 <div itemprop="articleBody">
 <section id="ocean-currents">
 <span id="ocean-currents-example"></span><h1>Ocean Currents<a class="headerlink" href="#ocean-currents" title="Link to this heading"></a></h1>
-<p>This example demonstrates how to implement ocean currents in a HoloOcean simulation. The current is defined by a
-function that takes in a vehicle’s location and returns the ocean current velocity at that location. In this example, we
-define a vortex current field that simulates a swirling water current. The current is applied to two underwater vehicles
-in the simulation, and the user can control one of the vehicles using keyboard inputs.</p>
+<p>This example shows the two ways to set ocean currents in a HoloOcean simulation (see
+<a class="reference internal" href="../../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>):</p>
+<ol class="arabic simple">
+<li><p>A <strong>current model</strong> that sets the current for the whole world: <code class="docutils literal notranslate"><span class="pre">uniform</span></code>, <code class="docutils literal notranslate"><span class="pre">gaussian</span></code> or
+<code class="docutils literal notranslate"><span class="pre">linear</span></code>.</p></li>
+<li><p>An <strong>individual vehicle current</strong>, which replaces the model’s current for that vehicle. Here each
+vehicle follows a swirling vortex computed in Python.</p></li>
+</ol>
+<p>Both parts use the scenario below: two vehicles that hold no thrust, so they drift with the
+current. <code class="docutils literal notranslate"><span class="pre">auv0</span></code> starts 3 m from the origin along -x and <code class="docutils literal notranslate"><span class="pre">auv1</span></code> 10 m along +y, so a current
+that weakens away from a centerline pushes them differently. Each part prints where the vehicles
+are every few seconds.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">holoocean</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pynput</span><span class="w"> </span><span class="kn">import</span> <span class="n">keyboard</span>
 
 <span class="n">scenario</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"test_currents"</span><span class="p">,</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"ocean_currents"</span><span class="p">,</span>
     <span class="s2">"world"</span><span class="p">:</span> <span class="s2">"SimpleUnderwater"</span><span class="p">,</span>
     <span class="s2">"package_name"</span><span class="p">:</span> <span class="s2">"Ocean"</span><span class="p">,</span>
     <span class="s2">"main_agent"</span><span class="p">:</span> <span class="s2">"auv0"</span><span class="p">,</span>
-    <span class="s2">"ticks_per_sec"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
-    <span class="s2">"frames_per_sec"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span>
-    <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
-    <span class="p">},</span>
     <span class="s2">"ticks_per_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
+    <span class="s2">"frames_per_sec"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
     <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
             <span class="s2">"agent_name"</span><span class="p">:</span> <span class="s2">"auv0"</span><span class="p">,</span>
             <span class="s2">"agent_type"</span><span class="p">:</span> <span class="s2">"HoveringAUV"</span><span class="p">,</span>
-            <span class="s2">"sensors"</span><span class="p">:</span> <span class="p">[</span>
-                <span class="p">{</span>
-                    <span class="s2">"sensor_type"</span><span class="p">:</span> <span class="s2">"LocationSensor"</span><span class="p">,</span>
-                    <span class="s2">"socket"</span><span class="p">:</span> <span class="s2">"COM"</span><span class="p">,</span>
-                    <span class="s2">"configuration"</span><span class="p">:</span> <span class="p">{</span>
-                        <span class="s2">"Sigma"</span><span class="p">:</span> <span class="mi">0</span>
-                    <span class="p">}</span>
-                <span class="p">}</span>
-            <span class="p">],</span>
+            <span class="s2">"sensors"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"sensor_type"</span><span class="p">:</span> <span class="s2">"LocationSensor"</span><span class="p">,</span> <span class="s2">"socket"</span><span class="p">:</span> <span class="s2">"COM"</span><span class="p">}],</span>
             <span class="s2">"control_scheme"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">15</span><span class="p">]</span>
+            <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">15</span><span class="p">],</span>
         <span class="p">},</span>
         <span class="p">{</span>
             <span class="s2">"agent_name"</span><span class="p">:</span> <span class="s2">"auv1"</span><span class="p">,</span>
             <span class="s2">"agent_type"</span><span class="p">:</span> <span class="s2">"HoveringAUV"</span><span class="p">,</span>
-            <span class="s2">"sensors"</span><span class="p">:</span> <span class="p">[</span>
-                <span class="p">{</span>
-                    <span class="s2">"sensor_type"</span><span class="p">:</span> <span class="s2">"LocationSensor"</span><span class="p">,</span>
-                    <span class="s2">"socket"</span><span class="p">:</span> <span class="s2">"COM"</span><span class="p">,</span>
-                    <span class="s2">"configuration"</span><span class="p">:</span> <span class="p">{</span>
-                        <span class="s2">"Sigma"</span><span class="p">:</span> <span class="mi">0</span>
-                    <span class="p">}</span>
-                <span class="p">}</span>
-            <span class="p">],</span>
+            <span class="s2">"sensors"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"sensor_type"</span><span class="p">:</span> <span class="s2">"LocationSensor"</span><span class="p">,</span> <span class="s2">"socket"</span><span class="p">:</span> <span class="s2">"COM"</span><span class="p">}],</span>
             <span class="s2">"control_scheme"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">15</span><span class="p">]</span>
-        <span class="p">}</span>
-    <span class="p">]</span>
+            <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">15</span><span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">],</span>
 <span class="p">}</span>
+<span class="n">vehicles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="s2">"auv1"</span><span class="p">]</span>
+<span class="n">TICKS_PER_SEC</span> <span class="o">=</span> <span class="n">scenario</span><span class="p">[</span><span class="s2">"ticks_per_sec"</span><span class="p">]</span>
 
-<span class="n">pressed_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
-<span class="n">force</span> <span class="o">=</span> <span class="mi">10</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">on_press</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-    <span class="k">global</span> <span class="n">pressed_keys</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s1">'char'</span><span class="p">):</span>
-        <span class="n">pressed_keys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">char</span><span class="p">)</span>
-        <span class="n">pressed_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">pressed_keys</span><span class="p">))</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">on_release</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-    <span class="k">global</span> <span class="n">pressed_keys</span>
-    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s1">'char'</span><span class="p">):</span>
-        <span class="n">pressed_keys</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">char</span><span class="p">)</span>
-
-<span class="n">listener</span> <span class="o">=</span> <span class="n">keyboard</span><span class="o">.</span><span class="n">Listener</span><span class="p">(</span>
-    <span class="n">on_press</span><span class="o">=</span><span class="n">on_press</span><span class="p">,</span>
-    <span class="n">on_release</span><span class="o">=</span><span class="n">on_release</span><span class="p">)</span>
-<span class="n">listener</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_keys</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
-    <span class="n">command</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s1">'i'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">+=</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'k'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">-=</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'j'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span><span class="mi">7</span><span class="p">]]</span> <span class="o">+=</span> <span class="mf">.25</span> <span class="o">*</span> <span class="n">val</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]]</span> <span class="o">-=</span> <span class="mf">.25</span> <span class="o">*</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'l'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span><span class="mi">7</span><span class="p">]]</span> <span class="o">-=</span> <span class="mf">.25</span> <span class="o">*</span> <span class="n">val</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">]]</span> <span class="o">+=</span> <span class="mf">.25</span> <span class="o">*</span> <span class="n">val</span>
-
-    <span class="k">if</span> <span class="s1">'w'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span> <span class="o">+=</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'s'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span> <span class="o">-=</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'a'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">val</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">]]</span> <span class="o">-=</span> <span class="n">val</span>
-    <span class="k">if</span> <span class="s1">'d'</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">]]</span> <span class="o">-=</span> <span class="n">val</span>
-        <span class="n">command</span><span class="p">[[</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">]]</span> <span class="o">+=</span> <span class="n">val</span>
-
-    <span class="k">return</span> <span class="n">command</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">vortex_field</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
-    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">location</span>
-    <span class="k">if</span> <span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
-    <span class="n">strength</span> <span class="o">=</span> <span class="mf">5.0</span>
-    <span class="n">r_squared</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">y</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">1e-5</span>  <span class="c1"># avoid divide by zero</span>
-    <span class="n">dx</span> <span class="o">=</span> <span class="o">-</span><span class="n">y</span> <span class="o">/</span> <span class="n">r_squared</span> <span class="o">*</span> <span class="n">strength</span>
-    <span class="n">dy</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">r_squared</span> <span class="o">*</span> <span class="n">strength</span>
-    <span class="n">dz</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">r_squared</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">[</span><span class="mi">3</span><span class="o">*</span><span class="n">dx</span><span class="p">,</span> <span class="mi">3</span><span class="o">*</span><span class="n">dy</span><span class="p">,</span> <span class="mi">3</span><span class="o">*</span><span class="n">dz</span><span class="p">]</span>
-
-<span class="n">vehicles</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'auv0'</span><span class="p">,</span> <span class="s1">'auv1'</span><span class="p">]</span>
-<span class="n">map_dimensions</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">35</span><span class="p">]</span>
-
-<span class="k">with</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">scenario_cfg</span><span class="o">=</span><span class="n">scenario</span><span class="p">,</span> <span class="n">start_world</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">env</span><span class="p">:</span>
-    <span class="n">clock</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">clock</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="n">clock</span> <span class="o">==</span> <span class="mi">2000</span><span class="p">:</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">draw_debug_vector_field</span><span class="p">(</span><span class="n">vortex_field</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">vector_field_dimensions</span><span class="o">=</span><span class="n">map_dimensions</span><span class="p">,</span> <span class="n">arrow_thickness</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">arrow_size</span><span class="o">=</span><span class="mf">.25</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-        <span class="n">tick_info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
-        <span class="n">command</span> <span class="o">=</span> <span class="n">parse_keys</span><span class="p">(</span><span class="n">pressed_keys</span><span class="p">,</span> <span class="n">force</span><span class="p">)</span>
-        <span class="n">env</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
-
-        <span class="c1"># Apply currents</span>
-        <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
-            <span class="n">location</span> <span class="o">=</span> <span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s1">'LocationSensor'</span><span class="p">]</span>
-            <span class="n">current_velocity</span> <span class="o">=</span> <span class="n">vortex_field</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
-            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">current_velocity</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_locations</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">tick_info</span><span class="p">):</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">vehicle</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s1">'LocationSensor'</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s: </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
+<section id="part-1-current-models">
+<h2>Part 1: Current Models<a class="headerlink" href="#part-1-current-models" title="Link to this heading"></a></h2>
+<p>The scenario names the model, and <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_parameters()</span></code> changes its settings
+while the simulation runs. Set <code class="docutils literal notranslate"><span class="pre">MODEL</span></code> to try each one:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>: both vehicles drift the same way at the same speed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gaussian</span></code>: a jet along the x axis, about 10 m wide. <code class="docutils literal notranslate"><span class="pre">auv0</span></code> sits on its centerline;
+<code class="docutils literal notranslate"><span class="pre">auv1</span></code>, 10 m to the side, feels about 60% of the peak speed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linear</span></code>: the same jet, weakening by 0.1 m/s for each meter from its centerline, so <code class="docutils literal notranslate"><span class="pre">auv1</span></code>
+feels none of it.</p></li>
+</ul>
+<p>Every 10 seconds the current turns a quarter turn counter-clockwise. Turning a <code class="docutils literal notranslate"><span class="pre">gaussian</span></code> or
+<code class="docutils literal notranslate"><span class="pre">linear</span></code> current turns its centerline around <code class="docutils literal notranslate"><span class="pre">location</span></code>, so after the first turn the jet
+flows along the y axis, through both vehicles.</p>
+<p>Arrows show the current around the vehicles. <code class="docutils literal notranslate"><span class="pre">env.draw_debug_vector_field()</span></code> draws a function
+you give it, not the engine’s model, so <code class="docutils literal notranslate"><span class="pre">model_current</span></code> works out the model’s current the same
+way the engine does (see <a class="reference internal" href="../../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>). The arrows are drawn again at each turn.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MODELS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+    <span class="s2">"gaussian"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
+    <span class="s2">"linear"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"shear"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+<span class="p">}</span>
+<span class="n">MODEL</span> <span class="o">=</span> <span class="s2">"gaussian"</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">MODELS</span><span class="p">[</span><span class="n">MODEL</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">model_current</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The model's current at a location: its speed in m/s and direction in degrees."""</span>
+    <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span> <span class="o">=</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"speed"</span><span class="p">],</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"direction"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">MODEL</span> <span class="o">==</span> <span class="s2">"uniform"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span>
+    <span class="c1"># The horizontal distance from the centerline</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"location"</span><span class="p">])</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">MODEL</span> <span class="o">==</span> <span class="s2">"gaussian"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">speed</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">distance</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">direction</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">speed</span> <span class="o">-</span> <span class="n">settings</span><span class="p">[</span><span class="s2">"shear"</span><span class="p">]</span> <span class="o">*</span> <span class="n">distance</span><span class="p">),</span> <span class="n">direction</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_current</span><span class="p">(</span><span class="n">env</span><span class="p">):</span>
+    <span class="c1"># Arrows 5 m apart, from the surface down to the vehicles, lasting until the next turn</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">draw_debug_vector_field</span><span class="p">(</span>
+        <span class="n">model_current</span><span class="p">,</span>
+        <span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">vector_field_dimensions</span><span class="o">=</span><span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span>
+        <span class="n">spacing</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">arrow_thickness</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+        <span class="n">arrow_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">lifetime</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="p">)</span>
+
+<span class="n">scenario</span><span class="p">[</span><span class="s2">"ocean"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="n">MODEL</span><span class="p">:</span> <span class="n">settings</span><span class="p">}}</span>
+
+<span class="k">with</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">scenario_cfg</span><span class="o">=</span><span class="n">scenario</span><span class="p">)</span> <span class="k">as</span> <span class="n">env</span><span class="p">:</span>
+    <span class="n">draw_current</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">):</span>
+        <span class="n">seconds</span> <span class="o">=</span> <span class="n">tick</span> <span class="o">/</span> <span class="n">TICKS_PER_SEC</span>
+        <span class="k">if</span> <span class="n">tick</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">tick</span> <span class="o">%</span> <span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">direction</span> <span class="o">=</span> <span class="mi">90</span> <span class="o">*</span> <span class="p">(</span><span class="n">tick</span> <span class="o">//</span> <span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">))</span>
+            <span class="n">settings</span><span class="p">[</span><span class="s2">"direction"</span><span class="p">]</span> <span class="o">=</span> <span class="n">direction</span>
+            <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"direction"</span><span class="p">:</span> <span class="n">direction</span><span class="p">})</span>
+            <span class="n">draw_current</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s: the current turns to </span><span class="si">{</span><span class="n">direction</span><span class="si">}</span><span class="s2">°"</span><span class="p">)</span>
+
+        <span class="n">tick_info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">tick</span> <span class="o">%</span> <span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">print_locations</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">tick_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="part-2-individual-vehicle-currents">
+<h2>Part 2: Individual Vehicle Currents<a class="headerlink" href="#part-2-individual-vehicle-currents" title="Link to this heading"></a></h2>
+<p>Here the model is a gentle uniform current along +x, and each vehicle is given its own current
+every tick: the current of a vortex around the origin, at that vehicle’s location. A vehicle’s
+own current replaces the model’s, so the vehicles circle the vortex. After 30 seconds their own
+currents are cleared, and they follow the uniform current again.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vortex_current</span></code> gives the current as a speed and direction, which both
+<code class="docutils literal notranslate"><span class="pre">env.draw_debug_vector_field()</span></code> and <code class="docutils literal notranslate"><span class="pre">set_agent_current()</span></code> take, so the arrows show the
+current the vehicles are given.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">vortex_current</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The vortex's current at a location: its speed in m/s and direction in degrees."""</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">location</span>
+    <span class="k">if</span> <span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># Above the water</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="c1"># Faster closer to the center, up to 5 m/s</span>
+    <span class="n">speed</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">50</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">),</span> <span class="mf">5.0</span><span class="p">)</span>
+    <span class="c1"># Counter-clockwise around the origin</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span> <span class="o">+</span> <span class="mi">90</span>
+    <span class="k">return</span> <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span>
+
+<span class="n">scenario</span><span class="p">[</span><span class="s2">"ocean"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}}</span>
+
+<span class="k">with</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">scenario_cfg</span><span class="o">=</span><span class="n">scenario</span><span class="p">)</span> <span class="k">as</span> <span class="n">env</span><span class="p">:</span>
+    <span class="n">tick_info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+    <span class="c1"># The arrows show the vortex for a minute</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">draw_debug_vector_field</span><span class="p">(</span>
+        <span class="n">vortex_current</span><span class="p">,</span>
+        <span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="n">vector_field_dimensions</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span>
+        <span class="n">spacing</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">arrow_thickness</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+        <span class="n">arrow_size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+        <span class="n">lifetime</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">):</span>
+        <span class="n">seconds</span> <span class="o">=</span> <span class="n">tick</span> <span class="o">/</span> <span class="n">TICKS_PER_SEC</span>
+        <span class="k">if</span> <span class="n">tick</span> <span class="o">&lt;</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
+                <span class="n">location</span> <span class="o">=</span> <span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s2">"LocationSensor"</span><span class="p">]</span>
+                <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span> <span class="o">=</span> <span class="n">vortex_current</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+                <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tick</span> <span class="o">==</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
+                <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">clear_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> s: the vehicles follow the uniform current again"</span><span class="p">)</span>
+
+        <span class="n">tick_info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">tick</span> <span class="o">%</span> <span class="p">(</span><span class="mi">5</span> <span class="o">*</span> <span class="n">TICKS_PER_SEC</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">print_locations</span><span class="p">(</span><span class="n">seconds</span><span class="p">,</span> <span class="n">tick_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 </section>
 </div>
 </div>

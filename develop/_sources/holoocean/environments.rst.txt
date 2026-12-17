@@ -39,6 +39,21 @@ configuration.
    :members:
    :exclude-members: reset, commands
 
+.. _currents-api:
+
+Current Models
+--------------
+
+The current models' settings, which the scenario's ``ocean.currents`` block and
+``env.ocean.currents.set_parameters()`` take for the active model. See :ref:`currents` for usage
+and scenario configuration.
+
+.. autoclass:: holoocean.ocean.currents_models.UniformCurrentsModel
+
+.. autoclass:: holoocean.ocean.currents_models.GaussianCurrentsModel
+
+.. autoclass:: holoocean.ocean.currents_models.LinearCurrentsModel
+
 .. _tide-api:
 
 Tide Control Methods

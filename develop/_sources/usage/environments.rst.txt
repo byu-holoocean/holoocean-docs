@@ -61,7 +61,7 @@ default, given below, when its key is absent.
       "ocean": {
         "tide": {"height": 1.0},
         "waves": {"fft": {"sea_state": 3}},
-        "currents": {"uniform": {}, "vehicle_debugging": True}
+        "currents": {"uniform": {"speed": 0.3, "direction": 0}}
       }
     }
 
@@ -69,7 +69,9 @@ default, given below, when its key is absent.
   :doc:`tides <../env_appearance/tides/tide>`.
 * ``waves``: exactly one wave model, ``"calm"`` or ``"fft"``, with that model's settings as its
   value. Default: calm water. See :ref:`waves <wave-controller>`.
-* ``currents``: the current model, and ``vehicle_debugging`` beside it. Default: no current.
+* ``currents``: the current model, ``"uniform"`` (one current everywhere, with ``speed`` in m/s
+  and ``direction`` in degrees, counter-clockwise from +x),
+  ``"gaussian"`` or ``"linear"``. Default: no current.
   See :ref:`currents`.
 
 Any other key in the block is an error. At runtime each phenomenon's controller is on
@@ -125,6 +127,3 @@ to progress the simulation.
 
 The state returned from ``.tick()`` and ``.step()`` is a dictionary from agent name to sensor 
 dictionary. The sensor dictionary contains the sensor data for that agent.
-
-
-

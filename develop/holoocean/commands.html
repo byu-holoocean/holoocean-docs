@@ -199,8 +199,8 @@ worry about these.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.command.FFTWaveCommand" title="holoocean.command.FFTWaveCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FFTWaveCommand</span></code></a>(param_name, num1[, num2, ...])</p></td>
 <td><p>Configures the waves.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.command.OceanCurrentsCommand" title="holoocean.command.OceanCurrentsCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OceanCurrentsCommand</span></code></a>(name, x, y, z, ...)</p></td>
-<td><p>Share individual current velocities for each agent</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.command.OceanCurrentsCommand" title="holoocean.command.OceanCurrentsCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OceanCurrentsCommand</span></code></a>(kind, name[, values])</p></td>
+<td><p>Configures the ocean currents.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.command.RemoveSensorCommand" title="holoocean.command.RemoveSensorCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RemoveSensorCommand</span></code></a>(agent, sensor)</p></td>
 <td><p>Remove a sensor from an agent</p></td>
@@ -611,11 +611,24 @@ and sends this command; see the <a class="reference internal" href="environments
 </dd></dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="holoocean.command.OceanCurrentsCommand">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">OceanCurrentsCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vehicle_debugging</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.OceanCurrentsCommand" title="Link to this definition"></a></dt>
-<dd><p>Share individual current velocities for each agent</p>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">OceanCurrentsCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.OceanCurrentsCommand" title="Link to this definition"></a></dt>
+<dd><p>Configures the ocean currents. The kind says what the command sets:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"Model"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is the level-wide current model and <code class="docutils literal notranslate"><span class="pre">values</span></code> its numbers, e.g.
+<code class="docutils literal notranslate"><span class="pre">"uniform"</span></code> with its speed in m/s and direction in degrees, counter-clockwise from +x.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"AgentCurrent"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is an agent and <code class="docutils literal notranslate"><span class="pre">values</span></code> = [x, y, z], the agent’s own
+current in m/s in the global frame. It replaces the level-wide model for that agent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"ClearAgentCurrent"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is an agent; it follows the level-wide model again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"VehicleDebug"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is an agent and <code class="docutils literal notranslate"><span class="pre">values</span></code> = [0 or 1], sets the agent’s
+current debug flag. The engine doesn’t draw anything for it yet.</p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ocean_currents</strong> – current velocity per agent</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – One of the kinds above.</p></li>
+<li><p><strong>name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – The model or agent the command applies to.</p></li>
+<li><p><strong>values</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>, optional) – The kind’s numbers.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>

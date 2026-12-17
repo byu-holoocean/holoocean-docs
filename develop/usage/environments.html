@@ -154,7 +154,7 @@ default, given below, when its key is absent.</p>
   <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
     <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
     <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
-    <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+    <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}</span>
   <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -164,7 +164,9 @@ default, given below, when its key is absent.</p>
 <a class="reference internal" href="../env_appearance/tides/tide.html"><span class="doc">tides</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">waves</span></code>: exactly one wave model, <code class="docutils literal notranslate"><span class="pre">"calm"</span></code> or <code class="docutils literal notranslate"><span class="pre">"fft"</span></code>, with that model’s settings as its
 value. Default: calm water. See <a class="reference internal" href="../env_appearance/waves/waves.html#wave-controller"><span class="std std-ref">waves</span></a>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">currents</span></code>: the current model, and <code class="docutils literal notranslate"><span class="pre">vehicle_debugging</span></code> beside it. Default: no current.
+<li><p><code class="docutils literal notranslate"><span class="pre">currents</span></code>: the current model, <code class="docutils literal notranslate"><span class="pre">"uniform"</span></code> (one current everywhere, with <code class="docutils literal notranslate"><span class="pre">speed</span></code> in m/s
+and <code class="docutils literal notranslate"><span class="pre">direction</span></code> in degrees, counter-clockwise from +x),
+<code class="docutils literal notranslate"><span class="pre">"gaussian"</span></code> or <code class="docutils literal notranslate"><span class="pre">"linear"</span></code>. Default: no current.
 See <a class="reference internal" href="../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>.</p></li>
 </ul>
 <p>Any other key in the block is an error. At runtime each phenomenon’s controller is on

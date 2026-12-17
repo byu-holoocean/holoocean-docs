@@ -53,10 +53,12 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../agents.html#using-agents">Using Agents</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="agent-config.html">Agent Configuration</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Ocean Currents Controller</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#configuring-scenario-for-currents">Configuring Scenario for Currents</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#change-current">Change Current</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#custom-currents">Custom Currents</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#drawing-vector-fields">Drawing Vector Fields</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#current-models">Current Models</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuring-in-a-scenario">Configuring in a Scenario</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#changing-currents-at-runtime">Changing Currents at Runtime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#individual-vehicle-currents">Individual Vehicle Currents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drawing-the-current">Drawing the Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#environment-resets">Environment Resets</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="control-schemes.html">Control Schemes</a></li>
@@ -114,67 +116,187 @@
 <div itemprop="articleBody">
 <section id="ocean-currents-controller">
 <span id="currents"></span><h1>Ocean Currents Controller<a class="headerlink" href="#ocean-currents-controller" title="Link to this heading"></a></h1>
-<p>HoloOcean worlds can optionally simulate the dynamic effects of real ocean currents on your
-vehicle. This allows for the testing of more rigorous vehicle navigation or the difficulties
-that currents could pose to completing a vehicle mission.</p>
+<p>HoloOcean worlds can simulate ocean currents acting on your vehicles. A current drags each
+vehicle at its center of mass, and the CougUV and TorpedoAUV fins feel the current at each fin.
+This lets you test navigation, station keeping or a mission against the water moving around the
+vehicle.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>As of now, ocean currents do not work when using Fossen Dynamics for the vehicle controllers.</p>
 </div>
-<section id="configuring-scenario-for-currents">
-<h2>Configuring Scenario for Currents<a class="headerlink" href="#configuring-scenario-for-currents" title="Link to this heading"></a></h2>
-<p>Currents are defined as velocity vectors that are applied to the vehicle.</p>
+<p>A current is given by a speed in m/s and a direction in degrees.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This ocean currents vector is in the global frame.</p>
+<p>Directions are in the global frame, not the vehicle’s frame: 0° points along +x, and angles
+increase counter-clockwise (from +x toward +y) seen from above. This holds for the models
+and for each vehicle’s own current.</p>
 </div>
-<p>Currents are always active, and naturally default to a velocity of [0, 0, 0] for everywhere in the world.
-The currents go under <code class="docutils literal notranslate"><span class="pre">"currents"</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by
-the current model:</p>
+<p>There are two ways to set a current, and they can be combined:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">"uniform"</span></code>: no current across the level; each vehicle’s own current is set at runtime. It
-is also the model when <code class="docutils literal notranslate"><span class="pre">currents</span></code> is left out.</p></li>
+<li><p>A <strong>current model</strong> sets the current for the whole world, from the scenario or at runtime.</p></li>
+<li><p>A <strong>vehicle’s own current</strong> replaces the model’s current for that one vehicle.</p></li>
 </ul>
-<p>Optional debugging lines can be turned on with <code class="docutils literal notranslate"><span class="pre">vehicle_debugging</span></code>, beside the model key:</p>
+<p>Every setting is described in the <a class="reference internal" href="../../holoocean/environments.html#currents-api"><span class="std std-ref">currents API</span></a>.</p>
+<section id="current-models">
+<h2>Current Models<a class="headerlink" href="#current-models" title="Link to this heading"></a></h2>
+<p>The model is picked by its name in the scenario. Each model takes a <code class="docutils literal notranslate"><span class="pre">speed</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">direction</span></code>; the <code class="docutils literal notranslate"><span class="pre">gaussian</span></code> and <code class="docutils literal notranslate"><span class="pre">linear</span></code> models also place a centerline in the world.</p>
+<section id="uniform">
+<h3>Uniform<a class="headerlink" href="#uniform" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">"uniform"</span></code>: the same current everywhere. It is the model when the scenario names none.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
+<td><p>m/s</p></td>
+<td><p>0</p></td>
+<td><p>The current’s speed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td><p>deg</p></td>
+<td><p>0</p></td>
+<td><p>The direction it flows, counter-clockwise from +x</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">90</span><span class="p">}}}</span>
+</pre></div>
+</div>
+</section>
+<section id="gaussian">
+<h3>Gaussian<a class="headerlink" href="#gaussian" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">"gaussian"</span></code>: a current, such as a jet or a river outflow, that flows along a centerline and
+weakens with the horizontal distance from it. At a distance <code class="docutils literal notranslate"><span class="pre">d</span></code> from the centerline the speed
+is <code class="docutils literal notranslate"><span class="pre">speed</span> <span class="pre">*</span> <span class="pre">exp(-d²</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">sigma²))</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
+<td><p>m/s</p></td>
+<td><p>0</p></td>
+<td><p>The speed on the centerline</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td><p>deg</p></td>
+<td><p>0</p></td>
+<td><p>The direction it flows, counter-clockwise from +x</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">location</span></code></p></td>
+<td><p>m</p></td>
+<td><p>[0, 0, 0]</p></td>
+<td><p>A point [x, y, z] on the centerline; <code class="docutils literal notranslate"><span class="pre">z</span></code> is not used yet</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code></p></td>
+<td><p>m</p></td>
+<td><p>5000</p></td>
+<td><p>The width of the current: larger is wider</p></td>
+</tr>
+</tbody>
+</table>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
-   <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+   <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"gaussian"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+   <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Turning on debug lines will generate three debugging lines per vehicle, indicating gravity force, buoyancy force,
-and ocean current velocity, all at the center of mass of the vehicle. The image below demonstrates this:</p>
-<img alt="../../_images/CurrentDebugLines.png" src="../../_images/CurrentDebugLines.png"/>
-<p>The debug lines can also be turned on or off during a run:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"vehicle_debugging"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+</section>
+<section id="linear">
+<h3>Linear<a class="headerlink" href="#linear" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">"linear"</span></code>: a current that flows along a centerline and weakens at a constant rate with the
+horizontal distance from it, down to zero. At a distance <code class="docutils literal notranslate"><span class="pre">d</span></code> from the centerline the speed is
+<code class="docutils literal notranslate"><span class="pre">max(0,</span> <span class="pre">speed</span> <span class="pre">-</span> <span class="pre">shear</span> <span class="pre">*</span> <span class="pre">d)</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
+<td><p>m/s</p></td>
+<td><p>0</p></td>
+<td><p>The speed on the centerline</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">direction</span></code></p></td>
+<td><p>deg</p></td>
+<td><p>0</p></td>
+<td><p>The direction it flows, counter-clockwise from +x</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">location</span></code></p></td>
+<td><p>m</p></td>
+<td><p>[0, 0, 0]</p></td>
+<td><p>A point [x, y, z] on the centerline; <code class="docutils literal notranslate"><span class="pre">z</span></code> is not used yet</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shear</span></code></p></td>
+<td><p>m/s/m</p></td>
+<td><p>0.01</p></td>
+<td><p>How much the speed drops for each meter from the centerline</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+   <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"linear"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"shear"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">}</span>
+   <span class="p">}</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
-<section id="change-current">
-<h2>Change Current<a class="headerlink" href="#change-current" title="Link to this heading"></a></h2>
-<p>To give one vehicle its own current, call <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> with the
-name of the vehicle and the current vector in m/s. <code class="docutils literal notranslate"><span class="pre">clear_agent_current()</span></code> removes it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+</section>
+<section id="configuring-in-a-scenario">
+<h2>Configuring in a Scenario<a class="headerlink" href="#configuring-in-a-scenario" title="Link to this heading"></a></h2>
+<p>The currents go under <code class="docutils literal notranslate"><span class="pre">"currents"</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by
+the model’s name, with that model’s settings as its value. Settings left out take their
+defaults, so <code class="docutils literal notranslate"><span class="pre">{"uniform":</span> <span class="pre">{}}</span></code> or leaving <code class="docutils literal notranslate"><span class="pre">currents</span></code> out gives no current.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}}</span>
+</pre></div>
+</div>
+<p>An unknown model or setting, more than one model, or an invalid value raises a
+<code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and nothing is sent.</p>
+</section>
+<section id="changing-currents-at-runtime">
+<h2>Changing Currents at Runtime<a class="headerlink" href="#changing-currents-at-runtime" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_parameters()</span></code> changes the active model’s settings while the
+simulation runs. Settings left out keep their values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">90</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>The model itself is the one the scenario names; <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> only takes that model’s
+settings.</p>
+</section>
+<section id="individual-vehicle-currents">
+<h2>Individual Vehicle Currents<a class="headerlink" href="#individual-vehicle-currents" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> gives one vehicle its own uniform current, with a speed in m/s
+and a direction in degrees, as for the models. It replaces the model’s current for that vehicle,
+whatever the model is, until <code class="docutils literal notranslate"><span class="pre">clear_agent_current()</span></code> removes it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span>
 <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">clear_agent_current</span><span class="p">(</span><span class="s2">"auv0"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">env.set_ocean_currents()</span></code> and the top-level <code class="docutils literal notranslate"><span class="pre">"current"</span></code> scenario key still work but are
-deprecated. Setting the currents both in <code class="docutils literal notranslate"><span class="pre">"current"</span></code> and in <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> is an error.</p>
-</div>
-</section>
 <section id="custom-currents">
-<h2>Custom Currents<a class="headerlink" href="#custom-currents" title="Link to this heading"></a></h2>
-<p>HoloOcean provides a lot of freedom for creating custom ocean current dynamics in your simulation.
-If you wish to simulate location-dependent currents, it can be accomplished by creating a simple
-vector field function that takes in location and outputs a vector at that location. Then, by adding
-a location sensor to each vehicle you wish to apply the currents to, you can pull vehicle location
-at each tick, pass that into your vector field function to get current velocity at each location,
-and apply that to each vehicle individually. Here’s a short example of what that might look like
-(This assumes that “env” is your environment object variable):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">vector_field</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
+<h3>Custom currents<a class="headerlink" href="#custom-currents" title="Link to this heading"></a></h3>
+<p>Individual vehicle currents can follow a current you compute yourself. Write a function that gives
+the current’s speed and direction at a location, read each vehicle’s location every tick with a
+<code class="docutils literal notranslate"><span class="pre">LocationSensor</span></code>, and give each vehicle the current at its location:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">current_at</span><span class="p">(</span><span class="n">location</span><span class="p">):</span>
    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">location</span>
-   <span class="k">return</span> <span class="p">[</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">z</span><span class="p">]</span>
+   <span class="c1"># Flows toward the origin, faster farther from it</span>
+   <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="o">-</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">x</span><span class="p">))</span>
 
 <span class="n">vehicles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="s2">"auv1"</span><span class="p">,</span> <span class="s2">"auv2"</span><span class="p">]</span>
 
@@ -183,45 +305,54 @@ and apply that to each vehicle individually. Here’s a short example of what th
 
    <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
       <span class="n">location</span> <span class="o">=</span> <span class="n">tick_info</span><span class="p">[</span><span class="n">vehicle</span><span class="p">][</span><span class="s2">"LocationSensor"</span><span class="p">]</span>
-      <span class="n">ocean_current_velocity</span> <span class="o">=</span> <span class="n">vector_field</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
-      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
+      <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span> <span class="o">=</span> <span class="n">current_at</span><span class="p">(</span><span class="n">location</span><span class="p">)</span>
+      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>If you wish to implement time dependent currents, you can create a new vector field function that takes
-in time as a parameter and outputs a vector for ocean currents at that time. You can also try adding location
-to the mix as well to simulate time and location dependency. Then, loop through the different vehicles
-and apply that current to each. Here’s an example:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">vector_field</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
-   <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
-   <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
-   <span class="n">z</span> <span class="o">=</span> <span class="o">-</span><span class="mf">.5</span>
-   <span class="k">return</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">]</span>
+<p>A current that changes over time works the same way, with the time in place of the location:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">current_at</span><span class="p">(</span><span class="n">time</span><span class="p">):</span>
+   <span class="c1"># A current that slowly turns around, like a tidal stream</span>
+   <span class="k">return</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">time</span>
 
 <span class="n">time</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">vehicles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"auv0"</span><span class="p">,</span> <span class="s2">"auv1"</span><span class="p">,</span> <span class="s2">"auv2"</span><span class="p">]</span>
 
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
    <span class="n">tick_info</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
-   <span class="n">ocean_current_velocity</span> <span class="o">=</span> <span class="n">vector_field</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
+   <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span> <span class="o">=</span> <span class="n">current_at</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
    <span class="n">time</span> <span class="o">+=</span> <span class="mi">1</span>
 
    <span class="k">for</span> <span class="n">vehicle</span> <span class="ow">in</span> <span class="n">vehicles</span><span class="p">:</span>
-      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">ocean_current_velocity</span><span class="p">)</span>
+      <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_agent_current</span><span class="p">(</span><span class="n">vehicle</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">direction</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The <a class="reference internal" href="../../examples/examples/ocean-currents.html#ocean-currents-example"><span class="std std-ref">ocean currents example</span></a> shows using both a currents model and
+individual vehicle currents.</p>
 </section>
-<section id="drawing-vector-fields">
-<h2>Drawing Vector Fields<a class="headerlink" href="#drawing-vector-fields" title="Link to this heading"></a></h2>
+</section>
+<section id="drawing-the-current">
+<h2>Drawing the Current<a class="headerlink" href="#drawing-the-current" title="Link to this heading"></a></h2>
 <img alt="../../_images/DrawDebugVectorField.png" src="../../_images/DrawDebugVectorField.png"/>
-<p>There is an additional environment command called <code class="docutils literal notranslate"><span class="pre">draw_debug_vector_field</span></code> that allows you to render a 3D matrix of
-vectors to get a better feel for your current field. Just make sure that your function takes in a location vector
-and outputs a current velocity vector. Required parameters for this command are a vector field function to simulate
-the current flow and a location vector around which to generate the vector field. Other optional parameters include
-the dimensions of the vector field generated, the spacing between the vectors, vector thickness, arrow size scale,
-and the lifetime of the vector field generated. For more info on all function parameters, see the API documentation:
-<a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field" title="holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field"><code class="xref py py-class docutils literal notranslate"><span class="pre">draw_debug_vector_field</span></code></a>.</p>
-<p>If you want to see an example of this in action, take a look at the <a class="reference internal" href="../../examples/examples/ocean-currents.html#ocean-currents-example"><span class="std std-ref">ocean-currents</span></a>
-example.</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.draw_debug_vector_field()</span></code> draws arrows from a function you give it, which takes a location
+[x, y, z] and returns the current there as <code class="docutils literal notranslate"><span class="pre">(speed,</span> <span class="pre">direction)</span></code>, like the functions under
+<a class="reference internal" href="#custom-currents">Custom currents</a>. It draws your function, not the model the engine uses: to see a model’s
+current, write the model’s formula from <a class="reference internal" href="#current-models">Current Models</a> as a function, as the
+<a class="reference internal" href="../../examples/examples/ocean-currents.html#ocean-currents-example"><span class="std std-ref">ocean currents example</span></a> does. Its other parameters set the size of
+the field, the spacing, thickness and length of the arrows, and how long they last: see
+<a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field" title="holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field"><code class="xref py py-meth docutils literal notranslate"><span class="pre">draw_debug_vector_field()</span></code></a>.</p>
+</section>
+<section id="environment-resets">
+<h2>Environment Resets<a class="headerlink" href="#environment-resets" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">env.reset()</span></code> reloads the level and applies the scenario’s currents again, so runtime changes
+and every vehicle’s own current are cleared.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.set_ocean_currents()</span></code>, which takes a velocity [x, y, z] in m/s, and the top-level
+<code class="docutils literal notranslate"><span class="pre">"current"</span></code> scenario key still work but are deprecated: use
+<code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> and <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code>. Setting the currents both
+in <code class="docutils literal notranslate"><span class="pre">"current"</span></code> and in <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code> is an error. A <code class="docutils literal notranslate"><span class="pre">draw_debug_vector_field()</span></code>
+function that returns a velocity [x, y, z] also still works but is deprecated.</p>
+</div>
 </section>
 </section>
 </div>

@@ -4,131 +4,214 @@
 Ocean Currents Controller
 =========================
 
-HoloOcean worlds can optionally simulate the dynamic effects of real ocean currents on your 
-vehicle. This allows for the testing of more rigorous vehicle navigation or the difficulties 
-that currents could pose to completing a vehicle mission.
+HoloOcean worlds can simulate ocean currents acting on your vehicles. A current drags each
+vehicle at its center of mass, and the CougUV and TorpedoAUV fins feel the current at each fin.
+This lets you test navigation, station keeping or a mission against the water moving around the
+vehicle.
 
 .. note::
 
    As of now, ocean currents do not work when using Fossen Dynamics for the vehicle controllers.
 
-Configuring Scenario for Currents
-=================================
-
-Currents are defined as velocity vectors that are applied to the vehicle. 
+A current is given by a speed in m/s and a direction in degrees.
 
 .. note::
 
-   This ocean currents vector is in the global frame.
-   
-Currents are always active, and naturally default to a velocity of [0, 0, 0] for everywhere in the world.
-The currents go under ``"currents"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by
-the current model:
+   Directions are in the global frame, not the vehicle's frame: 0° points along +x, and angles
+   increase counter-clockwise (from +x toward +y) seen from above. This holds for the models
+   and for each vehicle's own current.
 
-* ``"uniform"``: no current across the level; each vehicle's own current is set at runtime. It
-  is also the model when ``currents`` is left out.
+There are two ways to set a current, and they can be combined:
 
-Optional debugging lines can be turned on with ``vehicle_debugging``, beside the model key:
+* A **current model** sets the current for the whole world, from the scenario or at runtime.
+* A **vehicle's own current** replaces the model's current for that one vehicle.
+
+Every setting is described in the :ref:`currents API<currents-api>`.
+
+
+Current Models
+==============
+
+The model is picked by its name in the scenario. Each model takes a ``speed`` and a
+``direction``; the ``gaussian`` and ``linear`` models also place a centerline in the world.
+
+Uniform
+-------
+
+``"uniform"``: the same current everywhere. It is the model when the scenario names none.
+
+===============  =====  =======  =============================================
+Setting          Unit   Default  Description
+===============  =====  =======  =============================================
+``speed``        m/s    0        The current's speed
+``direction``    deg    0        The direction it flows, counter-clockwise from +x
+===============  =====  =======  =============================================
+
+.. code-block:: python
+
+   "ocean": {"currents": {"uniform": {"speed": 0.3, "direction": 90}}}
+
+Gaussian
+--------
+
+``"gaussian"``: a current, such as a jet or a river outflow, that flows along a centerline and
+weakens with the horizontal distance from it. At a distance ``d`` from the centerline the speed
+is ``speed * exp(-d² / (2 sigma²))``.
+
+===============  =====  ===========  ==========================================
+Setting          Unit   Default      Description
+===============  =====  ===========  ==========================================
+``speed``        m/s    0            The speed on the centerline
+``direction``    deg    0            The direction it flows, counter-clockwise from +x
+``location``     m      [0, 0, 0]    A point [x, y, z] on the centerline; ``z`` is not used yet
+``sigma``        m      5000         The width of the current: larger is wider
+===============  =====  ===========  ==========================================
 
 .. code-block:: python
 
    "ocean": {
-      "currents": {"uniform": {}, "vehicle_debugging": True}
+      "currents": {
+         "gaussian": {"speed": 0.5, "direction": 0, "location": [0, 10, 0], "sigma": 20}
+      }
    }
 
-Turning on debug lines will generate three debugging lines per vehicle, indicating gravity force, buoyancy force,
-and ocean current velocity, all at the center of mass of the vehicle. The image below demonstrates this:
+Linear
+------
 
-.. image:: ./images/CurrentDebugLines.png
+``"linear"``: a current that flows along a centerline and weakens at a constant rate with the
+horizontal distance from it, down to zero. At a distance ``d`` from the centerline the speed is
+``max(0, speed - shear * d)``.
 
-The debug lines can also be turned on or off during a run:
-
-.. code-block:: python
-
-   env.ocean.currents.set_parameters({"vehicle_debugging": True})
-
-
-Change Current
-==============
-
-To give one vehicle its own current, call ``env.ocean.currents.set_agent_current()`` with the
-name of the vehicle and the current vector in m/s. ``clear_agent_current()`` removes it.
+===============  =======  ===========  ========================================
+Setting          Unit     Default      Description
+===============  =======  ===========  ========================================
+``speed``        m/s      0            The speed on the centerline
+``direction``    deg      0            The direction it flows, counter-clockwise from +x
+``location``     m        [0, 0, 0]    A point [x, y, z] on the centerline; ``z`` is not used yet
+``shear``        m/s/m    0.01         How much the speed drops for each meter from the centerline
+===============  =======  ===========  ========================================
 
 .. code-block:: python
 
-   env.ocean.currents.set_agent_current("auv0", [1.5, 1, 0])
+   "ocean": {
+      "currents": {
+         "linear": {"speed": 0.5, "direction": 0, "location": [0, 10, 0], "shear": 0.05}
+      }
+   }
+
+
+Configuring in a Scenario
+=========================
+
+The currents go under ``"currents"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by
+the model's name, with that model's settings as its value. Settings left out take their
+defaults, so ``{"uniform": {}}`` or leaving ``currents`` out gives no current.
+
+.. code-block:: python
+
+   "ocean": {"currents": {"uniform": {"speed": 0.3, "direction": 0}}}
+
+An unknown model or setting, more than one model, or an invalid value raises a
+``HoloOceanException``, and nothing is sent.
+
+
+Changing Currents at Runtime
+============================
+
+``env.ocean.currents.set_parameters()`` changes the active model's settings while the
+simulation runs. Settings left out keep their values:
+
+.. code-block:: python
+
+   env.ocean.currents.set_parameters({"speed": 0.5, "direction": 90})
+
+The model itself is the one the scenario names; ``set_parameters()`` only takes that model's
+settings.
+
+
+Individual Vehicle Currents
+===========================
+
+``env.ocean.currents.set_agent_current()`` gives one vehicle its own uniform current, with a speed in m/s
+and a direction in degrees, as for the models. It replaces the model's current for that vehicle,
+whatever the model is, until ``clear_agent_current()`` removes it:
+
+.. code-block:: python
+
+   env.ocean.currents.set_agent_current("auv0", 1.5, 45)
    env.ocean.currents.clear_agent_current("auv0")
 
-.. note::
+Custom currents
+---------------
 
-   ``env.set_ocean_currents()`` and the top-level ``"current"`` scenario key still work but are
-   deprecated. Setting the currents both in ``"current"`` and in ``ocean.currents`` is an error.
-
-
-Custom Currents
-===============
-
-HoloOcean provides a lot of freedom for creating custom ocean current dynamics in your simulation. 
-If you wish to simulate location-dependent currents, it can be accomplished by creating a simple 
-vector field function that takes in location and outputs a vector at that location. Then, by adding 
-a location sensor to each vehicle you wish to apply the currents to, you can pull vehicle location 
-at each tick, pass that into your vector field function to get current velocity at each location, 
-and apply that to each vehicle individually. Here's a short example of what that might look like 
-(This assumes that "env" is your environment object variable):
+Individual vehicle currents can follow a current you compute yourself. Write a function that gives
+the current's speed and direction at a location, read each vehicle's location every tick with a
+``LocationSensor``, and give each vehicle the current at its location:
 
 .. code-block:: python
 
-   def vector_field(location):
+   def current_at(location):
       x, y, z = location
-      return [-x, -y, -z]
-   
+      # Flows toward the origin, faster farther from it
+      return np.hypot(x, y), np.degrees(np.arctan2(-y, -x))
+
    vehicles = ["auv0", "auv1", "auv2"]
-   
+
    while True:
       tick_info = env.tick()
 
       for vehicle in vehicles:
          location = tick_info[vehicle]["LocationSensor"]
-         ocean_current_velocity = vector_field(location)
-         env.ocean.currents.set_agent_current(vehicle, ocean_current_velocity)
+         speed, direction = current_at(location)
+         env.ocean.currents.set_agent_current(vehicle, speed, direction)
 
-If you wish to implement time dependent currents, you can create a new vector field function that takes 
-in time as a parameter and outputs a vector for ocean currents at that time. You can also try adding location 
-to the mix as well to simulate time and location dependency. Then, loop through the different vehicles 
-and apply that current to each. Here's an example:
+A current that changes over time works the same way, with the time in place of the location:
 
 .. code-block:: python
 
-   def vector_field(time):
-      x = np.sin(time)
-      y = np.cos(time)
-      z = -.5
-      return [x, y, z]
-   
+   def current_at(time):
+      # A current that slowly turns around, like a tidal stream
+      return 0.5, 0.1 * time
+
    time = 0
    vehicles = ["auv0", "auv1", "auv2"]
 
    while True:
       tick_info = env.tick()
-      ocean_current_velocity = vector_field(time)
+      speed, direction = current_at(time)
       time += 1
 
       for vehicle in vehicles:
-         env.ocean.currents.set_agent_current(vehicle, ocean_current_velocity)
+         env.ocean.currents.set_agent_current(vehicle, speed, direction)
+
+The :ref:`ocean currents example<ocean-currents_example>` shows using both a currents model and 
+individual vehicle currents.
 
 
-Drawing Vector Fields
-=====================
+Drawing the Current
+===================
 
 .. image:: ./images/DrawDebugVectorField.png
 
-There is an additional environment command called ``draw_debug_vector_field`` that allows you to render a 3D matrix of 
-vectors to get a better feel for your current field. Just make sure that your function takes in a location vector 
-and outputs a current velocity vector. Required parameters for this command are a vector field function to simulate 
-the current flow and a location vector around which to generate the vector field. Other optional parameters include 
-the dimensions of the vector field generated, the spacing between the vectors, vector thickness, arrow size scale, 
-and the lifetime of the vector field generated. For more info on all function parameters, see the API documentation:
-:py:class:`~holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field`.
+``env.draw_debug_vector_field()`` draws arrows from a function you give it, which takes a location
+[x, y, z] and returns the current there as ``(speed, direction)``, like the functions under
+`Custom currents`_. It draws your function, not the model the engine uses: to see a model's
+current, write the model's formula from `Current Models`_ as a function, as the
+:ref:`ocean currents example<ocean-currents_example>` does. Its other parameters set the size of
+the field, the spacing, thickness and length of the arrows, and how long they last: see
+:py:meth:`~holoocean.environments.HoloOceanEnvironment.draw_debug_vector_field`.
 
-If you want to see an example of this in action, take a look at the :ref:`ocean-currents<ocean-currents_example>` 
-example.
+
+Environment Resets
+==================
+
+``env.reset()`` reloads the level and applies the scenario's currents again, so runtime changes
+and every vehicle's own current are cleared.
+
+.. note::
+
+   ``env.set_ocean_currents()``, which takes a velocity [x, y, z] in m/s, and the top-level
+   ``"current"`` scenario key still work but are deprecated: use
+   ``env.ocean.currents.set_agent_current()`` and ``ocean.currents``. Setting the currents both
+   in ``"current"`` and in ``ocean.currents`` is an error. A ``draw_debug_vector_field()``
+   function that returns a velocity [x, y, z] also still works but is deprecated.
