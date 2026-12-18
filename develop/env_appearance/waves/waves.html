@@ -128,6 +128,14 @@
   <section id="fft-waves">
 <span id="wave-controller"></span><h1>FFT Waves<a class="headerlink" href="#fft-waves" title="Link to this heading"></a></h1>
 <p>HoloOcean worlds have FFT wave settings that can be configured, either with the scenario or real time with commands. The FFT waves will impact the buoyancy of the surface vessel and the movement of underwater vehicles while they are close to the surface.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The FFT waves move with Unreal’s world time, not the simulation clock. World time
+advances on every frame the engine runs, including the frames the client runs with the
+clock held, such as a reset’s pre-start frames and <code class="docutils literal notranslate"><span class="pre">tick(tick_clock=False)</span></code>. The waves
+keep moving on those frames, as physics does, while <code class="docutils literal notranslate"><span class="pre">state[&quot;t&quot;]</span></code>, the tide and the
+time of day stay where they are. World time starts again at 0 on every reset.</p>
+</div>
 <figure class="align-center" id="id1">
 <a class="reference internal image-reference" href="../../_images/ss1.gif"><img alt="Sea state 1 on pier harbor" src="../../_images/ss1.gif" style="width: 800px;" /></a>
 <figcaption>
@@ -148,7 +156,7 @@
 </figure>
 <section id="configuring-fft-waves">
 <h2>Configuring FFT Waves<a class="headerlink" href="#configuring-fft-waves" title="Link to this heading"></a></h2>
-<p>Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under <code class="docutils literal notranslate"><span class="pre">&quot;waves&quot;</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by the wave model: <code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code> for FFT waves. Without it the water is calm, and FFT waves don’t spawn.</p>
+<p>Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under <code class="docutils literal notranslate"><span class="pre">&quot;waves&quot;</span></code> in the scenario’s <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by the wave model: <code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code> for FFT waves. Without it the water is calm: vehicles feel flat water, though the surface still shows small ripples.</p>
 <section id="in-a-scenario">
 <h3>In a Scenario<a class="headerlink" href="#in-a-scenario" title="Link to this heading"></a></h3>
 <p>To setup FFT waves in your config file, you can either define a sea state or define various wave parameters.</p>
@@ -190,6 +198,8 @@ use for all four cascades. An unknown setting or an invalid value raises a
 <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and nothing is sent.</p>
 <p><code class="docutils literal notranslate"><span class="pre">sea_state</span></code> sets the wind speed from a table (see <a class="reference internal" href="#sea-state-values">Sea State values</a>), so a <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>
 given with it replaces the sea state’s wind speed.</p>
+<p>The waves move under the ocean’s <code class="docutils literal notranslate"><span class="pre">gravity</span></code> (see the <a class="reference internal" href="../../usage/environments.html#ocean-block"><span class="std std-ref">ocean block</span></a>), which
+sets their speed.</p>
 <p>Every setting is described in the <a class="reference internal" href="../../holoocean/environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p>
 </section>
 <section id="during-a-simulation">
@@ -205,8 +215,17 @@ given with it replaces the sea state’s wind speed.</p>
 <span class="p">})</span>
 </pre></div>
 </div>
-<p>These changes need FFT waves in the scenario; without them they raise a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>.</p>
+<p>These changes need FFT waves to be the active wave model, from the scenario or from
+<code class="docutils literal notranslate"><span class="pre">set_model()</span></code>; otherwise they raise a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>.</p>
 <p>While you are able to change every parameter regarding FFT waves, the best ones to change are <code class="docutils literal notranslate"><span class="pre">sea_state</span></code> or <code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_direction</span></code>, <code class="docutils literal notranslate"><span class="pre">wind_directionality</span></code> and <code class="docutils literal notranslate"><span class="pre">wind_tighten</span></code>, as they have the most influence while retaining realism.</p>
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_model()</span></code> switches the wave model, with that model’s settings.
+<code class="docutils literal notranslate"><span class="pre">set_model(&quot;calm&quot;)</span></code> removes the FFT ocean, so vehicles feel flat water again, and
+<code class="docutils literal notranslate"><span class="pre">set_model(&quot;fft&quot;,</span> <span class="pre">{...})</span></code> brings it back, starting from the default settings plus the ones
+given:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"calm"</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"fft"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+</pre></div>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code class="docutils literal notranslate"><span class="pre">env.fftwaves</span></code> and its <code class="docutils literal notranslate"><span class="pre">fft_sea_state()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_scalars()</span></code>, <code class="docutils literal notranslate"><span class="pre">fft_wave_cascades()</span></code>
@@ -216,7 +235,10 @@ take the engine’s names (<code class="docutils literal notranslate"><span clas
 (<code class="docutils literal notranslate"><span class="pre">wind_speed</span></code>). <code class="docutils literal notranslate"><span class="pre">env.fftwaves.set_sea_state()</span></code> has been removed, because it used its own
 sea state table; use <code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters({&quot;sea_state&quot;:</span> <span class="pre">n})</span></code>. The top-level
 <code class="docutils literal notranslate"><span class="pre">fft_waves</span></code> scenario key still works but is deprecated: use
-<code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;:</span> <span class="pre">{&quot;waves&quot;:</span> <span class="pre">{&quot;fft&quot;:</span> <span class="pre">{...}}}</span></code>. Setting the waves both ways is an error.</p>
+<code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;:</span> <span class="pre">{&quot;waves&quot;:</span> <span class="pre">{&quot;fft&quot;:</span> <span class="pre">{...}}}</span></code>. Setting the waves both ways is an error. The
+<code class="docutils literal notranslate"><span class="pre">wave_speed</span></code> setting and <code class="docutils literal notranslate"><span class="pre">set_gravity()</span></code> still work but are deprecated: use the ocean’s
+<code class="docutils literal notranslate"><span class="pre">gravity</span></code>. <code class="docutils literal notranslate"><span class="pre">wave_speed</span></code> was the gravity the waves move under, and still sets it for the
+waves only.</p>
 </div>
 </section>
 <section id="default-values">
@@ -238,7 +260,7 @@ sea state table; use <code class="docutils literal notranslate"><span class="pre
 <li><p>Repeat Period: 1000.0</p></li>
 <li><p>Roughness Power: 0.5</p></li>
 <li><p>Num Roughness Samples: 128</p></li>
-<li><p>Wave Speed: 9.8</p></li>
+<li><p>Gravity: the ocean’s <code class="docutils literal notranslate"><span class="pre">gravity</span></code> (9.8)</p></li>
 <li><p>Boat Buoyancy: 1 (true)</p></li>
 <li><p>Wave Force: 1</p></li>
 <li><p>Max Influence Depth: 10</p></li>

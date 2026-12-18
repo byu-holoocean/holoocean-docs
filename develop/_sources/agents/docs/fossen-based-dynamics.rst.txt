@@ -59,6 +59,9 @@ There is a list of keys that are connected to the Fossen dynamics models. This i
 .. note::
     Mass and other default vehicle parameters set in the HoloOcean engine are ignored when using 
     the "Custom Dynamics" control scheme. The Fossen models account for these separately.
+    Likewise, the Fossen models use their own water density (``rho``, 1026 kg/m³ by default,
+    1025 for the Otter) and gravity (9.81 m/s²), not the ocean's ``water_density`` and
+    ``gravity``.
 
 
 .. Adding Custom Fossen Dynamics

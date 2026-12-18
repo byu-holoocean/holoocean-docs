@@ -48,10 +48,17 @@ Changes
 - Changed sensors without ``Hz`` to be measured every tick at any tick rate. Their ``Hz`` used to be filled in, and written into the scenario, as the ``ticks_per_sec`` at load, so after ``set_ticks_per_sec()`` and a reset they ran at the old rate
 - Moved the tide into the engine: a tide provider on ``AHolodeckOcean`` runs the cycle and ``max_rate``, and the tide controller sends each change once instead of a water level every tick. The tide steps once each tick of the simulation clock, so it holds still through the frames the client runs with the clock held, such as a reset's pre-start frames and ``tick(tick_clock=False)``
 - Deprecated, still working for one release: the tide controller's ``get_water_level()``, ``get_target_level()`` and ``get_cycle_height()``, which now work out the level the tide is moving toward from its settings, so ``get_water_level()`` no longer lags behind while ``max_rate`` limits a change; and its ``get_ticks()``, ``get_ticks_per_sec()`` and ``update_tide()``, which the environment no longer needs
+- Added the engine's wave provider to ``AHolodeckOcean``. It holds the active wave model, ``calm`` or ``fft``; the FFT model spawns its own water zone and removes it when another model replaces it. One keyed ``WavesCommand`` replaces ``FFTWaveCommand`` and ``SpawnWaterZoneCommand``, and the game mode no longer spawns the water zone. The level's wave visuals stay on under every model, so calm water still shows small ripples
+- Added ``set_model()`` to ``env.ocean.waves`` and ``env.ocean.currents``, which switches the model while the simulation runs, starting from its defaults plus the settings given; ``env.ocean.waves.set_model("calm")`` removes the FFT ocean
+- Changed vehicles, rain and the debug lines to read the water surface from ``AHolodeckOcean``, which the active wave model answers, rather than finding the FFT water zone themselves; vehicles follow ``set_model()`` during a run. Floating objects in the level now follow the water every frame, even with no vehicles
+- Added ``ocean.gravity`` and ``ocean.water_density``, also set at runtime with ``env.ocean.set_parameters()``. Gravity defaults to the world's (9.8 m/s²) and sets Unreal's world gravity, so the physics, every agent, the IMU and the FFT waves use the same value; the BlueROV2 and HoveringAUV PD controllers now use it too, where they used 9.81. Water density defaults to 997 kg/m³ and every force the water exerts uses it. A vehicle's volume is its mass divided by the density, so neutrally buoyant vehicles stay neutral in denser water, which raises drag and fin forces
+- Deprecated, still working for one release: the FFT ``wave_speed`` setting, which was the gravity the waves move under, not their speed; the ocean's ``gravity`` now sets it. It still sets the waves' gravity on its own. ``set_gravity()`` now points to ``env.ocean.set_parameters({"gravity": ...})``
 
 Bug Fixes
 ---------
 
+- Fixed the sea state table in the wave docs, which didn't match the wind speeds the engine uses
+- Fixed the FFT ocean being recalculated twice in some frames: its last calculated time was stored as a float and compared with the world's double time
 - Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
 - Fixed engine-rated sensors (sonars, cameras and lidars) reporting a measurement up to N-1 ticks old as new, depending on ``pre_start_steps`` and their rate (`#370 <https://github.com/byu-holoocean/HoloOcean/issues/370>`_)
 - Fixed ``DepthCamera``, ``RaycastLidar``, ``RaycastSemanticLidar`` and ``BSTSensor`` reporting every tick regardless of their ``Hz``
@@ -65,6 +72,7 @@ Bug Fixes
 - Fixed ``set_render_quality(should_keep_fps=True)`` putting back the frame rate from creation, undoing ``set_frames_per_sec()``
 - Fixed the engine and the client running at different tick rates after ``set_ticks_per_sec()`` and a reset: the engine went back to the rate it was launched with, while the client kept the new one. Both now go back to the scenario's
 - Fixed octree sonars not seeing agents spawned after their first few ticks, for example with ``add_agent()`` after a reset. The environment's octree, which is cached on disk, could also take such an agent in and keep it in later runs
+- Fixed the FFT wave model's ``repeat_period``, which changed only the waves vehicles feel, not the drawn ocean, and left their frequencies set for the old period
 
 
 HoloOcean 2.4.1

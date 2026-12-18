@@ -1071,7 +1071,7 @@ the options in the following sections.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ResolutionX</span></code>: Resolution of GPU sonar, usually a value between 5000 - 10000.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on a green outline of the visible region. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -1146,7 +1146,7 @@ the options in the following sections.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ResolutionX</span></code>: Resolution of GPU sonar, usually a value between 1000 - 5000.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on a green outline of the visible region. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -1177,7 +1177,7 @@ the options in the following sections.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ResolutionX</span></code>: Resolution of GPU sonar, usually a value between 8000 - 15000.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -1258,7 +1258,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns in green lines to see rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points to see hit points on objects. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -1528,7 +1528,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewOctree</span></code>: What octree leaves to show. Less than -1 means none, -1 means all, and anything greater than or equal to 0 shows the corresponding beam index. Defaults to -10.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ShadowEpsilon</span></code>: What constitutes a break between clusters when shadowing. Defaults to 4*OctreeMin.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">UseApprox</span></code>: Whether to use the faster approximation of Atan2 or the slower exact implementation. Defaults to True.</p></li>
 </ul>
@@ -1874,7 +1874,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewOctree</span></code>: What octree leaves to show. Less than -1 means none, -1 means all, and anything greater than or equal to 0 shows the corresponding beam index. Defaults to -10.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ShadowEpsilon</span></code>: What constitutes a break between clusters when shadowing. Defaults to 4*OctreeMin.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">UseApprox</span></code>: Whether to use the faster approximation of Atan2 or the slower exact implementation. Defaults to True.</p></li>
 </ul>
@@ -2009,7 +2009,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on a green outline of the visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns on green lines that show all of the rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points where rays encounter any collisions within the sensor field of view. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -2163,7 +2163,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on a green outline of the visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns on green lines that show all of the rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points where rays encounter any collisions within the sensor field of view. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -2281,7 +2281,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns in green lines to see rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points to see hit points on objects. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -2351,7 +2351,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns in green lines to see rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points to see hit points on objects. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -2469,7 +2469,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRays</span></code>: Turns in green lines to see rays. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewPoints</span></code>: Turns on red points to see hit points on objects. Defaults to False.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IgnorePlants</span></code>: Whether or not the sonar will ignore plants. Defaults to False.</p></li>
 </ul>
@@ -2674,7 +2674,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewOctree</span></code>: What octree leaves to show. Less than -1 means none, -1 means all, and anything greater than or equal to 0 shows the corresponding beam index. Defaults to -10.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ShadowEpsilon</span></code>: What constitutes a break between clusters when shadowing. Defaults to 4*OctreeMin.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">UseApprox</span></code>: Whether to use the faster approximation of Atan2 or the slower exact implementation. Defaults to True.</p></li>
 </ul>
@@ -2747,7 +2747,7 @@ the options in the following sections.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewRegion</span></code>: Turns on green lines to see visible region. Defaults to False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ViewOctree</span></code>: What octree leaves to show. Less than -1 means none, -1 means all, and anything greater than or equal to 0 shows the corresponding beam index. Defaults to -10.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ShadowEpsilon</span></code>: What constitutes a break between clusters when shadowing. Defaults to 4*OctreeMin.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code>: Density of water in kg/m^3. Defaults to 997. This is the sonar’s own density, not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code>, which doesn’t change it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">WaterSpeedSound</span></code>: Speed of sound in water in m/s. Defaults to 1480.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">UseApprox</span></code>: Whether to use the faster approximation of Atan2 or the slower exact implementation. Defaults to True.</p></li>
 </ul>

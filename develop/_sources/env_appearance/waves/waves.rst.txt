@@ -4,6 +4,12 @@ FFT Waves
 
 HoloOcean worlds have FFT wave settings that can be configured, either with the scenario or real time with commands. The FFT waves will impact the buoyancy of the surface vessel and the movement of underwater vehicles while they are close to the surface.
 
+.. note:: The FFT waves move with Unreal's world time, not the simulation clock. World time
+   advances on every frame the engine runs, including the frames the client runs with the
+   clock held, such as a reset's pre-start frames and ``tick(tick_clock=False)``. The waves
+   keep moving on those frames, as physics does, while ``state["t"]``, the tide and the
+   time of day stay where they are. World time starts again at 0 on every reset.
+
 .. figure:: ../images/ss1.gif
    :alt: Sea state 1 on pier harbor
    :align: center
@@ -29,7 +35,7 @@ HoloOcean worlds have FFT wave settings that can be configured, either with the 
 Configuring FFT Waves
 ~~~~~~~~~~~~~~~~~~~~~
 
-Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under ``"waves"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by the wave model: ``"fft"`` for FFT waves. Without it the water is calm, and FFT waves don't spawn.
+Holoocean worlds have a FFT wave configuration and command. This allows you to define the FFT waves in the simulation before running or to do more precise changes during a simulation. The waves go under ``"waves"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by the wave model: ``"fft"`` for FFT waves. Without it the water is calm: vehicles feel flat water, though the surface still shows small ripples.
 
 In a Scenario
 ^^^^^^^^^^^^^
@@ -82,6 +88,9 @@ use for all four cascades. An unknown setting or an invalid value raises a
 ``sea_state`` sets the wind speed from a table (see `Sea State values`_), so a ``wind_speed``
 given with it replaces the sea state's wind speed.
 
+The waves move under the ocean's ``gravity`` (see the :ref:`ocean block<ocean-block>`), which
+sets their speed.
+
 Every setting is described in the :ref:`FFT Wave API<fft-wave-api>`.
 
 During a Simulation
@@ -100,9 +109,20 @@ During a Simulation
         "wind_tighten": 0,
     })
 
-These changes need FFT waves in the scenario; without them they raise a ``HoloOceanException``.
+These changes need FFT waves to be the active wave model, from the scenario or from
+``set_model()``; otherwise they raise a ``HoloOceanException``.
 
 While you are able to change every parameter regarding FFT waves, the best ones to change are ``sea_state`` or ``wind_speed``, ``wind_direction``, ``wind_directionality`` and ``wind_tighten``, as they have the most influence while retaining realism.
+
+``env.ocean.waves.set_model()`` switches the wave model, with that model's settings.
+``set_model("calm")`` removes the FFT ocean, so vehicles feel flat water again, and
+``set_model("fft", {...})`` brings it back, starting from the default settings plus the ones
+given:
+
+.. code-block:: Python
+
+    env.ocean.waves.set_model("calm")
+    env.ocean.waves.set_model("fft", {"sea_state": 3})
 
 .. note::
    ``env.fftwaves`` and its ``fft_sea_state()``, ``fft_wave_scalars()``, ``fft_wave_cascades()``
@@ -112,7 +132,10 @@ While you are able to change every parameter regarding FFT waves, the best ones 
    (``wind_speed``). ``env.fftwaves.set_sea_state()`` has been removed, because it used its own
    sea state table; use ``env.ocean.waves.set_parameters({"sea_state": n})``. The top-level
    ``fft_waves`` scenario key still works but is deprecated: use
-   ``"ocean": {"waves": {"fft": {...}}}``. Setting the waves both ways is an error.
+   ``"ocean": {"waves": {"fft": {...}}}``. Setting the waves both ways is an error. The
+   ``wave_speed`` setting and ``set_gravity()`` still work but are deprecated: use the ocean's
+   ``gravity``. ``wave_speed`` was the gravity the waves move under, and still sets it for the
+   waves only.
 
 .. _default-wave-values:
 Default Values
@@ -133,7 +156,7 @@ Default Values
 * Repeat Period: 1000.0
 * Roughness Power: 0.5
 * Num Roughness Samples: 128
-* Wave Speed: 9.8
+* Gravity: the ocean's ``gravity`` (9.8)
 * Boat Buoyancy: 1 (true)
 * Wave Force: 1
 * Max Influence Depth: 10

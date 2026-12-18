@@ -177,7 +177,10 @@ The number of fins shown on the vehicle will not change in Unreal Engine visuali
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Mass and other default vehicle parameters set in the HoloOcean engine are ignored when using
-the “Custom Dynamics” control scheme. The Fossen models account for these separately.</p>
+the “Custom Dynamics” control scheme. The Fossen models account for these separately.
+Likewise, the Fossen models use their own water density (<code class="docutils literal notranslate"><span class="pre">rho</span></code>, 1026 kg/m³ by default,
+1025 for the Otter) and gravity (9.81 m/s²), not the ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gravity</span></code>.</p>
 </div>
 </section>
 <section id="importing-models-from-pythonvehiclesimulator">

@@ -59,12 +59,20 @@ default, given below, when its key is absent.
       "world": "{world it is associated with}",
       "agents": ["array of agent objects"],
       "ocean": {
+        "gravity": 9.8,
+        "water_density": 1025,
         "tide": {"height": 1.0},
         "waves": {"fft": {"sea_state": 3}},
         "currents": {"uniform": {"speed": 0.3, "direction": 0}}
       }
     }
 
+* ``gravity``: m/s² along -Z. Default: the world's own gravity (9.8). It sets Unreal's world
+  gravity too, so the physics, every agent, the IMU and the FFT waves use the same value.
+* ``water_density``: kg/m³. Default: 997, fresh water. Every force the water exerts uses it.
+  A vehicle's volume is its mass divided by the water density, so a neutrally buoyant
+  vehicle stays neutral at any density; denser water, such as seawater (1025), raises drag
+  and fin forces.
 * ``tide``: the water level. Default: the world's water level. See
   :doc:`tides <../env_appearance/tides/tide>`.
 * ``waves``: exactly one wave model, ``"calm"`` or ``"fft"``, with that model's settings as its
@@ -74,8 +82,9 @@ default, given below, when its key is absent.
   ``"gaussian"`` or ``"linear"``. Default: no current.
   See :ref:`currents`.
 
-Any other key in the block is an error. At runtime each phenomenon's controller is on
-``env.ocean`` under the same name, such as ``env.ocean.tide``.
+Any other key in the block is an error. At runtime the same controllers are on ``env.ocean``:
+``env.ocean.tide``, ``env.ocean.waves`` and ``env.ocean.currents``, and
+``env.ocean.set_parameters()`` changes ``gravity`` and ``water_density``.
 
 Weather is appearance rather than ocean state, so it keeps its own top-level ``"weather"`` key.
 

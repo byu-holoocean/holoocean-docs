@@ -276,8 +276,12 @@ simulation runs. Settings left out keep their values:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">90</span><span class="p">})</span>
 </pre></div>
 </div>
-<p>The model itself is the one the scenario names; <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> only takes that model’s
-settings.</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> only takes the active model’s settings. <code class="docutils literal notranslate"><span class="pre">set_model()</span></code> switches to
+another model, starting from its defaults plus the settings given. A vehicle’s own current
+stays as it is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"gaussian"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mi">20</span><span class="p">})</span>
+</pre></div>
+</div>
 </section>
 <section id="individual-vehicle-currents">
 <h2>Individual Vehicle Currents<a class="headerlink" href="#individual-vehicle-currents" title="Link to this heading"></a></h2>

@@ -152,6 +152,8 @@ default, given below, when its key is absent.</p>
   <span class="s2">"world"</span><span class="p">:</span> <span class="s2">"{world it is associated with}"</span><span class="p">,</span>
   <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"array of agent objects"</span><span class="p">],</span>
   <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"gravity"</span><span class="p">:</span> <span class="mf">9.8</span><span class="p">,</span>
+    <span class="s2">"water_density"</span><span class="p">:</span> <span class="mi">1025</span><span class="p">,</span>
     <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span>
     <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
     <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}</span>
@@ -160,6 +162,12 @@ default, given below, when its key is absent.</p>
 </pre></div>
 </div>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gravity</span></code>: m/s² along -Z. Default: the world’s own gravity (9.8). It sets Unreal’s world
+gravity too, so the physics, every agent, the IMU and the FFT waves use the same value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">water_density</span></code>: kg/m³. Default: 997, fresh water. Every force the water exerts uses it.
+A vehicle’s volume is its mass divided by the water density, so a neutrally buoyant
+vehicle stays neutral at any density; denser water, such as seawater (1025), raises drag
+and fin forces.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tide</span></code>: the water level. Default: the world’s water level. See
 <a class="reference internal" href="../env_appearance/tides/tide.html"><span class="doc">tides</span></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">waves</span></code>: exactly one wave model, <code class="docutils literal notranslate"><span class="pre">"calm"</span></code> or <code class="docutils literal notranslate"><span class="pre">"fft"</span></code>, with that model’s settings as its
@@ -169,8 +177,9 @@ and <code class="docutils literal notranslate"><span class="pre">direction</span
 <code class="docutils literal notranslate"><span class="pre">"gaussian"</span></code> or <code class="docutils literal notranslate"><span class="pre">"linear"</span></code>. Default: no current.
 See <a class="reference internal" href="../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>.</p></li>
 </ul>
-<p>Any other key in the block is an error. At runtime each phenomenon’s controller is on
-<code class="docutils literal notranslate"><span class="pre">env.ocean</span></code> under the same name, such as <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p>
+<p>Any other key in the block is an error. At runtime the same controllers are on <code class="docutils literal notranslate"><span class="pre">env.ocean</span></code>:
+<code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>, <code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code> and <code class="docutils literal notranslate"><span class="pre">env.ocean.currents</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">env.ocean.set_parameters()</span></code> changes <code class="docutils literal notranslate"><span class="pre">gravity</span></code> and <code class="docutils literal notranslate"><span class="pre">water_density</span></code>.</p>
 <p>Weather is appearance rather than ocean state, so it keeps its own top-level <code class="docutils literal notranslate"><span class="pre">"weather"</span></code> key.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

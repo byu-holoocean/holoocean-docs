@@ -125,8 +125,13 @@ simulation runs. Settings left out keep their values:
 
    env.ocean.currents.set_parameters({"speed": 0.5, "direction": 90})
 
-The model itself is the one the scenario names; ``set_parameters()`` only takes that model's
-settings.
+``set_parameters()`` only takes the active model's settings. ``set_model()`` switches to
+another model, starting from its defaults plus the settings given. A vehicle's own current
+stays as it is:
+
+.. code-block:: python
+
+   env.ocean.currents.set_model("gaussian", {"speed": 1.0, "location": [0, 0, 0], "sigma": 20})
 
 
 Individual Vehicle Currents
