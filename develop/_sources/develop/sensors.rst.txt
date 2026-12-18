@@ -198,7 +198,13 @@ First, towards the bottom of the ``sensors.py`` file there should be a _sensor_k
 Additionally, if your sensor is computationally expensive and you expect the ``Hz`` parameter to be set, and affect
 the run speed, you will need to add it to the list of _engine_rated_sensors or _sonar_sensors in the
 ``SensorDefinition`` class. Sensors in _engine_rated_sensors are given ``TicksPerCapture`` in their configuration and
-gate themselves in the engine; override ``UHolodeckSensor::SetTicksPerCapture`` so that
+gate themselves in the engine: capture only on frames where ``IsCaptureTick(TicksPerCapture)`` is true, the ticks
+the client reports the sensor on, and keep no tick count of your own. Have the data in ``Buffer`` before the frame
+ends, since the client reads it right after; work that finishes on another thread must be waited for (camera
+readbacks through ``FRenderRequest`` are waited for automatically). A sensor that renders the scene should render it
+during its tick, on capture ticks only: turn off the scene capture's ``bCaptureEveryFrame``, which renders after the
+sensors have ticked, and call ``CaptureScene()``, which renders the scene as it is at that moment (cameras derived
+from ``UHolodeckCamera`` can call ``CaptureNow()``). Override ``UHolodeckSensor::SetTicksPerCapture`` so that
 :meth:`~holoocean.environments.HoloOceanEnvironment.set_sensor_rate` can change it at runtime.
 
 Next, in ``engine/Source/Holodeck/ClientCommands/Public/AddSensorCommand.h``, add an include statement 

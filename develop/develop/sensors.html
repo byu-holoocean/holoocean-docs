@@ -275,7 +275,13 @@ available to the HoloOcean client.</p>
 <p>Additionally, if your sensor is computationally expensive and you expect the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> parameter to be set, and affect
 the run speed, you will need to add it to the list of _engine_rated_sensors or _sonar_sensors in the
 <code class="docutils literal notranslate"><span class="pre">SensorDefinition</span></code> class. Sensors in _engine_rated_sensors are given <code class="docutils literal notranslate"><span class="pre">TicksPerCapture</span></code> in their configuration and
-gate themselves in the engine; override <code class="docutils literal notranslate"><span class="pre">UHolodeckSensor::SetTicksPerCapture</span></code> so that
+gate themselves in the engine: capture only on frames where <code class="docutils literal notranslate"><span class="pre">IsCaptureTick(TicksPerCapture)</span></code> is true, the ticks
+the client reports the sensor on, and keep no tick count of your own. Have the data in <code class="docutils literal notranslate"><span class="pre">Buffer</span></code> before the frame
+ends, since the client reads it right after; work that finishes on another thread must be waited for (camera
+readbacks through <code class="docutils literal notranslate"><span class="pre">FRenderRequest</span></code> are waited for automatically). A sensor that renders the scene should render it
+during its tick, on capture ticks only: turn off the scene capture’s <code class="docutils literal notranslate"><span class="pre">bCaptureEveryFrame</span></code>, which renders after the
+sensors have ticked, and call <code class="docutils literal notranslate"><span class="pre">CaptureScene()</span></code>, which renders the scene as it is at that moment (cameras derived
+from <code class="docutils literal notranslate"><span class="pre">UHolodeckCamera</span></code> can call <code class="docutils literal notranslate"><span class="pre">CaptureNow()</span></code>). Override <code class="docutils literal notranslate"><span class="pre">UHolodeckSensor::SetTicksPerCapture</span></code> so that
 <a class="reference internal" href="../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a> can change it at runtime.</p>
 <p>Next, in <code class="docutils literal notranslate"><span class="pre">engine/Source/Holodeck/ClientCommands/Public/AddSensorCommand.h</span></code>, add an include statement
 for your sensor’s .h file:</p>

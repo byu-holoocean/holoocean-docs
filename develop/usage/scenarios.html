@@ -50,6 +50,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="usage.html">Using HoloOcean</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Scenarios</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#scenario-file-format">Scenario File Format</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#the-scenario-controls-the-simulation">The Scenario Controls the Simulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#name-and-world">Name and World</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#agent-objects">Agent Objects</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensor-objects">Sensor Objects</a></li>
@@ -173,7 +174,27 @@ Both methods follow the same format using key-value pairs. An example dictionary
 least one agent object. All other keys are optional and will default to a set value if not
 provided.</p>
 </div>
+<section id="the-scenario-controls-the-simulation">
+<span id="scenario-precedence"></span><h3>The Scenario Controls the Simulation<a class="headerlink" href="#the-scenario-controls-the-simulation" title="Link to this heading"></a></h3>
+<p>The scenario is the main way to configure a simulation:</p>
+<ul class="simple">
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">holoocean.make()</span></code> also takes <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> and <code class="docutils literal notranslate"><span class="pre">window_res</span></code>,
+but these are only defaults for a scenario that leaves the setting out. When the scenario sets
+it too, the scenario’s value is used, with a warning. To change one of these settings in a
+scenario that sets it, change the scenario (see <a class="reference internal" href="#modify-scenarios"><span class="std std-ref">Accessing and Modifying Pre-Built Scenarios</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">env.reset()</span></code> returns the simulation to its scenario. Changes made while it runs, such as
+with <code class="docutils literal notranslate"><span class="pre">env.set_ticks_per_sec()</span></code> or <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>, are undone, and changes made to the
+scenario dictionary passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">holoocean.make()</span></code> take effect.</p></li>
+<li><p>A few settings are read only when the environment is created, so changing them in the
+scenario takes a new environment: <code class="docutils literal notranslate"><span class="pre">world</span></code>, <code class="docutils literal notranslate"><span class="pre">package_name</span></code>, <code class="docutils literal notranslate"><span class="pre">window_width</span></code>/
+<code class="docutils literal notranslate"><span class="pre">window_height</span></code>, <code class="docutils literal notranslate"><span class="pre">env_min</span></code> / <code class="docutils literal notranslate"><span class="pre">env_max</span></code>, <code class="docutils literal notranslate"><span class="pre">octree_min</span></code> / <code class="docutils literal notranslate"><span class="pre">octree_max</span></code> and
+<code class="docutils literal notranslate"><span class="pre">lcm_provider</span></code>.</p></li>
+<li><p>HoloOcean reads the scenario but doesn’t change it. Settings the scenario leaves out, such
+as a sensor’s <code class="docutils literal notranslate"><span class="pre">location</span></code> or <code class="docutils literal notranslate"><span class="pre">Hz</span></code>, take their defaults without those being added to the
+scenario.</p></li>
+</ul>
 <p>Below is a description of some of the keys in the scenario dictionary.</p>
+</section>
 <section id="name-and-world">
 <h3>Name and World<a class="headerlink" href="#name-and-world" title="Link to this heading"></a></h3>
 <ul class="simple">
@@ -249,7 +270,8 @@ happens within each agent definition.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> is the max FPS the environment can run at.</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code>, it will match <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code>, it will match <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, following changes made with
+<code class="docutils literal notranslate"><span class="pre">env.set_ticks_per_sec()</span></code>.</p></li>
 <li><p>If <code class="docutils literal notranslate"><span class="pre">false</span></code>, FPS will not be capped, and the environment will run as fast as possible.</p></li>
 <li><p>If a number is given, the simulation will attempt to reach that frame rate, but no higher.</p></li>
 <li><p>Defaults to <cite>true</cite>.</p></li>
@@ -263,9 +285,11 @@ handle in real-time. For running HoloOcean <a class="reference internal" href="v
 simulation to run as fast as possible, so <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> should be set to false. When using a
 GPU, simulations can run much faster than realtime, making things difficult to control when the
 framerate is unlimited. In this case, capping <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> at a specific value can be useful.</p>
-<p>You can adjust the simulation frames per second and ticks per second during runtime by calling the methods
-<code class="docutils literal notranslate"><span class="pre">env.set_frames_per_sec</span></code> and <code class="docutils literal notranslate"><span class="pre">env.set_ticks_per_sec</span></code>. Each of these functions takes one argument: the
-newly desired frames/ticks per second.</p>
+<p>You can change the frame and tick rates while the simulation runs with
+<code class="docutils literal notranslate"><span class="pre">env.set_frames_per_sec()</span></code> and <code class="docutils literal notranslate"><span class="pre">env.set_ticks_per_sec()</span></code>. Each takes the new rate, and
+<code class="docutils literal notranslate"><span class="pre">env.set_frames_per_sec()</span></code> also takes <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> as <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> does. A rate
+set this way lasts until the next <code class="docutils literal notranslate"><span class="pre">reset()</span></code>, which goes back to the scenario’s
+<code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> and <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.</p>
 </section>
 <section id="octree-configuration">
 <span id="configure-octree"></span><h3>Octree Configuration<a class="headerlink" href="#octree-configuration" title="Link to this heading"></a></h3>
@@ -283,7 +307,7 @@ can go as low as .01 (1cm), and then the octree will double in size until it rea
 <h3>Other Scenario Parameters<a class="headerlink" href="#other-scenario-parameters" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">window_width/height</span></code> control the size of the viewport window opened when an environment is created.</dt><dd><p>Sizes are in pixels.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">window_width/height</span></code> control the size of the viewport window opened when an environment is created.</dt><dd><p>Sizes are in pixels. The window keeps this size until the environment closes.</p>
 </dd>
 </dl>
 </li>
@@ -296,7 +320,7 @@ can go as low as .01 (1cm), and then the octree will double in size until it rea
 </section>
 </section>
 <section id="accessing-and-modifying-pre-built-scenarios">
-<h2>Accessing and Modifying Pre-Built Scenarios<a class="headerlink" href="#accessing-and-modifying-pre-built-scenarios" title="Link to this heading"></a></h2>
+<span id="modify-scenarios"></span><h2>Accessing and Modifying Pre-Built Scenarios<a class="headerlink" href="#accessing-and-modifying-pre-built-scenarios" title="Link to this heading"></a></h2>
 <p>Configurations for pre-built scenarios can be found by reading the associated <code class="docutils literal notranslate"><span class="pre">.json</span></code> file.
 These are located in the worlds package folder (see <a class="reference internal" href="../packages/docs/installation.html#package-locations"><span class="std std-ref">Package Installation Location</span></a>).</p>
 <p>Sometimes it is helpful to extract specific parameters from a pre-made scenario for use within
@@ -314,11 +338,11 @@ a Python script (ex. for plotting data). Rather than having to copy data manuall
 <p>You may find that the provided pre-built scenarios in the <a class="reference internal" href="../packages/packages.html#all-packages"><span class="std std-ref">Ocean package</span></a>
 meet some but not all of your needs. Rather than create a new scenario from scratch, you can
 modify the pre-built scenarios to adjust specific parameters using a similar method as above.</p>
-<p>The code below demonstrates how to modify the <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code> parameter in the <code class="docutils literal notranslate"><span class="pre">Pier-Hovering</span></code>
+<p>The code below demonstrates how to modify the <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code> parameter in the <code class="docutils literal notranslate"><span class="pre">PierHarbor-Hovering</span></code>
 scenario:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">holoocean</span>
 
-<span class="n">scenario</span> <span class="o">=</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">packagemanager</span><span class="o">.</span><span class="n">get_scenario</span><span class="p">(</span><span class="s2">"Pier-Hovering"</span><span class="p">)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">packagemanager</span><span class="o">.</span><span class="n">get_scenario</span><span class="p">(</span><span class="s2">"PierHarbor-Hovering"</span><span class="p">)</span>
 <span class="n">scenario</span><span class="p">[</span><span class="s2">"ticks_per_sec"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">60</span>
 
 <span class="n">env</span> <span class="o">=</span> <span class="n">holoocean</span><span class="o">.</span><span class="n">make</span><span class="p">(</span><span class="n">scenario_cfg</span><span class="o">=</span><span class="n">scenario</span><span class="p">)</span>

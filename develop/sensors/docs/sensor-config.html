@@ -53,6 +53,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../sensors.html">HoloOcean Sensors</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../sensors.html#using-sensors">Using Sensors</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Sensor Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sensor-rates">Sensor Rates</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensor-placement-sockets">Sensor Placement &amp; Sockets</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensor-sample-rate">Sensor Sample Rate</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#publish-message">Publish Message</a></li>
@@ -132,6 +133,24 @@ dictionary in the list.</p>
 <span class="p">]</span>
 </pre></div>
 </div>
+<section id="sensor-rates">
+<span id="id2"></span><h2>Sensor Rates<a class="headerlink" href="#sensor-rates" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Hz</span></code> sets how often the sensor is measured. Without it, the sensor is measured every
+tick. A sensor at <code class="docutils literal notranslate"><span class="pre">Hz</span></code> is measured every <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span> <span class="pre">/</span> <span class="pre">Hz</span></code> ticks, on the ticks that
+are a multiple of that count, starting with tick 0 after each reset, and is left out of the
+state on the other ticks. When <code class="docutils literal notranslate"><span class="pre">Hz</span></code> doesn’t divide <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, the sensor is
+measured every <code class="docutils literal notranslate"><span class="pre">floor(ticks_per_sec</span> <span class="pre">/</span> <span class="pre">Hz)</span></code> ticks, a little faster than <code class="docutils literal notranslate"><span class="pre">Hz</span></code>. <code class="docutils literal notranslate"><span class="pre">Hz</span></code>
+can’t be more than <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.</p>
+<p>Expensive sensors (sonars, cameras and lidars) only compute a measurement on the ticks
+they are measured on, and the simulation waits for each measurement to finish before the
+tick ends, so every measurement in the state is from the tick it is reported on. The
+engine keeps the tick, and the client reads it from the engine, so the two can’t disagree
+about which ticks a sensor is measured on.</p>
+<p><a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a> changes the rate
+while running, and a sensor keeps its rate in Hz if
+<a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_sec()</span></code></a> changes the tick
+rate.</p>
+</section>
 <section id="sensor-placement-sockets">
 <span id="sockets"></span><h2>Sensor Placement &amp; Sockets<a class="headerlink" href="#sensor-placement-sockets" title="Link to this heading"></a></h2>
 <p>Sensors are placed on agents using sockets, locations, and rotations. Sensor placement
@@ -225,7 +244,7 @@ set <code class="docutils literal notranslate"><span class="pre">ros_publish</sp
 <p>See <a class="reference internal" href="publishing.html#ros"><span class="std std-ref">Publishing Data Using ROS2 Bridge</span></a> for more information on the ROS2 Bridge.</p>
 </section>
 <section id="configuration-block">
-<span id="id2"></span><h2>Configuration Block<a class="headerlink" href="#configuration-block" title="Link to this heading"></a></h2>
+<span id="id3"></span><h2>Configuration Block<a class="headerlink" href="#configuration-block" title="Link to this heading"></a></h2>
 <p>The contents of the <code class="docutils literal notranslate"><span class="pre">configuration</span></code> block are sensor-specific. The configuration block is
 passed verbatim to the sensor itself, which parses it.</p>
 <p>For example, the docstring for <a class="reference internal" href="../../holoocean/sensors.html#holoocean.sensors.RGBCamera" title="holoocean.sensors.RGBCamera"><code class="xref py py-class docutils literal notranslate"><span class="pre">RGBCamera</span></code></a> states that

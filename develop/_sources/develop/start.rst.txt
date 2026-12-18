@@ -124,10 +124,10 @@ in standalone". This is a multi-step process, as follows.
    as for seeing log messages for debugging purposes. 
 
 .. note::
-   If you using the dynamics sensor, or expect certain tick per second rate, make sure to set 
-   -TicksPerSec=<val> as one of these arguments, so you get the simulation rate and behavior you 
-   expect. The -FramesPerSec=<val> command controls how fast it runs on your computer. See 
-   :ref:`configure-framerate`. 
+   The Python script sends the scenario's ``ticks_per_sec`` and ``frames_per_sec`` to the game
+   when it creates the environment and on every reset, so the game runs at the scenario's rates.
+   -TicksPerSec=<val> and -FramesPerSec=<val> only set the rates until the script connects. See
+   :ref:`configure-framerate`.
       
 Open and prep a Python script similar to the following:
 

@@ -60,11 +60,33 @@ Both methods follow the same format using key-value pairs. An example dictionary
 
 .. note::
 
-   At a minimum, a scenario must contain ``name``, ``world``, and ``package_name`` keys, and at 
-   least one agent object. All other keys are optional and will default to a set value if not 
+   At a minimum, a scenario must contain ``name``, ``world``, and ``package_name`` keys, and at
+   least one agent object. All other keys are optional and will default to a set value if not
    provided.
 
-Below is a description of some of the keys in the scenario dictionary. 
+.. _`scenario-precedence`:
+
+The Scenario Controls the Simulation
+------------------------------------
+
+The scenario is the main way to configure a simulation:
+
+- :func:`holoocean.make` also takes ``ticks_per_sec``, ``frames_per_sec`` and ``window_res``,
+  but these are only defaults for a scenario that leaves the setting out. When the scenario sets
+  it too, the scenario's value is used, with a warning. To change one of these settings in a
+  scenario that sets it, change the scenario (see :ref:`modify-scenarios`).
+- ``env.reset()`` returns the simulation to its scenario. Changes made while it runs, such as
+  with ``env.set_ticks_per_sec()`` or ``env.ocean.tide``, are undone, and changes made to the
+  scenario dictionary passed to :func:`holoocean.make` take effect.
+- A few settings are read only when the environment is created, so changing them in the
+  scenario takes a new environment: ``world``, ``package_name``, ``window_width``/
+  ``window_height``, ``env_min`` / ``env_max``, ``octree_min`` / ``octree_max`` and
+  ``lcm_provider``.
+- HoloOcean reads the scenario but doesn't change it. Settings the scenario leaves out, such
+  as a sensor's ``location`` or ``Hz``, take their defaults without those being added to the
+  scenario.
+
+Below is a description of some of the keys in the scenario dictionary.
 
 
 Name and World
@@ -140,7 +162,8 @@ The frame rate in HoloOcean is controlled using two parameters: ``ticks_per_sec`
 
 - ``frames_per_sec`` is the max FPS the environment can run at.
 
-   - If ``true``, it will match ``ticks_per_sec``.
+   - If ``true``, it will match ``ticks_per_sec``, following changes made with
+     ``env.set_ticks_per_sec()``.
    - If ``false``, FPS will not be capped, and the environment will run as fast as possible.
    - If a number is given, the simulation will attempt to reach that frame rate, but no higher. 
    - Defaults to `true`.
@@ -152,9 +175,11 @@ simulation to run as fast as possible, so ``frames_per_sec`` should be set to fa
 GPU, simulations can run much faster than realtime, making things difficult to control when the 
 framerate is unlimited. In this case, capping ``frames_per_sec`` at a specific value can be useful.
 
-You can adjust the simulation frames per second and ticks per second during runtime by calling the methods 
-``env.set_frames_per_sec`` and ``env.set_ticks_per_sec``. Each of these functions takes one argument: the 
-newly desired frames/ticks per second.
+You can change the frame and tick rates while the simulation runs with
+``env.set_frames_per_sec()`` and ``env.set_ticks_per_sec()``. Each takes the new rate, and
+``env.set_frames_per_sec()`` also takes ``True`` or ``False`` as ``frames_per_sec`` does. A rate
+set this way lasts until the next ``reset()``, which goes back to the scenario's
+``frames_per_sec`` and ``ticks_per_sec``.
 
 .. _`configure-octree`:
 
@@ -177,11 +202,13 @@ For more information about Octrees, see :ref:`octree`.
 Other Scenario Parameters
 -------------------------
 
-- ``window_width/height`` control the size of the viewport window opened when an environment is created. 
-   Sizes are in pixels. 
+- ``window_width/height`` control the size of the viewport window opened when an environment is created.
+   Sizes are in pixels. The window keeps this size until the environment closes.
 - ``lcm_provider`` is an optional parameter that specifies where to publish LCM messages. 
    For more detail, see :ref:`lcm`.
 
+
+.. _`modify-scenarios`:
 
 Accessing and Modifying Pre-Built Scenarios
 ===========================================
@@ -208,14 +235,14 @@ You may find that the provided pre-built scenarios in the :ref:`Ocean package <a
 meet some but not all of your needs. Rather than create a new scenario from scratch, you can 
 modify the pre-built scenarios to adjust specific parameters using a similar method as above. 
 
-The code below demonstrates how to modify the ``ticks_per_sec`` parameter in the ``Pier-Hovering``
+The code below demonstrates how to modify the ``ticks_per_sec`` parameter in the ``PierHarbor-Hovering``
 scenario:
 
 .. code-block:: python
 
    import holoocean
 
-   scenario = holoocean.packagemanager.get_scenario("Pier-Hovering")
+   scenario = holoocean.packagemanager.get_scenario("PierHarbor-Hovering")
    scenario["ticks_per_sec"] = 60
 
    env = holoocean.make(scenario_cfg=scenario)

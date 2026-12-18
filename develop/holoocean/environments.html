@@ -96,6 +96,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_biomass_function"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_biomass_function()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_control_scheme"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_control_scheme()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_fps"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_fps()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_frames_per_sec"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_frames_per_sec()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ocean_currents"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_ocean_currents()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_rain_parameters"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_rain_parameters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_render_quality"><code class="docutils literal notranslate"><span class="pre">HoloOceanEnvironment.set_render_quality()</span></code></a></li>
@@ -248,28 +249,39 @@ with the agents.</p>
 </table>
 <dl class="py class">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.environments.</span></span><span class="sig-name descname"><span class="pre">HoloOceanEnvironment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_definitions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binary_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gl_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_start_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_viewport</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ticks_per_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames_per_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">set_fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">set_tps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.environments.</span></span><span class="sig-name descname"><span class="pre">HoloOceanEnvironment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent_definitions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binary_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gl_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_start_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_viewport</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ticks_per_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames_per_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment" title="Link to this definition"></a></dt>
 <dd><p>Proxy for communicating with a HoloOcean world</p>
 <p>Instantiate this object using <a class="reference internal" href="index.html#holoocean.holoocean.make" title="holoocean.holoocean.make"><code class="xref py py-meth docutils literal notranslate"><span class="pre">holoocean.holoocean.make()</span></code></a>.</p>
+<p>The scenario configures the environment. The arguments that set something the scenario
+can also set (<code class="docutils literal notranslate"><span class="pre">window_size</span></code>, <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code>, <code class="docutils literal notranslate"><span class="pre">env_min</span></code> and
+<code class="docutils literal notranslate"><span class="pre">env_max</span></code>) are only defaults for a scenario that leaves it out: the scenario’s value
+takes precedence, with a warning when it differs from <code class="docutils literal notranslate"><span class="pre">window_size</span></code>, <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>
+or <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code>. <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.reset" title="holoocean.environments.HoloOceanEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> puts the tick and frame rates back to the
+scenario’s.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>agent_definitions</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-class docutils literal notranslate"><span class="pre">AgentDefinition</span></code>) – Which agents are already in the environment</p></li>
 <li><p><strong>binary_path</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>, optional) – The path to the binary to load the world from. Defaults to None.</p></li>
-<li><p><strong>window_size</strong> ((<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>,:obj:<cite>int</cite>)) – height, width of the window to open</p></li>
+<li><p><strong>window_size</strong> ((<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>,:obj:<cite>int</cite>)) – Height and width of the window to open, if the scenario has no
+<code class="docutils literal notranslate"><span class="pre">window_height</span></code> and <code class="docutils literal notranslate"><span class="pre">window_width</span></code>. Defaults to (720, 1280).</p></li>
 <li><p><strong>start_world</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>, optional) – Whether to load a binary or not. Defaults to True.</p></li>
 <li><p><strong>uuid</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – A unique identifier, used when running multiple instances of holoocean. Defaults to “”.</p></li>
 <li><p><strong>gl_version</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>, optional) – The version of OpenGL to use for Linux. Defaults to 4.</p></li>
 <li><p><strong>verbose</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – If engine log output should be printed to stdout</p></li>
 <li><p><strong>pre_start_steps</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – Number of ticks to call after initializing the world, allows the level to load and settle.</p></li>
 <li><p><strong>show_viewport</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>, optional) – If the viewport should be shown (Linux only) Defaults to True.</p></li>
-<li><p><strong>ticks_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>, optional) – The number of frame ticks per unreal seconds. This will override whatever is
-in the configuration json. Defaults to 30.</p></li>
-<li><p><strong>frames_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>, optional) – The max number of frames ticks per real seconds. This will override whatever is
-in the configuration json. If True, will match ticks_per_sec. If False, will not be
-turned on. If an integer, will set to that value. Defaults to true.</p></li>
+<li><p><strong>ticks_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>, optional) – The number of ticks per simulation second, if the scenario has no
+<code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>. Defaults to 30.</p></li>
+<li><p><strong>frames_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>, optional) – The most frames per real second, if the scenario has no <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code>. True
+matches the tick rate, False leaves it uncapped, and a number caps it there.
+Defaults to True.</p></li>
 <li><p><strong>copy_state</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>, optional) – If the state should be copied or returned as a reference. Defaults to True.</p></li>
 <li><p><strong>scenario</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The scenario that is to be loaded. See <a class="reference internal" href="../usage/scenarios.html#scenario-files"><span class="std std-ref">Scenario File Format</span></a> for the schema.</p></li>
+<li><p><strong>env_min</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>, optional) – The lower corner [x, y, z] of the octree’s bounds in meters, if the scenario has
+no <code class="docutils literal notranslate"><span class="pre">env_min</span></code>. Defaults to [-10, -10, -10].</p></li>
+<li><p><strong>env_max</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>, optional) – The upper corner [x, y, z] of the octree’s bounds in meters, if the scenario has
+no <code class="docutils literal notranslate"><span class="pre">env_max</span></code>. Defaults to [10, 10, 10].</p></li>
 </ul>
 </dd>
 </dl>
@@ -352,57 +364,60 @@ turned on. If an integer, will set to that value. Defaults to true.</p></li>
 <td><p>Set the control scheme for a specific agent.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_fps" title="holoocean.environments.HoloOceanEnvironment.set_fps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_fps</span></code></a>(fps)</p></td>
+<td><p>Deprecated, use <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_frames_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_frames_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_frames_per_sec()</span></code></a> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_frames_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_frames_per_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_frames_per_sec</span></code></a>(frames_per_sec)</p></td>
 <td><p>Sets the frames per second of the environment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ocean_currents" title="holoocean.environments.HoloOceanEnvironment.set_ocean_currents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_ocean_currents</span></code></a>(agent_name, velocity)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ocean_currents" title="holoocean.environments.HoloOceanEnvironment.set_ocean_currents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_ocean_currents</span></code></a>(agent_name, velocity)</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code> instead, which takes a speed and direction.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_rain_parameters" title="holoocean.environments.HoloOceanEnvironment.set_rain_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_rain_parameters</span></code></a>(vel_x, vel_y, vel_z, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_rain_parameters" title="holoocean.environments.HoloOceanEnvironment.set_rain_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_rain_parameters</span></code></a>(vel_x, vel_y, vel_z, ...)</p></td>
 <td><p>Changes the rain's velocity and spawn rate.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_render_quality" title="holoocean.environments.HoloOceanEnvironment.set_render_quality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_render_quality</span></code></a>(render_quality[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_render_quality" title="holoocean.environments.HoloOceanEnvironment.set_render_quality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_render_quality</span></code></a>(render_quality[, ...])</p></td>
 <td><p>Adjusts the rendering quality of HoloOcean.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_salinity_function" title="holoocean.environments.HoloOceanEnvironment.set_salinity_function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_salinity_function</span></code></a>(agent_name, new_fx)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_salinity_function" title="holoocean.environments.HoloOceanEnvironment.set_salinity_function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_salinity_function</span></code></a>(agent_name, new_fx)</p></td>
 <td><p>Change the default salinity function to your own custom function :param agent_name: The name of the agent that you want to change salinity function for :type agent_name: <code class="xref py py-obj docutils literal notranslate"><span class="pre">string</span></code> :param new_fx: The new function that takes in atleast the argument "location" :type new_fx: <code class="xref py py-obj docutils literal notranslate"><span class="pre">callable</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_sensor_rate</span></code></a>(agent_name, sensor_name, hz)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_sensor_rate</span></code></a>(agent_name, sensor_name, hz)</p></td>
 <td><p>Sets how often a sensor is sampled, in Hz.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_show_vector_field_name" title="holoocean.environments.HoloOceanEnvironment.set_show_vector_field_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_show_vector_field_name</span></code></a>(state)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_show_vector_field_name" title="holoocean.environments.HoloOceanEnvironment.set_show_vector_field_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_show_vector_field_name</span></code></a>(state)</p></td>
 <td><p>Set whether to show the vector field name in the viewport.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_temperature_function" title="holoocean.environments.HoloOceanEnvironment.set_temperature_function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_temperature_function</span></code></a>(agent_name, new_fx)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_temperature_function" title="holoocean.environments.HoloOceanEnvironment.set_temperature_function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_temperature_function</span></code></a>(agent_name, new_fx)</p></td>
 <td><p>Change the default temperature function to your own custom function :param agent_name: The name of the agent that you want to change temperature function for :type agent_name: <code class="xref py py-obj docutils literal notranslate"><span class="pre">string</span></code> :param new_fx: The new function that takes in atleast the argument "location" :type new_fx: <code class="xref py py-obj docutils literal notranslate"><span class="pre">callable</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_ticks_per_sec</span></code></a>(ticks_per_sec)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_ticks_per_sec</span></code></a>(ticks_per_sec)</p></td>
 <td><p>Sets the ticks per second of the environment.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.should_render_viewport" title="holoocean.environments.HoloOceanEnvironment.should_render_viewport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">should_render_viewport</span></code></a>(render_viewport)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.should_render_viewport" title="holoocean.environments.HoloOceanEnvironment.should_render_viewport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">should_render_viewport</span></code></a>(render_viewport)</p></td>
 <td><p>Controls whether the viewport is rendered or not</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.spawn_prop" title="holoocean.environments.HoloOceanEnvironment.spawn_prop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spawn_prop</span></code></a>(prop_type[, location, rotation, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.spawn_prop" title="holoocean.environments.HoloOceanEnvironment.spawn_prop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spawn_prop</span></code></a>(prop_type[, location, rotation, ...])</p></td>
 <td><p>Spawns a basic prop object in the world like a box or sphere.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.step" title="holoocean.environments.HoloOceanEnvironment.step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step</span></code></a>(action[, ticks, publish])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.step" title="holoocean.environments.HoloOceanEnvironment.step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step</span></code></a>(action[, ticks, publish])</p></td>
 <td><p>Supplies an action to the main agent and tells the environment to tick once.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tick" title="holoocean.environments.HoloOceanEnvironment.tick"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tick</span></code></a>([num_ticks, publish, tick_clock])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tick" title="holoocean.environments.HoloOceanEnvironment.tick"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tick</span></code></a>([num_ticks, publish, tick_clock])</p></td>
 <td><p>Ticks the environment once.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide" title="holoocean.environments.HoloOceanEnvironment.tide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tide</span></code></a>(adjustment[, absolute, choice, instant])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.tide" title="holoocean.environments.HoloOceanEnvironment.tide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tide</span></code></a>(adjustment[, absolute, choice, instant])</p></td>
 <td><p>Deprecated, use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide.set_parameters()</span></code> instead.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_off_flashlight" title="holoocean.environments.HoloOceanEnvironment.turn_off_flashlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">turn_off_flashlight</span></code></a>(agent_tag, flashlight_name)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_off_flashlight" title="holoocean.environments.HoloOceanEnvironment.turn_off_flashlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">turn_off_flashlight</span></code></a>(agent_tag, flashlight_name)</p></td>
 <td><p>Turns off the vehicle's flashlight.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_on_flashlight" title="holoocean.environments.HoloOceanEnvironment.turn_on_flashlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">turn_on_flashlight</span></code></a>(agent_tag, flashlight_name)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.turn_on_flashlight" title="holoocean.environments.HoloOceanEnvironment.turn_on_flashlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">turn_on_flashlight</span></code></a>(agent_tag, flashlight_name)</p></td>
 <td><p>Turns on the vehicle's flashlight and sets its visual parameters.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_color" title="holoocean.environments.HoloOceanEnvironment.water_color"><code class="xref py py-obj docutils literal notranslate"><span class="pre">water_color</span></code></a>(red, green, blue)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_color" title="holoocean.environments.HoloOceanEnvironment.water_color"><code class="xref py py-obj docutils literal notranslate"><span class="pre">water_color</span></code></a>(red, green, blue)</p></td>
 <td><p>Changes the color of the water.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_fog" title="holoocean.environments.HoloOceanEnvironment.water_fog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">water_fog</span></code></a>(fogDensity[, fogDepth, color_R, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.water_fog" title="holoocean.environments.HoloOceanEnvironment.water_fog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">water_fog</span></code></a>(fogDensity[, fogDepth, color_R, ...])</p></td>
 <td><p>Changes the water fog density, depth, and color.</p></td>
 </tr>
 </tbody>
@@ -891,11 +906,19 @@ alter the state of the world.</p>
 </dd></dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.set_fps">
-<span class="sig-name descname"><span class="pre">set_fps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_fps" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_fps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_fps" title="Link to this definition"></a></dt>
+<dd><p>Deprecated, use <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_frames_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_frames_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_frames_per_sec()</span></code></a> instead.</p>
+</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.set_frames_per_sec">
+<span class="sig-name descname"><span class="pre">set_frames_per_sec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frames_per_sec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_frames_per_sec" title="Link to this definition"></a></dt>
 <dd><p>Sets the frames per second of the environment.</p>
+<p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.reset" title="holoocean.environments.HoloOceanEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> goes back to the scenario’s <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>fps</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – The desired frames per second. If set to 0, will max what it can do.</p>
+<dd class="field-odd"><p><strong>frames_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – The most frames per real second.
+True matches the tick rate, following <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_sec()</span></code></a>, False or 0
+leaves it uncapped, and a number caps it there.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -960,17 +983,20 @@ speed and direction.</p>
 <dd><p>Sets how often a sensor is sampled, in Hz.</p>
 <p>This is the runtime equivalent of the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> key in the scenario
 configuration, and is subject to the same limits: the rate must not
-exceed <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>, and is rounded down to a divisor of it.</p>
+exceed <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>. The sensor samples every <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span> <span class="pre">/</span> <span class="pre">hz</span></code>
+ticks; when that isn’t a whole number it samples every
+<code class="docutils literal notranslate"><span class="pre">floor(ticks_per_sec</span> <span class="pre">/</span> <span class="pre">hz)</span></code> ticks, a little faster than <code class="docutils literal notranslate"><span class="pre">hz</span></code>.</p>
 <p>Sensors that are rate limited in the engine (see
 <code class="xref py py-attr docutils literal notranslate"><span class="pre">_engine_rated_sensors</span></code>) are
-changed on both sides.</p>
+changed on both sides. The sensor keeps this rate in Hz if
+<a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_sec()</span></code></a> later changes the tick rate.</p>
 <p>This will not persist after a call to reset().</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>agent_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – Name of the agent the sensor is on.</p></li>
 <li><p><strong>sensor_name</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – Name of the sensor to change.</p></li>
-<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – The desired rate in Hz.</p></li>
+<li><p><strong>hz</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>) – The desired rate in Hz.</p></li>
 </ul>
 </dd>
 </dl>
@@ -995,9 +1021,21 @@ changed on both sides.</p>
 <dt class="sig sig-object py" id="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec">
 <span class="sig-name descname"><span class="pre">set_ticks_per_sec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks_per_sec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="Link to this definition"></a></dt>
 <dd><p>Sets the ticks per second of the environment.</p>
+<p><a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.reset" title="holoocean.environments.HoloOceanEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> goes back to the scenario’s <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.</p>
+<p>A frame rate set to match the tick rate (<code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code> true, or
+<code class="docutils literal notranslate"><span class="pre">set_frames_per_sec(True)</span></code>) changes with it.</p>
+<p>Sensors keep their rates in Hz: each sensor given a rate in Hz (the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> key of
+the scenario, or <a class="reference internal" href="#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a>) samples at that rate under the new tick
+rate, and sensors without one keep sampling every tick, or every
+<code class="docutils literal notranslate"><span class="pre">ticks_per_capture</span></code> ticks if one was set with
+<a class="reference internal" href="sensors.html#holoocean.sensors.HoloOceanSensor.set_ticks_per_capture" title="holoocean.sensors.HoloOceanSensor.set_ticks_per_capture"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_capture()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ticks_per_sec</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – The desired ticks per second.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a sensor’s rate in Hz exceeds the new <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.
+    Nothing is changed.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1070,6 +1108,12 @@ terminal sensors. Reward and terminals can also be gotten through <a class="refe
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>num_ticks</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code>) – Number of ticks to perform. Defaults to 1.</p></li>
 <li><p><strong>publish</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – Whether or not to publish as defined by scenario. Defaults to True.</p></li>
+<li><p><strong>tick_clock</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – Whether these ticks count toward simulation time. False
+holds the clock: the engine still runs the frames, physics included, but the
+time, the tide, the time of day and the sensor schedule stay where they are.
+Held ticks report the sensors due on the tick the clock is held at, so every
+sensor reports on a held tick at 0, and only those due on it at any other tick.
+Defaults to True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

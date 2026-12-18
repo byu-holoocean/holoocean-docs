@@ -31,11 +31,38 @@ Changes
 - Deprecated, still working for one release: the top-level ``current`` scenario key, replaced by ``ocean.currents``; and ``env.set_ocean_currents()``, replaced by ``env.ocean.currents.set_agent_current()``
 - Added ``AHolodeckOcean``, the engine's ocean owner. It holds the water level, moves the water plane and post-process volumes with it, and agents, the depth sensor and the GPS sensor read the level from it
 - Added the engine's currents provider to ``AHolodeckOcean``. It holds the level-wide current model and each agent's own current, which ``clear_agent_current()`` now really removes. The ``uniform`` model takes a ``speed`` in m/s and a ``direction`` in degrees (counter-clockwise from +x), as does the ``gaussian`` model, which also takes a ``location`` [x, y, z] in m and a ``sigma`` (standard deviation in m); and the ``linear`` model, which takes ``location``, ``direction``, ``speed`` and a ``shear`` (m/s per m) instead of ``sigma``. An agent's own current, set with ``env.ocean.currents.set_agent_current(agent_name, speed, direction)``, overrides the level-wide model; every direction is in the global frame. The CougUV and TorpedoAUV fins read the current at each fin
+- Added a simulation clock to the engine. The client tells it, tick by tick, whether the tick counts toward simulation time, and the engine keeps the tick in shared memory, where the client reads it: the two share one tick rather than each counting. Sensors are measured on the ticks that are a multiple of their tick count. See :ref:`sensor-rates`
+- Added ``hz`` to ``SensorDefinition``, a rate in Hz as a scenario's ``Hz`` key gives. It is turned into ticks when the sensor is added to an agent in an environment, and the sensor keeps the rate when the tick rate changes
+- Changed simulation time to start again at 0 on every reset, with the engine's clock: ``state["t"]`` and LCM timestamps used to carry on across resets
+- Changed ``reset()`` to put the time of day back to the scenario's, as it does the tide. A day cycle turned on with ``env.time_cycle`` used to carry on across resets, while a scenario's started over
+- Removed the ``set_tps`` and ``set_fps`` arguments of ``HoloOceanEnvironment``, which did nothing more than ``reset()`` now does
+- Changed the scenario's ``ticks_per_sec``, ``frames_per_sec`` and ``window_width``/``window_height`` to take precedence over the ``ticks_per_sec``, ``frames_per_sec`` and ``window_res`` arguments of ``holoocean.make()`` (``window_size`` in ``HoloOceanEnvironment``). The arguments are now defaults for a scenario that leaves the setting out, and a warning says when the scenario overrides one. See :ref:`scenario-precedence`
+- Changed ``reset()`` to put the tick and frame rates back to the scenario's, undoing ``set_ticks_per_sec()`` and ``set_frames_per_sec()``. A change to the scenario's ``ticks_per_sec`` or ``frames_per_sec`` takes effect at the next reset
+- Changed ``holoocean.make()`` with ``start_world=False`` to set up the environment as it does with ``start_world=True``: it takes a ``scenario_name``, uses 30 ticks per second and a matching frame rate for a scenario that sets neither instead of asking, and uses ``window_res``
+- Changed ``holoocean.make()`` and ``HoloOceanEnvironment`` to leave the scenario as it was given. They used to write into it the world's ``env_min`` and ``env_max``, an empty ``lcm_provider``, every sensor's defaults, and each sensor's ``TicksPerCapture`` and filled-in settings into its ``configuration``. ``HoloOceanEnvironment`` takes the world's bounds as new ``env_min`` and ``env_max`` arguments, which the scenario's take precedence over
+- Renamed ``env.set_fps()`` to ``env.set_frames_per_sec()``, to match ``env.set_ticks_per_sec()``. Deprecated, still working for one release: ``env.set_fps()``
+- Changed a ``frames_per_sec`` of ``true`` to follow the tick rate when ``set_ticks_per_sec()`` changes it, and ``set_frames_per_sec()`` to take ``True`` and ``False`` as ``frames_per_sec`` does
+- Changed ``holoocean.make()`` to find the package of a ``scenario_cfg`` without a ``package_name`` from its world, so a pre-built scenario from ``get_scenario()`` can be changed and passed in
+- Changed cameras to capture when they are measured, as the tick's sensors run, instead of every frame as it is drawn, and the simulation to wait for their images before the tick ends. A camera's image is now of the tick it is reported on, and a camera at a lower ``Hz`` than ``ticks_per_sec`` no longer renders on the ticks it skips. Its auto exposure adapts by the time between its images, so its brightness keeps up with an every-tick camera's
+- Changed the engine's cloud rendering to ``r.VolumetricRenderTarget.Mode=1``, so clouds don't come out dotted in the images of a turning camera at a low ``Hz``
+- Changed sensors without ``Hz`` to be measured every tick at any tick rate. Their ``Hz`` used to be filled in, and written into the scenario, as the ``ticks_per_sec`` at load, so after ``set_ticks_per_sec()`` and a reset they ran at the old rate
 
 Bug Fixes
 ---------
 
 - Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
+- Fixed engine-rated sensors (sonars, cameras and lidars) reporting a measurement up to N-1 ticks old as new, depending on ``pre_start_steps`` and their rate (`#370 <https://github.com/byu-holoocean/HoloOcean/issues/370>`_)
+- Fixed ``DepthCamera``, ``RaycastLidar``, ``RaycastSemanticLidar`` and ``BSTSensor`` reporting every tick regardless of their ``Hz``
+- Fixed cameras reporting the image of the frame before, and sometimes being read before, or while, their image was copied in
+- Fixed LCM timestamps being a tick ahead of ``state["t"]``
+- Fixed octree sonars reporting blank data for their first several ticks while their octrees were built. The octrees are now built during the reset
+- Fixed sensor rates in ``Hz`` that don't divide ``ticks_per_sec``: the message gave the wrong rate, and decimal rates such as 1.1 Hz at 33 ticks per second could come out a tick short
+- Fixed ``set_ticks_per_sec()`` changing every sensor's rate in Hz. Sensors given a rate in Hz now keep it
+- Fixed ``reset()`` raising after ``set_ticks_per_sec()`` lowered the tick rate below the old one
+- Fixed a sensor added with a ``SensorDefinition`` that had no ``tick_every`` making the next tick raise a ``TypeError``
+- Fixed ``set_render_quality(should_keep_fps=True)`` putting back the frame rate from creation, undoing ``set_frames_per_sec()``
+- Fixed the engine and the client running at different tick rates after ``set_ticks_per_sec()`` and a reset: the engine went back to the rate it was launched with, while the client kept the new one. Both now go back to the scenario's
+- Fixed octree sonars not seeing agents spawned after their first few ticks, for example with ``add_agent()`` after a reset. The environment's octree, which is cached on disk, could also take such an agent in and keep it in later runs
 
 
 HoloOcean 2.4.1
