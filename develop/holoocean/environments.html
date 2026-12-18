@@ -1795,8 +1795,8 @@ fixed in seconds if the ticks per second change.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max_rate</span></code>: The fastest the water level may change, in meters per second, or None for
 no limit (changes are applied in one tick).</p></li>
 </ul>
-<p>The controller keeps a <em>target</em> water level (<code class="docutils literal notranslate"><span class="pre">height</span></code> plus the cycle) and the level it
-last sent to the engine. Each tick it moves the sent level toward the target, by at most
+<p>The engine runs the tide: the controller sends each change once, and the engine moves the
+water every tick toward the <em>target</em> level (<code class="docutils literal notranslate"><span class="pre">height</span></code> plus the cycle), by at most
 <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> meters per second if a maximum rate is set.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1804,8 +1804,10 @@ last sent to the engine. Each tick it moves the sent level toward the target, by
 <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_tide_cycle" title="holoocean.ocean.tide_controller.TideController.set_tide_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_tide_cycle()</span></code></a> and the single-setting setters (<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_amplitude" title="holoocean.ocean.tide_controller.TideController.set_amplitude"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_amplitude()</span></code></a>,
 <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.set_period" title="holoocean.ocean.tide_controller.TideController.set_period"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_period()</span></code></a> and so on); assigning <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.amplitude" title="holoocean.ocean.tide_controller.TideController.amplitude"><code class="xref py py-attr docutils literal notranslate"><span class="pre">amplitude</span></code></a>, <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.active" title="holoocean.ocean.tide_controller.TideController.active"><code class="xref py py-attr docutils literal notranslate"><span class="pre">active</span></code></a> or
 <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.max_rate" title="holoocean.ocean.tide_controller.TideController.max_rate"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_rate</span></code></a>; reading <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.base_water_level" title="holoocean.ocean.tide_controller.TideController.base_water_level"><code class="xref py py-attr docutils literal notranslate"><span class="pre">base_water_level</span></code></a> or <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.offset" title="holoocean.ocean.tide_controller.TideController.offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">offset</span></code></a>; a scenario
-<code class="docutils literal notranslate"><span class="pre">tide</span></code> given as a number or a list; and the <code class="docutils literal notranslate"><span class="pre">period</span></code> (in ticks), <code class="docutils literal notranslate"><span class="pre">frequency</span></code> and
-<code class="docutils literal notranslate"><span class="pre">tide_type</span></code> settings.</p>
+<code class="docutils literal notranslate"><span class="pre">tide</span></code> given as a number or a list; the <code class="docutils literal notranslate"><span class="pre">period</span></code> (in ticks), <code class="docutils literal notranslate"><span class="pre">frequency</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tide_type</span></code> settings; and <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_water_level" title="holoocean.ocean.tide_controller.TideController.get_water_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_water_level()</span></code></a>, <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_target_level()</span></code></a>,
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height" title="holoocean.ocean.tide_controller.TideController.get_cycle_height"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_cycle_height()</span></code></a>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_ticks()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_ticks_per_sec()</span></code> and
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">update_tide()</span></code>, which the engine running the tide replaces.</p>
 </div>
 <p><strong>Attributes:</strong></p>
 <table class="autosummary longtable docutils align-default">
@@ -1843,13 +1845,13 @@ last sent to the engine. Each tick it moves the sent level toward the target, by
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height" title="holoocean.ocean.tide_controller.TideController.get_cycle_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_cycle_height</span></code></a>()</p></td>
-<td><p>Calculates the current cycle height in meters.</p></td>
+<td><p>Deprecated.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_target_level</span></code></a>()</p></td>
-<td><p>The water level the controller is moving toward, in meters.</p></td>
+<td><p>Deprecated.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_water_level" title="holoocean.ocean.tide_controller.TideController.get_water_level"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_water_level</span></code></a>()</p></td>
-<td><p>The water level last sent to the engine, in meters.</p></td>
+<td><p>Deprecated.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.load_config" title="holoocean.ocean.tide_controller.TideController.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(config)</p></td>
 <td><p>Applies the scenario's tide.</p></td>
@@ -1904,18 +1906,23 @@ last sent to the engine. Each tick it moves the sent level toward the target, by
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_cycle_height">
 <span class="sig-name descname"><span class="pre">get_cycle_height</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_cycle_height" title="Link to this definition"></a></dt>
-<dd><p>Calculates the current cycle height in meters.</p>
+<dd><p>Deprecated. The tide cycle’s height above or below <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> this tick, in
+meters, worked out from the settings and the tick count.</p>
 </dd></dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_target_level">
 <span class="sig-name descname"><span class="pre">get_target_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="Link to this definition"></a></dt>
-<dd><p>The water level the controller is moving toward, in meters.</p>
+<dd><p>Deprecated. The water level the tide is moving toward this tick, in meters:
+<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a> plus the cycle.</p>
 </dd></dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.get_water_level">
 <span class="sig-name descname"><span class="pre">get_water_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.ocean.tide_controller.TideController.get_water_level" title="Link to this definition"></a></dt>
-<dd><p>The water level last sent to the engine, in meters. Differs from
-<a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_target_level()</span></code></a> while a change is being limited by <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>.</p>
+<dd><p>Deprecated. The level the tide is moving toward this tick, in meters: <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.height" title="holoocean.ocean.tide_controller.TideController.height"><code class="xref py py-attr docutils literal notranslate"><span class="pre">height</span></code></a>
+plus the cycle, the same as <a class="reference internal" href="#holoocean.ocean.tide_controller.TideController.get_target_level" title="holoocean.ocean.tide_controller.TideController.get_target_level"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_target_level()</span></code></a>.</p>
+<p>While <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> is still limiting a change, the water hasn’t reached this level
+yet. Before the engine ran the tide, this returned the limited level the water was at;
+only the engine knows that level now.</p>
 </dd></dl>
 <dl class="py property">
 <dt class="sig sig-object py" id="holoocean.ocean.tide_controller.TideController.height">

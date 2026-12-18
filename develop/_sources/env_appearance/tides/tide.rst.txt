@@ -12,6 +12,7 @@ Tide Overview
 Tides raise or lower the water level in a HoloOcean world. The water level can be set to a static value, or it can oscillate
 dynamically in a sinusoidal cycle. The tide can also be changed mid-simulation, either instantaneously or gradually at a maximum rate.
 Changes to the tide raise or lower the water across the entire world, affecting the water surface, post-processing and all agents.
+The engine runs the tide: each change is sent to it once, and it moves the water every tick.
 
 The tide is configured with one dictionary of settings, the same in the scenario and at runtime:
 
@@ -54,6 +55,11 @@ Settings left out keep their current values. An unknown setting or an invalid va
    - The top-level ``tide`` and ``tide_cycle`` scenario keys. Use ``ocean.tide``; setting the
      tide both ways is an error.
    - ``env.tides`` and ``env.tide_cycle``. Use ``env.ocean.tide``.
+   - The tide controller's ``get_water_level()``, ``get_target_level()`` and
+     ``get_cycle_height()``. The engine runs the tide now, so they work out the level the tide
+     is moving toward from the settings; use ``height`` and ``parameters``. ``get_water_level()``
+     now returns that target, like ``get_target_level()``: while ``max_rate`` is still limiting
+     a change, the water hasn't reached it yet.
 
 
 Configuring in a Scenario
@@ -120,7 +126,7 @@ methods are listed in the :ref:`Tide API<tide-api>`.
 The controller reports its current settings: ``height`` is the height last set, with relative
 changes added, and ``parameters`` is a dictionary of all the settings, which
 ``set_parameters`` accepts to restore them. These are the settings, not the water level right now,
-which moves toward them over time.
+which the engine moves toward them over time.
 
 .. code-block:: python
 

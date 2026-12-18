@@ -46,6 +46,8 @@ Changes
 - Changed cameras to capture when they are measured, as the tick's sensors run, instead of every frame as it is drawn, and the simulation to wait for their images before the tick ends. A camera's image is now of the tick it is reported on, and a camera at a lower ``Hz`` than ``ticks_per_sec`` no longer renders on the ticks it skips. Its auto exposure adapts by the time between its images, so its brightness keeps up with an every-tick camera's
 - Changed the engine's cloud rendering to ``r.VolumetricRenderTarget.Mode=1``, so clouds don't come out dotted in the images of a turning camera at a low ``Hz``
 - Changed sensors without ``Hz`` to be measured every tick at any tick rate. Their ``Hz`` used to be filled in, and written into the scenario, as the ``ticks_per_sec`` at load, so after ``set_ticks_per_sec()`` and a reset they ran at the old rate
+- Moved the tide into the engine: a tide provider on ``AHolodeckOcean`` runs the cycle and ``max_rate``, and the tide controller sends each change once instead of a water level every tick. The tide steps once each tick of the simulation clock, so it holds still through the frames the client runs with the clock held, such as a reset's pre-start frames and ``tick(tick_clock=False)``
+- Deprecated, still working for one release: the tide controller's ``get_water_level()``, ``get_target_level()`` and ``get_cycle_height()``, which now work out the level the tide is moving toward from its settings, so ``get_water_level()`` no longer lags behind while ``max_rate`` limits a change; and its ``get_ticks()``, ``get_ticks_per_sec()`` and ``update_tide()``, which the environment no longer needs
 
 Bug Fixes
 ---------

@@ -129,7 +129,8 @@
 <h2>Tide Overview<a class="headerlink" href="#tide-overview" title="Link to this heading"></a></h2>
 <p>Tides raise or lower the water level in a HoloOcean world. The water level can be set to a static value, or it can oscillate
 dynamically in a sinusoidal cycle. The tide can also be changed mid-simulation, either instantaneously or gradually at a maximum rate.
-Changes to the tide raise or lower the water across the entire world, affecting the water surface, post-processing and all agents.</p>
+Changes to the tide raise or lower the water across the entire world, affecting the water surface, post-processing and all agents.
+The engine runs the tide: each change is sent to it once, and it moves the water every tick.</p>
 <p>The tide is configured with one dictionary of settings, the same in the scenario and at runtime:</p>
 <table class="docutils align-default">
 <thead>
@@ -179,6 +180,11 @@ single-setting setters (<code class="docutils literal notranslate"><span class="
 <li><p>The top-level <code class="docutils literal notranslate"><span class="pre">tide</span></code> and <code class="docutils literal notranslate"><span class="pre">tide_cycle</span></code> scenario keys. Use <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code>; setting the
 tide both ways is an error.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">env.tides</span></code> and <code class="docutils literal notranslate"><span class="pre">env.tide_cycle</span></code>. Use <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p></li>
+<li><p>The tide controller’s <code class="docutils literal notranslate"><span class="pre">get_water_level()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_target_level()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">get_cycle_height()</span></code>. The engine runs the tide now, so they work out the level the tide
+is moving toward from the settings; use <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">parameters</span></code>. <code class="docutils literal notranslate"><span class="pre">get_water_level()</span></code>
+now returns that target, like <code class="docutils literal notranslate"><span class="pre">get_target_level()</span></code>: while <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> is still limiting
+a change, the water hasn’t reached it yet.</p></li>
 </ul>
 </div>
 <section id="configuring-in-a-scenario">
@@ -240,7 +246,7 @@ methods are listed in the <a class="reference internal" href="../../holoocean/en
 <p>The controller reports its current settings: <code class="docutils literal notranslate"><span class="pre">height</span></code> is the height last set, with relative
 changes added, and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> is a dictionary of all the settings, which
 <code class="docutils literal notranslate"><span class="pre">set_parameters</span></code> accepts to restore them. These are the settings, not the water level right now,
-which moves toward them over time.</p>
+which the engine moves toward them over time.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">height</span>                    <span class="c1"># 2.0 after the changes above</span>
 <span class="n">saved</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">parameters</span>
 <span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span>     <span class="c1"># restore them later</span>

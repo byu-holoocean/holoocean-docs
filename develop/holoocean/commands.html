@@ -241,8 +241,8 @@ worry about these.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.command.TeleportCameraCommand" title="holoocean.command.TeleportCameraCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TeleportCameraCommand</span></code></a>(location, rotation)</p></td>
 <td><p>Move the viewport camera (agent follower)</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.command.TideCommand" title="holoocean.command.TideCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TideCommand</span></code></a>(adjustment, absolute[, reset])</p></td>
-<td><p>Sets the water surface to an absolute height, or offsets it by a relative amount, in meters.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#holoocean.command.TideCommand" title="holoocean.command.TideCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TideCommand</span></code></a>(kind[, settings])</p></td>
+<td><p>Configures the water level.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#holoocean.command.TurnOffFlashlightCommand" title="holoocean.command.TurnOffFlashlightCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TurnOffFlashlightCommand</span></code></a>(agent_tag, ...)</p></td>
 <td><p>Turns off the vehicle's flashlight.</p></td>
@@ -844,22 +844,31 @@ before this will have any visible effect.</p>
 </dd></dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="holoocean.command.TideCommand">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">TideCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adjustment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.TideCommand" title="Link to this definition"></a></dt>
-<dd><p>Sets the water surface to an absolute height, or offsets it by a relative amount, in meters.
-For dynamic tide cycles, this command is sent once per tick with the absolute height for
-that tick.</p>
-<p><a class="reference internal" href="environments.html#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> always resolves the desired change to an absolute
-height client-side and sends it with <code class="docutils literal notranslate"><span class="pre">absolute=True</span></code>, so the relative path is not exercised
-by the packaged client today. It’s exposed here for future/direct use (e.g. a lower-level
-caller that wants to nudge the tide without first querying the current water level).</p>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">TideCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.TideCommand" title="Link to this definition"></a></dt>
+<dd><p>Configures the water level. The engine runs the tide from these settings, moving the
+water every tick; <a class="reference internal" href="environments.html#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> sends one
+whenever the tide changes. The kind says how the water moves in the tick the command
+arrives:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"Instant"</span></code>: all the way to the new level, regardless of <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>. Water
+simulations that keep their own state discard it and restart calm at the new level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"Step"</span></code>: one step toward the new level, limited by <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"Configure"</span></code>: not at all; the next tick moves it.</p></li>
+</ul>
+<p>The settings, each a number:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">height</span></code>: the water level in meters, which a tide cycle oscillates around.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">absolute</span></code>: 0 if <code class="docutils literal notranslate"><span class="pre">height</span></code> is a change to add to the current height (default 1).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">active</span></code>: 1 to run the tide cycle, 0 to stop it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">amplitude</span></code>: the cycle’s amplitude in meters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">period_sec</span></code> or <code class="docutils literal notranslate"><span class="pre">period_ticks</span></code>: the cycle’s period, in seconds or in ticks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_rate</span></code>: the fastest the water level may change, in m/s; 0 or None for no limit.</p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>adjustment</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code>) – The water level to set, in meters, if absolute; otherwise the amount in meters to adjust it by.</p></li>
-<li><p><strong>absolute</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – True to set an absolute surface level, False to apply a relative offset.</p></li>
-<li><p><strong>reset</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code>) – True if this is an instantaneous change. The water plane, post
-process volumes and agents always change instantly; water simulations that keep
-their own state discard it and restart at the new level.</p></li>
+<li><p><strong>kind</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code>) – One of the kinds above.</p></li>
+<li><p><strong>settings</strong> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code>) – The settings to change; the others keep their values.</p></li>
 </ul>
 </dd>
 </dl>
