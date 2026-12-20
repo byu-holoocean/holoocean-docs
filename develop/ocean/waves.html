@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waves &mdash; HoloOcean 2.4.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/themes_override.css?v=3297d54e" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=e9ebdb8f"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="FFT Waves" href="fft-waves.html" />
+    <link rel="prev" title="Tide" href="tide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HoloOcean
+          </a>
+              <div class="version">
+                2.4.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">HoloOcean Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/usage.html">Using HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="ocean.html">The Ocean</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="using-the-ocean.html">Using the Ocean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tide.html">Tide</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Waves</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fft-waves.html">FFT Waves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-the-waves">Configuring the Waves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calm-water">Calm Water</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#worlds-without-fft-waves">Worlds Without FFT waves</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#buoyancy-configuration">Buoyancy Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-custom-agents">Adding Custom Agents</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="currents.html">Currents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ocean.html#the-ocean-block">The Ocean Block</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/develop.html">Developing HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/changelog.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/index.html">HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/agents.html">Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/ocean.html">Ocean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/spaces.html">Action Spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/commands.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/holooceanclient.html">HoloOcean Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/packagemanager.html">Package Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/sensors.html">Sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/lcm.html">LCM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/dynamics.html">Fossen Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/shmem.html">Shared Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/util.html">Util</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/exceptions.html">Exceptions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HoloOcean</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ocean.html">The Ocean</a></li>
+      <li class="breadcrumb-item active">Waves</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ocean/waves.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="waves">
+<span id="wave-controller"></span><h1>Waves<a class="headerlink" href="#waves" title="Link to this heading"></a></h1>
+<p>The waves move the water’s surface, and with it the surface vessels, the underwater vehicles
+close to the surface, and the level’s floating objects. One wave model runs at a time:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calm</span></code>: flat water. It is the model when the scenario names none.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fft</span></code>: an ocean of wind-driven waves, set by a sea state or by wind and spectrum settings.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="fft-waves.html">FFT Waves</a></li>
+</ul>
+</div>
+<section id="configuring-the-waves">
+<h2>Configuring the Waves<a class="headerlink" href="#configuring-the-waves" title="Link to this heading"></a></h2>
+<p>The waves go under <code class="docutils literal notranslate"><span class="pre">&quot;waves&quot;</span></code> in the scenario’s <a class="reference internal" href="ocean.html#ocean-block"><span class="std std-ref">ocean block</span></a>, keyed by the
+wave model, with that model’s settings as its value. Without it the water is calm.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}}}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_parameters()</span></code> changes the running model’s settings, and
+<code class="docutils literal notranslate"><span class="pre">env.ocean.waves.set_model()</span></code> switches the wave model, with that model’s settings (see
+<a class="reference internal" href="using-the-ocean.html#using-the-ocean"><span class="std std-ref">Using the Ocean</span></a>). <code class="docutils literal notranslate"><span class="pre">set_model(&quot;calm&quot;)</span></code> removes the FFT ocean, so vehicles feel flat water
+again, and <code class="docutils literal notranslate"><span class="pre">set_model(&quot;fft&quot;,</span> <span class="pre">{...})</span></code> brings it back, starting from the default settings plus
+the ones given:</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"calm"</span><span class="p">)</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"fft"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_model()</span></code> with the model that is already running only applies the settings given, as
+<code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> would. It doesn’t start the model over, as the currents’ <code class="docutils literal notranslate"><span class="pre">set_model()</span></code>
+does.</p>
+</div>
+</section>
+<section id="calm-water">
+<h2>Calm Water<a class="headerlink" href="#calm-water" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">{&quot;calm&quot;:</span> <span class="pre">{}}</span></code> gives calm water, the same as leaving <code class="docutils literal notranslate"><span class="pre">waves</span></code> out. It has no settings. Vehicles
+feel flat water at the tide’s level.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Calm water still shows the FFT wave system, at the settings the world gives it: by default a
+wind speed of 1 m/s from a direction of 90°, which draws small ripples. HoloOcean doesn’t yet
+swap the water’s surface and material for calm water, and the material breaks without the
+wave system, so it stays on. The ripples are only visual: vehicles feel flat water.
+Switching from FFT waves to calm puts the wave system back to the world’s settings.</p>
+</div>
+</section>
+<section id="worlds-without-fft-waves">
+<h2>Worlds Without FFT waves<a class="headerlink" href="#worlds-without-fft-waves" title="Link to this heading"></a></h2>
+<p>Worlds from before HoloOcean 2.4.0, or custom worlds that haven’t implemented FFT waves, cannot display waves during simulation.
+If you do not include FFT waves in your config, HoloOcean behaves as before. If you do include FFT waves, your agent will experience wave buoyancy
+without any of the wave visuals. To see FFT waves, update your worlds to version 2.4.0 or later.</p>
+</section>
+<section id="buoyancy-configuration">
+<h2>Buoyancy Configuration<a class="headerlink" href="#buoyancy-configuration" title="Link to this heading"></a></h2>
+<p>When using FFT waves, you may still want to use the old buoyancy system so that you can have the visuals of large FFT waves and calm water for underwater agents. This can be done by adding the buoyancy config, or with <code class="docutils literal notranslate"><span class="pre">env.change_buoyancy()</span></code>.
+Without this config option, the buoyancy will default to the mesh based system compatible with FFT waves.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}}},</span>
+<span class="s2">"buoyancy"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><strong>Bounding Box Buoyancy (``0``)</strong></dt><dd><p>Bounding box buoyancy is the original buoyancy system used by holoocean. This is still used by default when running holoocean without FFT waves and cannot be changed.
+When running FFT waves you have the option to enable this system. As this was not created with FFT waves it is largely incompatible, but still could have some use cases in specific situations.</p>
+</dd>
+<dt><strong>Mesh Based Buoyancy (``1``)</strong></dt><dd><p>Meshed based buoyancy is the default system when using holoocean with FFT waves. This buoyancy system was made to be compatible with FFT waves and is configurable to your needs.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The buoyancy system applies to every vehicle at once. Mesh based buoyancy only runs while FFT
+waves are the active wave model, and only for the agents that have a hull mesh: the
+HoveringAUV, BlueROV2, CougUV, TorpedoAUV and SurfaceVessel. Every other agent uses bounding
+box buoyancy, as does a custom agent until a hull mesh is added for it (see
+<a class="reference internal" href="#adding-custom-agents">Adding Custom Agents</a>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Mesh based buoyancy is an estimation and may not reflect real world buoyancy interactions. To change how this buoyancy affects your agent, change the values of the “max_influence_depth” or “wave_force” parameters either in the config or with commands.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The SurfaceVessel’s buoyancy is tuned by hand to float it at the right height, and isn’t
+physical. Its volume is 3.5 times the volume that would make it neutrally buoyant. Bounding box
+buoyancy then gives it half of that buoyancy, and mesh based buoyancy uses 100 times its
+volume.</p>
+</div>
+</section>
+<section id="adding-custom-agents">
+<h2>Adding Custom Agents<a class="headerlink" href="#adding-custom-agents" title="Link to this heading"></a></h2>
+<p>With the addition of FFT waves, when FFT waves are turned on a new buoyancy system is used. This new system uses a mesh based approach to calculate the buoyancy experienced by an agent.
+To add a new agent, follow the instructions in developing agents: <a class="reference internal" href="../develop/agents.html#create-agents"><span class="std std-ref">Adding Agents</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tide.html" class="btn btn-neutral float-left" title="Tide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fft-waves.html" class="btn btn-neutral float-right" title="FFT Waves" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright BYU FROST Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

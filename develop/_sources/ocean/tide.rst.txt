@@ -1,9 +1,12 @@
-Tide Controller
-==================
+.. _tide:
+
+====
+Tide
+====
 
 HoloOcean worlds support tidal simulation that can be configured either statically within scenario JSON or dynamically at runtime using client commands.
 
-.. image:: ../images/tidesinaction.gif
+.. image:: images/tidesinaction.gif
 
 
 Tide Overview
@@ -12,7 +15,14 @@ Tide Overview
 Tides raise or lower the water level in a HoloOcean world. The water level can be set to a static value, or it can oscillate
 dynamically in a sinusoidal cycle. The tide can also be changed mid-simulation, either instantaneously or gradually at a maximum rate.
 Changes to the tide raise or lower the water across the entire world, affecting the water surface, post-processing and all agents.
-The engine runs the tide: each change is sent to it once, and it moves the water every tick.
+The engine runs the tide: each change is sent to it once, and it moves the water once each tick
+of simulation time. The tide holds still on ticks that don't count toward simulation time, such as
+``tick(tick_clock=False)``.
+
+.. note::
+   The tide has no models yet, unlike the waves and the currents. It is a single tide that raises
+   and lowers the whole water surface at once, with no tidal currents. Its block holds its
+   settings directly, with no model name, and ``env.ocean.tide`` has no ``set_model()``.
 
 The tide is configured with one dictionary of settings, the same in the scenario and at runtime:
 
@@ -21,23 +31,36 @@ The tide is configured with one dictionary of settings, the same in the scenario
 
    * - Setting
      - Meaning
+     - Default
    * - ``height``
      - The water level in **meters**. A tide cycle oscillates around it.
+     - 0
    * - ``absolute``
-     - ``True`` (the default) if ``height`` is the water level; ``False`` if it is a change in
+     - ``True`` if ``height`` is the water level; ``False`` if it is a change in
        **meters** to add to the current ``height``, for example ``1.0`` to raise the water a meter.
+     - ``True``
    * - ``active``
      - Whether the tide cycle runs.
+     - ``False``
    * - ``amplitude``
      - The tide cycle's amplitude in **meters**.
+     - 1.0
    * - ``period_sec``
      - The time for one full tide cycle, in **seconds** of simulation time.
+     - 3600, one hour
    * - ``max_rate``
      - The fastest the water level may change, in **meters per second** (see
        `Limiting How Fast the Water Level Changes`_). Leave it out for no limit.
+     - None: no limit
 
 Settings left out keep their current values. An unknown setting or an invalid value raises a
 ``HoloOceanException``, and nothing changes.
+
+.. note::
+   The water plane only moves to the tide's height once the scenario or a runtime change sets
+   the tide or switches the wave model. Until then it stays where the world placed it (0 for 
+   all provided worlds), while vehicles feel the water at the tide's height, 0 m by default. 
+   In a world whose water plane isn't at 0 m, set ``ocean.tide`` so that the two agree.
 
 .. note::
    These older forms still work but are deprecated, and emit a deprecation warning:
@@ -56,10 +79,11 @@ Settings left out keep their current values. An unknown setting or an invalid va
      tide both ways is an error.
    - ``env.tides`` and ``env.tide_cycle``. Use ``env.ocean.tide``.
    - The tide controller's ``get_water_level()``, ``get_target_level()`` and
-     ``get_cycle_height()``. The engine runs the tide now, so they work out the level the tide
-     is moving toward from the settings; use ``height`` and ``parameters``. ``get_water_level()``
-     now returns that target, like ``get_target_level()``: while ``max_rate`` is still limiting
-     a change, the water hasn't reached it yet.
+     ``get_cycle_height()``. Use ``height`` and ``parameters``. They now return the level the
+     tide is moving toward, which the water hasn't reached yet while ``max_rate`` limits a
+     change.
+   - The tide controller's ``get_ticks()``, ``get_ticks_per_sec()`` and ``update_tide()``. The
+     engine runs the tide, so they are no longer needed.
 
 
 Configuring in a Scenario
@@ -94,7 +118,7 @@ The tide goes under ``"tide"`` in the scenario's :ref:`ocean block<ocean-block>`
       }
    }
 
-The period stays fixed in seconds: it is converted with the current ``ticks_per_sec``, even if
+A ``period_sec`` stays fixed in seconds: it is converted with the ``ticks_per_sec``, even if
 that changes during the run.
 
 
@@ -125,8 +149,8 @@ methods are listed in the :ref:`Tide API<tide-api>`.
 
 The controller reports its current settings: ``height`` is the height last set, with relative
 changes added, and ``parameters`` is a dictionary of all the settings, which
-``set_parameters`` accepts to restore them. These are the settings, not the water level right now,
-which the engine moves toward them over time.
+``set_parameters`` accepts to restore them. These are the settings, not the current water level,
+which moves toward them over time.
 
 .. code-block:: python
 
@@ -169,9 +193,10 @@ Pass ``instant=True`` to jump to a new level in one tick even when ``max_rate`` 
 
    env.ocean.tide.set_parameters({"height": 2.0}, instant=True)
 
-An instantaneous change is treated as a **reset of the water**. Water simulations that keep
-their own state discard their waves and currents and restart calm at the new level. Floating agents feel the change all at once, so a large jump can push them around. The
-scenario's ``ocean.tide`` setting is always applied instantaneously, since it's the starting water level.
+An instantaneous change is treated as a **reset of the water**: water simulations that keep
+their own state restart calm at the new level. Floating agents feel the change all at once, so a
+large jump can push them around. The scenario's ``ocean.tide`` setting is always applied
+instantaneously, since it's the starting water level.
 
 Environment Resets and Newly Spawned Agents
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

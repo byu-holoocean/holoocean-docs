@@ -51,8 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="develop.html">Developing HoloOcean</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="start.html">Getting Started</a></li>
@@ -78,6 +79,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/spaces.html">Action Spaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/holooceanclient.html">HoloOcean Client</a></li>
@@ -275,14 +277,18 @@ available to the HoloOcean client.</p>
 <p>Additionally, if your sensor is computationally expensive and you expect the <code class="docutils literal notranslate"><span class="pre">Hz</span></code> parameter to be set, and affect
 the run speed, you will need to add it to the list of _engine_rated_sensors or _sonar_sensors in the
 <code class="docutils literal notranslate"><span class="pre">SensorDefinition</span></code> class. Sensors in _engine_rated_sensors are given <code class="docutils literal notranslate"><span class="pre">TicksPerCapture</span></code> in their configuration and
-gate themselves in the engine: capture only on frames where <code class="docutils literal notranslate"><span class="pre">IsCaptureTick(TicksPerCapture)</span></code> is true, the ticks
-the client reports the sensor on, and keep no tick count of your own. Have the data in <code class="docutils literal notranslate"><span class="pre">Buffer</span></code> before the frame
-ends, since the client reads it right after; work that finishes on another thread must be waited for (camera
-readbacks through <code class="docutils literal notranslate"><span class="pre">FRenderRequest</span></code> are waited for automatically). A sensor that renders the scene should render it
-during its tick, on capture ticks only: turn off the scene capture’s <code class="docutils literal notranslate"><span class="pre">bCaptureEveryFrame</span></code>, which renders after the
-sensors have ticked, and call <code class="docutils literal notranslate"><span class="pre">CaptureScene()</span></code>, which renders the scene as it is at that moment (cameras derived
-from <code class="docutils literal notranslate"><span class="pre">UHolodeckCamera</span></code> can call <code class="docutils literal notranslate"><span class="pre">CaptureNow()</span></code>). Override <code class="docutils literal notranslate"><span class="pre">UHolodeckSensor::SetTicksPerCapture</span></code> so that
-<a class="reference internal" href="../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a> can change it at runtime.</p>
+gate themselves in the engine:</p>
+<ul class="simple">
+<li><p>Capture only when <code class="docutils literal notranslate"><span class="pre">IsCaptureTick(TicksPerCapture)</span></code> is true. These are the ticks the client reports the sensor
+on, so don’t keep a tick count of your own.</p></li>
+<li><p>Have the data in <code class="docutils literal notranslate"><span class="pre">Buffer</span></code> before the frame ends, since the client reads it right after. Wait for work that
+finishes on another thread; camera readbacks through <code class="docutils literal notranslate"><span class="pre">FRenderRequest</span></code> are waited for automatically.</p></li>
+<li><p>A sensor that renders the scene should render it during its tick, on capture ticks only. Turn off the scene
+capture’s <code class="docutils literal notranslate"><span class="pre">bCaptureEveryFrame</span></code>, which renders after the sensors have ticked, and call <code class="docutils literal notranslate"><span class="pre">CaptureScene()</span></code>, which
+renders the scene as it is at that moment. Cameras derived from <code class="docutils literal notranslate"><span class="pre">UHolodeckCamera</span></code> can call <code class="docutils literal notranslate"><span class="pre">CaptureNow()</span></code>.</p></li>
+<li><p>Override <code class="docutils literal notranslate"><span class="pre">UHolodeckSensor::SetTicksPerCapture</span></code> so that
+<a class="reference internal" href="../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a> can change it at runtime.</p></li>
+</ul>
 <p>Next, in <code class="docutils literal notranslate"><span class="pre">engine/Source/Holodeck/ClientCommands/Public/AddSensorCommand.h</span></code>, add an include statement
 for your sensor’s .h file:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ExampleSensor.h"</span>

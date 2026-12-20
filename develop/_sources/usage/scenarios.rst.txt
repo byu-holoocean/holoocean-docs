@@ -150,6 +150,20 @@ Below is an example of a sensor definition. For detailed descriptions of the key
    ]
    
 
+The Ocean
+---------
+The tide, waves and currents, and the ocean's gravity and water density, go in an optional
+``"ocean"`` block. Below is an example. For every key and its default, see :ref:`ocean-block`.
+
+.. code-block:: json
+
+   "ocean": {
+      "tide": {"height": 1.0},
+      "waves": {"fft": {"sea_state": 3}},
+      "currents": {"uniform": {"speed": 0.3, "direction": 0}}
+   }
+
+
 .. _`configure-framerate`:
 
 Frame Rates
@@ -158,7 +172,7 @@ The frame rate in HoloOcean is controlled using two parameters: ``ticks_per_sec`
 ``frames_per_sec``.
 
 - ``ticks_per_sec`` changes how many ticks are in a simulation second.
-   This must be higher than any "Hz" sampling rate used by any sensors. Defaults to 30.
+   It must be at least as high as every sensor's ``Hz``. Defaults to 30.
 
 - ``frames_per_sec`` is the max FPS the environment can run at.
 

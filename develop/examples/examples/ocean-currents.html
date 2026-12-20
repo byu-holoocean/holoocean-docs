@@ -51,8 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../packages/packages.html">HoloOcean Packages</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../agents/agents.html">HoloOcean Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sensors/sensors.html">HoloOcean Sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../examples.html">Examples</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="camera.html">Camera Output Examples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="controller.html">Manually Controlling an Agent</a></li>
@@ -83,6 +84,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../holoocean/ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/spaces.html">Action Spaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/holooceanclient.html">HoloOcean Client</a></li>
@@ -119,7 +121,7 @@
 <section id="ocean-currents">
 <span id="ocean-currents-example"></span><h1>Ocean Currents<a class="headerlink" href="#ocean-currents" title="Link to this heading"></a></h1>
 <p>This example shows the two ways to set ocean currents in a HoloOcean simulation (see
-<a class="reference internal" href="../../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>):</p>
+<a class="reference internal" href="../../ocean/currents.html#currents"><span class="std std-ref">Currents</span></a>):</p>
 <ol class="arabic simple">
 <li><p>A <strong>current model</strong> that sets the current for the whole world: <code class="docutils literal notranslate"><span class="pre">uniform</span></code>, <code class="docutils literal notranslate"><span class="pre">gaussian</span></code> or
 <code class="docutils literal notranslate"><span class="pre">linear</span></code>.</p></li>
@@ -184,7 +186,7 @@ feels none of it.</p></li>
 flows along the y axis, through both vehicles.</p>
 <p>Arrows show the current around the vehicles. <code class="docutils literal notranslate"><span class="pre">env.draw_debug_vector_field()</span></code> draws a function
 you give it, not the engine’s model, so <code class="docutils literal notranslate"><span class="pre">model_current</span></code> works out the model’s current the same
-way the engine does (see <a class="reference internal" href="../../agents/docs/currents.html#currents"><span class="std std-ref">Ocean Currents Controller</span></a>). The arrows are drawn again at each turn.</p>
+way the engine does (see <a class="reference internal" href="../../ocean/currents.html#currents"><span class="std std-ref">Currents</span></a>). The arrows are drawn again at each turn.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MODELS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
     <span class="s2">"gaussian"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
@@ -239,7 +241,7 @@ way the engine does (see <a class="reference internal" href="../../agents/docs/c
 </section>
 <section id="part-2-individual-vehicle-currents">
 <h2>Part 2: Individual Vehicle Currents<a class="headerlink" href="#part-2-individual-vehicle-currents" title="Link to this heading"></a></h2>
-<p>Here the model is a gentle uniform current along +x, and each vehicle is given its own current
+<p>Here the model is a uniform current along +x, and each vehicle is given its own current
 every tick: the current of a vortex around the origin, at that vehicle’s location. A vehicle’s
 own current replaces the model’s, so the vehicles circle the vortex. After 30 seconds their own
 currents are cleared, and they follow the uniform current again.</p>

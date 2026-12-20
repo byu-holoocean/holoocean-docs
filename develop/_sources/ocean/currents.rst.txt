@@ -1,8 +1,8 @@
 .. _`currents`:
 
-=========================
-Ocean Currents Controller
-=========================
+========
+Currents
+========
 
 HoloOcean worlds can simulate ocean currents acting on your vehicles. A current drags each
 vehicle at its center of mass, and the CougUV and TorpedoAUV fins feel the current at each fin.
@@ -126,8 +126,9 @@ simulation runs. Settings left out keep their values:
    env.ocean.currents.set_parameters({"speed": 0.5, "direction": 90})
 
 ``set_parameters()`` only takes the active model's settings. ``set_model()`` switches to
-another model, starting from its defaults plus the settings given. A vehicle's own current
-stays as it is:
+another model, starting from its defaults plus the settings given; given the model that is
+already running, it starts that model over the same way. A vehicle's own current stays as it
+is:
 
 .. code-block:: python
 
@@ -170,21 +171,20 @@ the current's speed and direction at a location, read each vehicle's location ev
          speed, direction = current_at(location)
          env.ocean.currents.set_agent_current(vehicle, speed, direction)
 
-A current that changes over time works the same way, with the time in place of the location:
+A current that changes over time works the same way, with the simulation time in seconds,
+``tick_info["t"]``, in place of the location:
 
 .. code-block:: python
 
-   def current_at(time):
-      # A current that slowly turns around, like a tidal stream
-      return 0.5, 0.1 * time
+   def current_at(t):
+      # A current that slowly turns around, like a tidal stream: 3 degrees a second
+      return 0.5, 3 * t
 
-   time = 0
    vehicles = ["auv0", "auv1", "auv2"]
 
    while True:
       tick_info = env.tick()
-      speed, direction = current_at(time)
-      time += 1
+      speed, direction = current_at(tick_info["t"])
 
       for vehicle in vehicles:
          env.ocean.currents.set_agent_current(vehicle, speed, direction)
@@ -196,7 +196,7 @@ individual vehicle currents.
 Drawing the Current
 ===================
 
-.. image:: ./images/DrawDebugVectorField.png
+.. image:: images/DrawDebugVectorField.png
 
 ``env.draw_debug_vector_field()`` draws arrows from a function you give it, which takes a location
 [x, y, z] and returns the current there as ``(speed, direction)``, like the functions under

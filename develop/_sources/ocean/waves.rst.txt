@@ -1,0 +1,101 @@
+.. _wave-controller:
+
+=====
+Waves
+=====
+
+The waves move the water's surface, and with it the surface vessels, the underwater vehicles
+close to the surface, and the level's floating objects. One wave model runs at a time:
+
+* ``calm``: flat water. It is the model when the scenario names none.
+* ``fft``: an ocean of wind-driven waves, set by a sea state or by wind and spectrum settings.
+
+.. toctree::
+   :maxdepth: 1
+
+   fft-waves
+
+Configuring the Waves
+=====================
+
+The waves go under ``"waves"`` in the scenario's :ref:`ocean block<ocean-block>`, keyed by the
+wave model, with that model's settings as its value. Without it the water is calm.
+
+.. code-block:: Python
+
+    "ocean": {"waves": {"fft": {"sea_state": 3}}}
+
+``env.ocean.waves.set_parameters()`` changes the running model's settings, and
+``env.ocean.waves.set_model()`` switches the wave model, with that model's settings (see
+:ref:`using-the-ocean`). ``set_model("calm")`` removes the FFT ocean, so vehicles feel flat water
+again, and ``set_model("fft", {...})`` brings it back, starting from the default settings plus
+the ones given:
+
+.. code-block:: Python
+
+    env.ocean.waves.set_model("calm")
+    env.ocean.waves.set_model("fft", {"sea_state": 3})
+
+.. note::
+   ``set_model()`` with the model that is already running only applies the settings given, as
+   ``set_parameters()`` would. It doesn't start the model over, as the currents' ``set_model()``
+   does.
+
+Calm Water
+==========
+
+``{"calm": {}}`` gives calm water, the same as leaving ``waves`` out. It has no settings. Vehicles
+feel flat water at the tide's level.
+
+.. note::
+   Calm water still shows the FFT wave system, at the settings the world gives it: by default a
+   wind speed of 1 m/s from a direction of 90°, which draws small ripples. HoloOcean doesn't yet
+   swap the water's surface and material for calm water, and the material breaks without the
+   wave system, so it stays on. The ripples are only visual: vehicles feel flat water.
+   Switching from FFT waves to calm puts the wave system back to the world's settings.
+
+Worlds Without FFT waves
+========================
+
+Worlds from before HoloOcean 2.4.0, or custom worlds that haven't implemented FFT waves, cannot display waves during simulation.
+If you do not include FFT waves in your config, HoloOcean behaves as before. If you do include FFT waves, your agent will experience wave buoyancy
+without any of the wave visuals. To see FFT waves, update your worlds to version 2.4.0 or later.
+
+Buoyancy Configuration
+======================
+
+When using FFT waves, you may still want to use the old buoyancy system so that you can have the visuals of large FFT waves and calm water for underwater agents. This can be done by adding the buoyancy config, or with ``env.change_buoyancy()``.
+Without this config option, the buoyancy will default to the mesh based system compatible with FFT waves.
+
+.. code-block:: Python
+
+    "ocean": {"waves": {"fft": {"sea_state": 4}}},
+    "buoyancy": 0,
+
+**Bounding Box Buoyancy (``0``)**
+    Bounding box buoyancy is the original buoyancy system used by holoocean. This is still used by default when running holoocean without FFT waves and cannot be changed.
+    When running FFT waves you have the option to enable this system. As this was not created with FFT waves it is largely incompatible, but still could have some use cases in specific situations.
+
+**Mesh Based Buoyancy (``1``)**
+    Meshed based buoyancy is the default system when using holoocean with FFT waves. This buoyancy system was made to be compatible with FFT waves and is configurable to your needs.
+
+.. note::
+   The buoyancy system applies to every vehicle at once. Mesh based buoyancy only runs while FFT
+   waves are the active wave model, and only for the agents that have a hull mesh: the
+   HoveringAUV, BlueROV2, CougUV, TorpedoAUV and SurfaceVessel. Every other agent uses bounding
+   box buoyancy, as does a custom agent until a hull mesh is added for it (see
+   `Adding Custom Agents`_).
+
+.. note:: Mesh based buoyancy is an estimation and may not reflect real world buoyancy interactions. To change how this buoyancy affects your agent, change the values of the "max_influence_depth" or "wave_force" parameters either in the config or with commands.
+
+.. note::
+   The SurfaceVessel's buoyancy is tuned by hand to float it at the right height, and isn't
+   physical. Its volume is 3.5 times the volume that would make it neutrally buoyant. Bounding box
+   buoyancy then gives it half of that buoyancy, and mesh based buoyancy uses 100 times its
+   volume.
+
+Adding Custom Agents
+====================
+
+With the addition of FFT waves, when FFT waves are turned on a new buoyancy system is used. This new system uses a mesh based approach to calculate the buoyancy experienced by an agent.
+To add a new agent, follow the instructions in developing agents: :ref:`Adding Agents<create-agents>`

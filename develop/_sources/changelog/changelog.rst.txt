@@ -13,66 +13,38 @@ Changelog
   - see https://github.com/BYU-PCCL/holodeck/wiki/Holodeck-Release-Notes-Template
 
 HoloOcean (next release)
-===============
+========================
+
+New Features
+------------
+
+- Added level-wide ocean currents with ``uniform``, ``gaussian`` and ``linear`` models
+- Added switching the wave or current model during a simulation
+- Added gravity and water density as settings adjustable from the scenario
+- Added ``env.set_sensor_rate()``, which changes a sensor's rate during a simulation
 
 Changes
 -------
 
-- Moved the tide and wave controllers into ``holoocean.ocean``. The old import paths ``holoocean.tides`` and ``holoocean.fftwaves`` are removed; reach the controllers through ``env``
-- Changed the tide and FFT wave controllers to take their settings as one dictionary, the same in the scenario and at runtime with ``set_parameters()``. FFT settings use snake_case names, and per-cascade settings take a list of four values or one number. Unknown or invalid settings raise a ``HoloOceanException`` and change nothing (tide errors were ``ValueError``)
-- Added the tide controller's ``height`` and ``parameters``, which report its current settings
-- Deprecated, still working for one release: ``env.tide()``; the tide controller's ``set_tide``, ``set_tide_cycle`` and single-setting setters, assigning its ``amplitude``, ``active`` or ``max_rate``, and its ``base_water_level`` and ``offset``, replaced by ``height``; tides given as a number or a list; the tide's ``period`` (in ticks), ``frequency`` and ``tide_type`` settings; and the FFT controller's ``fft_sea_state``, ``fft_wave_scalars``, ``fft_wave_cascades`` and single-setting setters
-- Removed the FFT controller's ``set_sea_state()``, which used a different sea state table than the scenario's ``sea_state``; set ``sea_state`` with ``set_parameters()`` instead. Removed the tide controller's constructor arguments for its starting settings
-- Added the wave controller, ``holoocean.ocean.wave_controller.WaveController``, which picks one wave model, ``calm`` or ``fft``, and passes settings to it
-- Renamed the FFT wave controller to the FFT wave model, ``holoocean.ocean.fft_wave_model.FFTWaveModel``. Its settings, including the deprecated setters, now raise a ``HoloOceanException`` unless FFT waves are the active wave model, where they used to crash the engine
-- Added the scenario's ``ocean`` block and ``env.ocean``. ``ocean.tide`` sets the water level and ``ocean.waves`` picks one wave model, ``{"calm": {}}`` or ``{"fft": {...}}``; at runtime ``env.ocean.tide`` and ``env.ocean.waves`` take the same settings. Unknown keys in ``ocean``, and setting a phenomenon both in ``ocean`` and with an old key, raise a ``HoloOceanException``
-- Deprecated, still working for one release: the top-level ``tide``, ``tide_cycle`` and ``fft_waves`` scenario keys, replaced by the ``ocean`` block; and ``env.tides``, ``env.tide_cycle`` and ``env.fftwaves``, replaced by ``env.ocean.tide`` and ``env.ocean.waves``
-- Added ``ocean.currents`` and ``env.ocean.currents``. The block takes the current model, ``{"uniform": {}}``; each agent's current is set with ``env.ocean.currents.set_agent_current()`` and removed with ``clear_agent_current()``
-- Deprecated, still working for one release: the top-level ``current`` scenario key, replaced by ``ocean.currents``; and ``env.set_ocean_currents()``, replaced by ``env.ocean.currents.set_agent_current()``
-- Added ``AHolodeckOcean``, the engine's ocean owner. It holds the water level, moves the water plane and post-process volumes with it, and agents, the depth sensor and the GPS sensor read the level from it
-- Added the engine's currents provider to ``AHolodeckOcean``. It holds the level-wide current model and each agent's own current, which ``clear_agent_current()`` now really removes. The ``uniform`` model takes a ``speed`` in m/s and a ``direction`` in degrees (counter-clockwise from +x), as does the ``gaussian`` model, which also takes a ``location`` [x, y, z] in m and a ``sigma`` (standard deviation in m); and the ``linear`` model, which takes ``location``, ``direction``, ``speed`` and a ``shear`` (m/s per m) instead of ``sigma``. An agent's own current, set with ``env.ocean.currents.set_agent_current(agent_name, speed, direction)``, overrides the level-wide model; every direction is in the global frame. The CougUV and TorpedoAUV fins read the current at each fin
-- Added a simulation clock to the engine. The client tells it, tick by tick, whether the tick counts toward simulation time, and the engine keeps the tick in shared memory, where the client reads it: the two share one tick rather than each counting. Sensors are measured on the ticks that are a multiple of their tick count. See :ref:`sensor-rates`
-- Added ``hz`` to ``SensorDefinition``, a rate in Hz as a scenario's ``Hz`` key gives. It is turned into ticks when the sensor is added to an agent in an environment, and the sensor keeps the rate when the tick rate changes
-- Changed simulation time to start again at 0 on every reset, with the engine's clock: ``state["t"]`` and LCM timestamps used to carry on across resets
-- Changed ``reset()`` to put the time of day back to the scenario's, as it does the tide. A day cycle turned on with ``env.time_cycle`` used to carry on across resets, while a scenario's started over
-- Removed the ``set_tps`` and ``set_fps`` arguments of ``HoloOceanEnvironment``, which did nothing more than ``reset()`` now does
-- Changed the scenario's ``ticks_per_sec``, ``frames_per_sec`` and ``window_width``/``window_height`` to take precedence over the ``ticks_per_sec``, ``frames_per_sec`` and ``window_res`` arguments of ``holoocean.make()`` (``window_size`` in ``HoloOceanEnvironment``). The arguments are now defaults for a scenario that leaves the setting out, and a warning says when the scenario overrides one. See :ref:`scenario-precedence`
-- Changed ``reset()`` to put the tick and frame rates back to the scenario's, undoing ``set_ticks_per_sec()`` and ``set_frames_per_sec()``. A change to the scenario's ``ticks_per_sec`` or ``frames_per_sec`` takes effect at the next reset
-- Changed ``holoocean.make()`` with ``start_world=False`` to set up the environment as it does with ``start_world=True``: it takes a ``scenario_name``, uses 30 ticks per second and a matching frame rate for a scenario that sets neither instead of asking, and uses ``window_res``
-- Changed ``holoocean.make()`` and ``HoloOceanEnvironment`` to leave the scenario as it was given. They used to write into it the world's ``env_min`` and ``env_max``, an empty ``lcm_provider``, every sensor's defaults, and each sensor's ``TicksPerCapture`` and filled-in settings into its ``configuration``. ``HoloOceanEnvironment`` takes the world's bounds as new ``env_min`` and ``env_max`` arguments, which the scenario's take precedence over
-- Renamed ``env.set_fps()`` to ``env.set_frames_per_sec()``, to match ``env.set_ticks_per_sec()``. Deprecated, still working for one release: ``env.set_fps()``
-- Changed a ``frames_per_sec`` of ``true`` to follow the tick rate when ``set_ticks_per_sec()`` changes it, and ``set_frames_per_sec()`` to take ``True`` and ``False`` as ``frames_per_sec`` does
-- Changed ``holoocean.make()`` to find the package of a ``scenario_cfg`` without a ``package_name`` from its world, so a pre-built scenario from ``get_scenario()`` can be changed and passed in
-- Changed cameras to capture when they are measured, as the tick's sensors run, instead of every frame as it is drawn, and the simulation to wait for their images before the tick ends. A camera's image is now of the tick it is reported on, and a camera at a lower ``Hz`` than ``ticks_per_sec`` no longer renders on the ticks it skips. Its auto exposure adapts by the time between its images, so its brightness keeps up with an every-tick camera's
-- Changed the engine's cloud rendering to ``r.VolumetricRenderTarget.Mode=1``, so clouds don't come out dotted in the images of a turning camera at a low ``Hz``
-- Changed sensors without ``Hz`` to be measured every tick at any tick rate. Their ``Hz`` used to be filled in, and written into the scenario, as the ``ticks_per_sec`` at load, so after ``set_ticks_per_sec()`` and a reset they ran at the old rate
-- Moved the tide into the engine: a tide provider on ``AHolodeckOcean`` runs the cycle and ``max_rate``, and the tide controller sends each change once instead of a water level every tick. The tide steps once each tick of the simulation clock, so it holds still through the frames the client runs with the clock held, such as a reset's pre-start frames and ``tick(tick_clock=False)``
-- Deprecated, still working for one release: the tide controller's ``get_water_level()``, ``get_target_level()`` and ``get_cycle_height()``, which now work out the level the tide is moving toward from its settings, so ``get_water_level()`` no longer lags behind while ``max_rate`` limits a change; and its ``get_ticks()``, ``get_ticks_per_sec()`` and ``update_tide()``, which the environment no longer needs
-- Added the engine's wave provider to ``AHolodeckOcean``. It holds the active wave model, ``calm`` or ``fft``; the FFT model spawns its own water zone and removes it when another model replaces it. One keyed ``WavesCommand`` replaces ``FFTWaveCommand`` and ``SpawnWaterZoneCommand``, and the game mode no longer spawns the water zone. The level's wave visuals stay on under every model, so calm water still shows small ripples
-- Added ``set_model()`` to ``env.ocean.waves`` and ``env.ocean.currents``, which switches the model while the simulation runs, starting from its defaults plus the settings given; ``env.ocean.waves.set_model("calm")`` removes the FFT ocean
-- Changed vehicles, rain and the debug lines to read the water surface from ``AHolodeckOcean``, which the active wave model answers, rather than finding the FFT water zone themselves; vehicles follow ``set_model()`` during a run. Floating objects in the level now follow the water every frame, even with no vehicles
-- Added ``ocean.gravity`` and ``ocean.water_density``, also set at runtime with ``env.ocean.set_parameters()``. Gravity defaults to the world's (9.8 m/s²) and sets Unreal's world gravity, so the physics, every agent, the IMU and the FFT waves use the same value; the BlueROV2 and HoveringAUV PD controllers now use it too, where they used 9.81. Water density defaults to 997 kg/m³ and every force the water exerts uses it. A vehicle's volume is its mass divided by the density, so neutrally buoyant vehicles stay neutral in denser water, which raises drag and fin forces
-- Deprecated, still working for one release: the FFT ``wave_speed`` setting, which was the gravity the waves move under, not their speed; the ocean's ``gravity`` now sets it. It still sets the waves' gravity on its own. ``set_gravity()`` now points to ``env.ocean.set_parameters({"gravity": ...})``
+- Overhauled the ocean architecture, giving the tide, waves and currents one structure in the client and the engine. They are set in the scenario's ``ocean`` block or with ``env.ocean`` (see :ref:`ocean-overview`)
+- Deprecated the old tide, wave and current methods and scenario keys; they still work for one release and warn with their replacements
+- Removed the ``holoocean.tides`` and ``holoocean.fftwaves`` modules; use ``env.ocean``
+- Changed the tide's default period to one hour of simulation time
+- Changed cameras to render only on the ticks they are measured
+- Changed ``reset()`` to restart simulation time at 0 and to restore the scenario's time of day, tick rate and frame rate
+- Renamed ``env.set_fps()`` to ``env.set_frames_per_sec()``
 
 Bug Fixes
 ---------
 
-- Fixed the sea state table in the wave docs, which didn't match the wind speeds the engine uses
-- Fixed the FFT ocean being recalculated twice in some frames: its last calculated time was stored as a float and compared with the world's double time
-- Fixed ``import holoocean`` silencing every Python warning in the process. HoloOcean's deprecation warnings are now shown
-- Fixed engine-rated sensors (sonars, cameras and lidars) reporting a measurement up to N-1 ticks old as new, depending on ``pre_start_steps`` and their rate (`#370 <https://github.com/byu-holoocean/HoloOcean/issues/370>`_)
-- Fixed ``DepthCamera``, ``RaycastLidar``, ``RaycastSemanticLidar`` and ``BSTSensor`` reporting every tick regardless of their ``Hz``
-- Fixed cameras reporting the image of the frame before, and sometimes being read before, or while, their image was copied in
-- Fixed LCM timestamps being a tick ahead of ``state["t"]``
-- Fixed octree sonars reporting blank data for their first several ticks while their octrees were built. The octrees are now built during the reset
-- Fixed sensor rates in ``Hz`` that don't divide ``ticks_per_sec``: the message gave the wrong rate, and decimal rates such as 1.1 Hz at 33 ticks per second could come out a tick short
-- Fixed ``set_ticks_per_sec()`` changing every sensor's rate in Hz. Sensors given a rate in Hz now keep it
-- Fixed ``reset()`` raising after ``set_ticks_per_sec()`` lowered the tick rate below the old one
-- Fixed a sensor added with a ``SensorDefinition`` that had no ``tick_every`` making the next tick raise a ``TypeError``
-- Fixed ``set_render_quality(should_keep_fps=True)`` putting back the frame rate from creation, undoing ``set_frames_per_sec()``
-- Fixed the engine and the client running at different tick rates after ``set_ticks_per_sec()`` and a reset: the engine went back to the rate it was launched with, while the client kept the new one. Both now go back to the scenario's
-- Fixed octree sonars not seeing agents spawned after their first few ticks, for example with ``add_agent()`` after a reset. The environment's octree, which is cached on disk, could also take such an agent in and keep it in later runs
-- Fixed the FFT wave model's ``repeat_period``, which changed only the waves vehicles feel, not the drawn ocean, and left their frequencies set for the old period
+- Fixed sonars, cameras and lidars reporting old measurements as new
+- Fixed several sensor-rate, tick-rate and timestamp bugs, such as sensors ignoring their ``Hz`` and rates changing with ``set_ticks_per_sec()``
+- Fixed octree sonars reporting blank data for their first ticks and missing agents spawned later
+- Fixed FFT wave settings crashing the engine when FFT waves weren't running
+- Fixed the FFT ``repeat_period`` not changing the drawn ocean
+- Fixed ``import holoocean`` silencing every Python warning
+- Fixed ``env.draw_debug_vector_field()`` ignoring its ``lifetime`` argument
+- Fixed a refused agent spawn crashing the engine
 
 
 HoloOcean 2.4.1

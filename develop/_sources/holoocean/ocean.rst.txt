@@ -1,0 +1,73 @@
+.. _ocean-api:
+
+Ocean
+=====
+
+The ocean's controllers are on ``env.ocean``. See :ref:`the ocean block<ocean-block>` for the
+scenario's ``ocean`` block.
+
+Ocean Control Methods
+---------------------
+
+.. autoclass:: holoocean.ocean.ocean_controller.OceanController
+   :members:
+   :exclude-members: reset
+
+.. _tide-api:
+
+Tide Control Methods
+--------------------
+
+The tide controller is ``env.ocean.tide``. See :doc:`../ocean/tide` for usage and
+scenario configuration.
+
+.. autoclass:: holoocean.ocean.tide_controller.TideController
+   :members:
+   :exclude-members: get_ticks, get_ticks_per_sec, update_tide, reset, config_from_old_keys, OLD_SCENARIO_KEYS
+
+Wave Control Methods
+--------------------
+
+The wave controller is ``env.ocean.waves``. See :ref:`wave-controller` for usage and scenario
+configuration.
+
+.. autoclass:: holoocean.ocean.wave_controller.WaveController
+   :members:
+   :exclude-members: reset, config_from_old_keys, OLD_SCENARIO_KEYS
+
+.. _fft-wave-api:
+
+FFT Wave Model
+~~~~~~~~~~~~~~
+
+The FFT wave model's settings, which ``env.ocean.waves.set_parameters()`` passes on when the
+scenario's waves are FFT waves. See :ref:`fft-waves` for usage and scenario
+configuration.
+
+.. autoclass:: holoocean.ocean.fft_wave_model.FFTWaveModel
+   :members:
+   :exclude-members: reset, commands
+
+Currents Control Methods
+------------------------
+
+The currents controller is ``env.ocean.currents``.
+
+.. autoclass:: holoocean.ocean.currents_controller.CurrentsController
+   :members:
+   :exclude-members: reset, config_from_old_keys, OLD_SCENARIO_KEYS
+
+.. _currents-api:
+
+Current Models
+~~~~~~~~~~~~~~
+
+The current models' settings, which the scenario's ``ocean.currents`` block and
+``env.ocean.currents.set_parameters()`` take for the active model. See :ref:`currents` for usage
+and scenario configuration.
+
+.. autoclass:: holoocean.ocean.currents_models.UniformCurrentsModel
+
+.. autoclass:: holoocean.ocean.currents_models.GaussianCurrentsModel
+
+.. autoclass:: holoocean.ocean.currents_models.LinearCurrentsModel

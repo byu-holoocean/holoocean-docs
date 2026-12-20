@@ -131,7 +131,7 @@ way the engine does (see :ref:`currents`). The arrows are drawn again at each tu
 Part 2: Individual Vehicle Currents
 ===================================
 
-Here the model is a gentle uniform current along +x, and each vehicle is given its own current
+Here the model is a uniform current along +x, and each vehicle is given its own current
 every tick: the current of a vortex around the origin, at that vehicle's location. A vehicle's
 own current replaces the model's, so the vehicles circle the vortex. After 30 seconds their own
 currents are cleared, and they follow the uniform current again.

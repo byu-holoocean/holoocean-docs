@@ -54,6 +54,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#name-and-world">Name and World</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#agent-objects">Agent Objects</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensor-objects">Sensor Objects</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-ocean">The Ocean</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#frame-rates">Frame Rates</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#octree-configuration">Octree Configuration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#other-scenario-parameters">Other Scenario Parameters</a></li>
@@ -78,8 +79,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../develop/develop.html">Developing HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog/changelog.html">Changelog</a></li>
@@ -89,6 +91,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/spaces.html">Action Spaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../holoocean/holooceanclient.html">HoloOcean Client</a></li>
@@ -257,13 +260,25 @@ happens within each agent definition.</p>
 </pre></div>
 </div>
 </section>
+<section id="the-ocean">
+<h3>The Ocean<a class="headerlink" href="#the-ocean" title="Link to this heading"></a></h3>
+<p>The tide, waves and currents, and the ocean’s gravity and water density, go in an optional
+<code class="docutils literal notranslate"><span class="pre">"ocean"</span></code> block. Below is an example. For every key and its default, see <a class="reference internal" href="../ocean/ocean.html#ocean-block"><span class="std std-ref">The Ocean Block</span></a>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"ocean"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"tide"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">},</span>
+<span class="w">   </span><span class="nt">"waves"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"fft"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"sea_state"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}},</span>
+<span class="w">   </span><span class="nt">"currents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"uniform"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"speed"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"direction"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
 <section id="frame-rates">
 <span id="configure-framerate"></span><h3>Frame Rates<a class="headerlink" href="#frame-rates" title="Link to this heading"></a></h3>
 <p>The frame rate in HoloOcean is controlled using two parameters: <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code> and
 <code class="docutils literal notranslate"><span class="pre">frames_per_sec</span></code>.</p>
 <ul>
 <li><dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code> changes how many ticks are in a simulation second.</dt><dd><p>This must be higher than any “Hz” sampling rate used by any sensors. Defaults to 30.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code> changes how many ticks are in a simulation second.</dt><dd><p>It must be at least as high as every sensor’s <code class="docutils literal notranslate"><span class="pre">Hz</span></code>. Defaults to 30.</p>
 </dd>
 </dl>
 </li>

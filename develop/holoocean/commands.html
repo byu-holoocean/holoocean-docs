@@ -51,8 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../develop/develop.html">Developing HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../changelog/changelog.html">Changelog</a></li>
@@ -62,6 +63,7 @@
 <li class="toctree-l1"><a class="reference internal" href="index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="spaces.html">Action Spaces</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Commands</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#holoocean.command.AddSensorCommand"><code class="docutils literal notranslate"><span class="pre">AddSensorCommand</span></code></a></li>
@@ -570,11 +572,11 @@ int: Size of commands group</p>
 <dt class="sig sig-object py" id="holoocean.command.OceanCommand">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">OceanCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">setting</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.OceanCommand" title="Link to this definition"></a></dt>
 <dd><p>Sets one setting of the ocean as a whole rather than of one phenomenon.
-<a class="reference internal" href="environments.html#holoocean.ocean.ocean_controller.OceanController" title="holoocean.ocean.ocean_controller.OceanController"><code class="xref py py-class docutils literal notranslate"><span class="pre">OceanController</span></code></a> checks the value and sends this
+<a class="reference internal" href="ocean.html#holoocean.ocean.ocean_controller.OceanController" title="holoocean.ocean.ocean_controller.OceanController"><code class="xref py py-class docutils literal notranslate"><span class="pre">OceanController</span></code></a> checks the value and sends this
 command:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">"Gravity"</span></code>: gravity in m/s² along -Z. It also sets the world’s gravity, which the
-physics, the agents and the IMU use.</p></li>
+physics, the agents, the IMU and the waves use.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">"WaterDensity"</span></code>: water density in kg/m³, for every force the water exerts.</p></li>
 </ul>
 <dl class="field-list simple">
@@ -819,7 +821,7 @@ before this will have any visible effect.</p>
 <dt class="sig sig-object py" id="holoocean.command.TideCommand">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">TideCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.TideCommand" title="Link to this definition"></a></dt>
 <dd><p>Configures the water level. The engine runs the tide from these settings, moving the
-water every tick; <a class="reference internal" href="environments.html#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> sends one
+water every tick; <a class="reference internal" href="ocean.html#holoocean.ocean.tide_controller.TideController" title="holoocean.ocean.tide_controller.TideController"><code class="xref py py-class docutils literal notranslate"><span class="pre">TideController</span></code></a> sends one
 whenever the tide changes. The kind says how the water moves in the tick the command
 arrives:</p>
 <ul class="simple">
@@ -916,14 +918,14 @@ Until one is sent, the wave model’s default applies (no limit for calm and FFT
 <dl class="py class">
 <dt class="sig sig-object py" id="holoocean.command.WavesCommand">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">holoocean.command.</span></span><span class="sig-name descname"><span class="pre">WavesCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#holoocean.command.WavesCommand" title="Link to this definition"></a></dt>
-<dd><p>Configures the waves. <a class="reference internal" href="environments.html#holoocean.ocean.wave_controller.WaveController" title="holoocean.ocean.wave_controller.WaveController"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveController</span></code></a> and its
+<dd><p>Configures the waves. <a class="reference internal" href="ocean.html#holoocean.ocean.wave_controller.WaveController" title="holoocean.ocean.wave_controller.WaveController"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveController</span></code></a> and its
 model classes check the settings and send this command; the kind says what it sets:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">"Model"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is the wave model (<code class="docutils literal notranslate"><span class="pre">"calm"</span></code> or <code class="docutils literal notranslate"><span class="pre">"fft"</span></code>). It starts, and the
 previous model stops.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">"Parameter"</span></code>: <code class="docutils literal notranslate"><span class="pre">name</span></code> is one setting of the active model, as the engine names it
 (<code class="docutils literal notranslate"><span class="pre">"WindSpeed"</span></code>), and <code class="docutils literal notranslate"><span class="pre">values</span></code> its numbers. FFT settings take four numbers, one per
-cascade; see the <a class="reference internal" href="environments.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p></li>
+cascade; see the <a class="reference internal" href="ocean.html#fft-wave-api"><span class="std std-ref">FFT Wave API</span></a>.</p></li>
 </ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

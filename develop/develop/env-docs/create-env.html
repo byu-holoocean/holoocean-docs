@@ -51,8 +51,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../packages/packages.html">HoloOcean Packages</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../agents/agents.html">HoloOcean Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../sensors/sensors.html">HoloOcean Sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../develop.html">Developing HoloOcean</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../start.html">Getting Started</a></li>
@@ -89,6 +90,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../holoocean/ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/spaces.html">Action Spaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/holooceanclient.html">HoloOcean Client</a></li>
@@ -166,7 +168,7 @@ If you are doing anything near or on the water surface, waves could enhance your
 <li><p>Follow the collision settings found at <a class="reference internal" href="#water-collision-tagging"><span class="std std-ref">Water Collision &amp; Tagging</span></a>.</p></li>
 </ol>
 <img alt="../../_images/wavy_plane.png" src="../../_images/wavy_plane.png"/>
-<p>If you want to include objects that can react to the waves in your levels such as bouys or boats then create a folder within your level titled “float” with subdirectories big_float and small_float. Then put any floating objects inside of one of those.</p>
+<p>If you want to include objects that float on the water in your levels, such as buoys or boats, give each one the actor tag <code class="docutils literal notranslate"><span class="pre">BigFloat</span></code> or <code class="docutils literal notranslate"><span class="pre">SmallFloat</span></code>. They follow the water every frame: the tide always, and the FFT waves while the waves’ <code class="docutils literal notranslate"><span class="pre">boat_buoyancy</span></code> setting is on. Keeping them in a “float” folder with big_float and small_float subfolders, as below, keeps the level organized.</p>
 <img alt="../../_images/float_folders.png" src="../../_images/float_folders.png"/>
 </section>
 <section id="water-collision-tagging">

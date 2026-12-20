@@ -79,6 +79,7 @@ HoloOcean 2.0 features:
    packages/packages
    agents/agents
    sensors/sensors
+   ocean/ocean
    env_appearance/env_appearance
    examples/examples
    develop/develop
@@ -91,6 +92,7 @@ HoloOcean 2.0 features:
    holoocean/index
    holoocean/agents
    holoocean/environments
+   holoocean/ocean
    holoocean/spaces
    holoocean/commands
    holoocean/holooceanclient

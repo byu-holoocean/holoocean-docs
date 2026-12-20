@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ocean &mdash; HoloOcean 2.4.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/themes_override.css?v=3297d54e" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=e9ebdb8f"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using the Ocean" href="using-the-ocean.html" />
+    <link rel="prev" title="Dynamics Sensor" href="../sensors/sensors/dynamics-sensor.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HoloOcean
+          </a>
+              <div class="version">
+                2.4.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">HoloOcean Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/usage.html">Using HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">The Ocean</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="using-the-ocean.html">Using the Ocean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tide.html">Tide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waves.html">Waves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="currents.html">Currents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-ocean-block">The Ocean Block</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/develop.html">Developing HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/changelog.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/index.html">HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/agents.html">Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/ocean.html">Ocean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/spaces.html">Action Spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/commands.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/holooceanclient.html">HoloOcean Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/packagemanager.html">Package Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/sensors.html">Sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/lcm.html">LCM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/dynamics.html">Fossen Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/shmem.html">Shared Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/util.html">Util</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/exceptions.html">Exceptions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HoloOcean</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">The Ocean</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ocean/ocean.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-ocean">
+<span id="ocean-overview"></span><h1>The Ocean<a class="headerlink" href="#the-ocean" title="Link to this heading"></a></h1>
+<p>HoloOcean simulates three ocean phenomena, each set in the scenario and changeable while
+the simulation runs:</p>
+<ul class="simple">
+<li><p>The <strong>tide</strong> sets the water level.</p></li>
+<li><p>The <strong>waves</strong> move the water’s surface, and the vehicles on and near it.</p></li>
+<li><p>The <strong>currents</strong> carry the vehicles along.</p></li>
+</ul>
+<p>The ocean also holds the gravity and the water density that its forces use.
+<a class="reference internal" href="using-the-ocean.html#using-the-ocean"><span class="std std-ref">Using the Ocean</span></a> covers what the three phenomena have in common: how they are configured and
+changed, how they follow the simulation clock, and what a reset does.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="using-the-ocean.html">Using the Ocean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tide.html">Tide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waves.html">Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="currents.html">Currents</a></li>
+</ul>
+</div>
+<section id="the-ocean-block">
+<span id="ocean-block"></span><h2>The Ocean Block<a class="headerlink" href="#the-ocean-block" title="Link to this heading"></a></h2>
+<p>A scenario’s ocean conditions go in one <code class="docutils literal notranslate"><span class="pre">&quot;ocean&quot;</span></code> block. Every key is optional. Written out
+with every default, the block is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scenario</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"{Scenario Name}"</span><span class="p">,</span>
+  <span class="s2">"world"</span><span class="p">:</span> <span class="s2">"{world it is associated with}"</span><span class="p">,</span>
+  <span class="s2">"agents"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"array of agent objects"</span><span class="p">],</span>
+  <span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"gravity"</span><span class="p">:</span> <span class="mf">9.8</span><span class="p">,</span>
+    <span class="s2">"water_density"</span><span class="p">:</span> <span class="mi">997</span><span class="p">,</span>
+    <span class="s2">"tide"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">"height"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+      <span class="s2">"active"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+      <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+      <span class="s2">"period_sec"</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
+      <span class="s2">"max_rate"</span><span class="p">:</span> <span class="kc">None</span>
+    <span class="p">},</span>
+    <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"calm"</span><span class="p">:</span> <span class="p">{}},</span>
+    <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"uniform"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gravity</span></code>: m/s² along -Z. See <a class="reference internal" href="using-the-ocean.html#ocean-gravity-density"><span class="std std-ref">Gravity and Water Density</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">water_density</span></code>: kg/m³. 997 is fresh water. See <a class="reference internal" href="using-the-ocean.html#ocean-gravity-density"><span class="std std-ref">Gravity and Water Density</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tide</span></code>: the water level and the tide cycle. See <a class="reference internal" href="tide.html#tide"><span class="std std-ref">Tide</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">waves</span></code>: exactly one wave model, <code class="docutils literal notranslate"><span class="pre">&quot;calm&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;fft&quot;</span></code>, with that model’s settings as its
+value. See <a class="reference internal" href="waves.html#wave-controller"><span class="std std-ref">waves</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">currents</span></code>: exactly one current model, <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, with
+that model’s settings as its value. A speed of 0 is no current. See <a class="reference internal" href="currents.html#currents"><span class="std std-ref">Currents</span></a>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Leaving a key out is the same as writing its default, except for two keys:</p>
+<ul class="simple">
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">gravity</span></code>, the world keeps its own gravity, which is Unreal’s default of 9.8
+unless the world sets another.</p></li>
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">tide</span></code>, the water plane stays where the world placed it, while vehicles feel the
+water at 0 m (see <a class="reference internal" href="tide.html#tide"><span class="std std-ref">Tide</span></a>).</p></li>
+</ul>
+</div>
+<p>Any other key in the block is an error. At runtime the same controllers are on <code class="docutils literal notranslate"><span class="pre">env.ocean</span></code>:
+<code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>, <code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code> and <code class="docutils literal notranslate"><span class="pre">env.ocean.currents</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">env.ocean.set_parameters()</span></code> changes <code class="docutils literal notranslate"><span class="pre">gravity</span></code> and <code class="docutils literal notranslate"><span class="pre">water_density</span></code>.</p>
+<p>Weather is appearance rather than ocean state, so it keeps its own top-level <code class="docutils literal notranslate"><span class="pre">&quot;weather&quot;</span></code> key.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These older forms still work, with a deprecation warning. Setting the same phenomenon both
+ways is an error.</p>
+<ul class="simple">
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">&quot;tide&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;tide_cycle&quot;</span></code> keys, and <code class="docutils literal notranslate"><span class="pre">env.tides</span></code>. Use <code class="docutils literal notranslate"><span class="pre">ocean.tide</span></code>
+and <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code>.</p></li>
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">&quot;fft_waves&quot;</span></code> key, and <code class="docutils literal notranslate"><span class="pre">env.fftwaves</span></code>. Use <code class="docutils literal notranslate"><span class="pre">ocean.waves</span></code> and
+<code class="docutils literal notranslate"><span class="pre">env.ocean.waves</span></code>.</p></li>
+<li><p>The top-level <code class="docutils literal notranslate"><span class="pre">&quot;current&quot;</span></code> key, and <code class="docutils literal notranslate"><span class="pre">env.set_ocean_currents()</span></code>. Use <code class="docutils literal notranslate"><span class="pre">ocean.currents</span></code>
+and <code class="docutils literal notranslate"><span class="pre">env.ocean.currents.set_agent_current()</span></code>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../sensors/sensors/dynamics-sensor.html" class="btn btn-neutral float-left" title="Dynamics Sensor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="using-the-ocean.html" class="btn btn-neutral float-right" title="Using the Ocean" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright BYU FROST Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

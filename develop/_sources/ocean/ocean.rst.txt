@@ -1,0 +1,88 @@
+.. _ocean-overview:
+
+=========
+The Ocean
+=========
+
+HoloOcean simulates three ocean phenomena, each set in the scenario and changeable while
+the simulation runs:
+
+* The **tide** sets the water level.
+* The **waves** move the water's surface, and the vehicles on and near it.
+* The **currents** carry the vehicles along.
+
+The ocean also holds the gravity and the water density that its forces use.
+:ref:`using-the-ocean` covers what the three phenomena have in common: how they are configured and
+changed, how they follow the simulation clock, and what a reset does.
+
+.. toctree::
+   :maxdepth: 1
+
+   using-the-ocean
+   tide
+   waves
+   currents
+
+.. _`ocean-block`:
+
+The Ocean Block
+===============
+
+A scenario's ocean conditions go in one ``"ocean"`` block. Every key is optional. Written out
+with every default, the block is:
+
+.. code-block:: python
+
+    scenario = {
+      "name": "{Scenario Name}",
+      "world": "{world it is associated with}",
+      "agents": ["array of agent objects"],
+      "ocean": {
+        "gravity": 9.8,
+        "water_density": 997,
+        "tide": {
+          "height": 0.0,
+          "active": False,
+          "amplitude": 1.0,
+          "period_sec": 3600,
+          "max_rate": None
+        },
+        "waves": {"calm": {}},
+        "currents": {"uniform": {"speed": 0, "direction": 0}}
+      }
+    }
+
+* ``gravity``: m/s² along -Z. See :ref:`ocean-gravity-density`.
+* ``water_density``: kg/m³. 997 is fresh water. See :ref:`ocean-gravity-density`.
+* ``tide``: the water level and the tide cycle. See :ref:`tide`.
+* ``waves``: exactly one wave model, ``"calm"`` or ``"fft"``, with that model's settings as its
+  value. See :ref:`waves <wave-controller>`.
+* ``currents``: exactly one current model, ``"uniform"``, ``"gaussian"`` or ``"linear"``, with
+  that model's settings as its value. A speed of 0 is no current. See :ref:`currents`.
+
+.. note::
+
+   Leaving a key out is the same as writing its default, except for two keys:
+
+   - Without ``gravity``, the world keeps its own gravity, which is Unreal's default of 9.8
+     unless the world sets another.
+   - Without ``tide``, the water plane stays where the world placed it, while vehicles feel the
+     water at 0 m (see :ref:`tide`).
+
+Any other key in the block is an error. At runtime the same controllers are on ``env.ocean``:
+``env.ocean.tide``, ``env.ocean.waves`` and ``env.ocean.currents``, and
+``env.ocean.set_parameters()`` changes ``gravity`` and ``water_density``.
+
+Weather is appearance rather than ocean state, so it keeps its own top-level ``"weather"`` key.
+
+.. note::
+
+   These older forms still work, with a deprecation warning. Setting the same phenomenon both
+   ways is an error.
+
+   - The top-level ``"tide"`` and ``"tide_cycle"`` keys, and ``env.tides``. Use ``ocean.tide``
+     and ``env.ocean.tide``.
+   - The top-level ``"fft_waves"`` key, and ``env.fftwaves``. Use ``ocean.waves`` and
+     ``env.ocean.waves``.
+   - The top-level ``"current"`` key, and ``env.set_ocean_currents()``. Use ``ocean.currents``
+     and ``env.ocean.currents.set_agent_current()``.

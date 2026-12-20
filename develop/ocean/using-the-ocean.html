@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the Ocean &mdash; HoloOcean 2.4.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/themes_override.css?v=3297d54e" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=e9ebdb8f"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tide" href="tide.html" />
+    <link rel="prev" title="The Ocean" href="ocean.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HoloOcean
+          </a>
+              <div class="version">
+                2.4.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">HoloOcean Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/usage.html">Using HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../packages/packages.html">HoloOcean Packages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../agents/agents.html">HoloOcean Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sensors/sensors.html">HoloOcean Sensors</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="ocean.html">The Ocean</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Using the Ocean</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#models">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changing-the-ocean-at-runtime">Changing the Ocean at Runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-time">Simulation Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resets">Resets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gravity-and-water-density">Gravity and Water Density</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tide.html">Tide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="waves.html">Waves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="currents.html">Currents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ocean.html#the-ocean-block">The Ocean Block</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/develop.html">Developing HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog/changelog.html">Changelog</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/index.html">HoloOcean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/agents.html">Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/ocean.html">Ocean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/spaces.html">Action Spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/commands.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/holooceanclient.html">HoloOcean Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/packagemanager.html">Package Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/sensors.html">Sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/lcm.html">LCM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/dynamics.html">Fossen Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/shmem.html">Shared Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/util.html">Util</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../holoocean/exceptions.html">Exceptions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HoloOcean</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ocean.html">The Ocean</a></li>
+      <li class="breadcrumb-item active">Using the Ocean</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ocean/using-the-ocean.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-the-ocean">
+<span id="id1"></span><h1>Using the Ocean<a class="headerlink" href="#using-the-ocean" title="Link to this heading"></a></h1>
+<p>The tide, the waves and the currents are configured and changed the same way. This page covers
+what they share; each one’s own page covers its settings.</p>
+<section id="models">
+<h2>Models<a class="headerlink" href="#models" title="Link to this heading"></a></h2>
+<p>The waves and the currents are each run by one model at a time, picked by its name. Their blocks
+in the scenario’s <a class="reference internal" href="ocean.html#ocean-block"><span class="std std-ref">ocean block</span></a> are keyed by the model’s name, with that
+model’s settings as its value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"ocean"</span><span class="p">:</span> <span class="p">{</span>
+   <span class="s2">"waves"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fft"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
+   <span class="s2">"currents"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"gaussian"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phenomenon</p></th>
+<th class="head"><p>Models</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Waves</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">calm</span></code>, <code class="docutils literal notranslate"><span class="pre">fft</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">calm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Currents</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code>, <code class="docutils literal notranslate"><span class="pre">gaussian</span></code>, <code class="docutils literal notranslate"><span class="pre">linear</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uniform</span></code> with a speed of 0, which is no current</p></td>
+</tr>
+</tbody>
+</table>
+<p>Settings left out take the model’s defaults. An unknown model or setting, more than one model, or
+an invalid value raises a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and nothing is sent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The tide has no models yet. Its block holds its settings directly, with no model name, as in
+<code class="docutils literal notranslate"><span class="pre">&quot;tide&quot;:</span> <span class="pre">{&quot;height&quot;:</span> <span class="pre">1.0}</span></code>, and <code class="docutils literal notranslate"><span class="pre">env.ocean.tide</span></code> has no <code class="docutils literal notranslate"><span class="pre">set_model()</span></code>. It raises and
+lowers the whole water surface at once.</p>
+</div>
+</section>
+<section id="changing-the-ocean-at-runtime">
+<h2>Changing the Ocean at Runtime<a class="headerlink" href="#changing-the-ocean-at-runtime" title="Link to this heading"></a></h2>
+<p>The controllers on <code class="docutils literal notranslate"><span class="pre">env.ocean</span></code> take the same settings as the scenario:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">set_parameters(settings)</span></code> changes the running model’s settings. Settings left out keep their
+values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set_model(name,</span> <span class="pre">settings)</span></code> switches to another model, starting from its defaults plus the
+settings given.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">tide</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"height"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">waves</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"sea_state"</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
+<span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">currents</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="s2">"linear"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"speed"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"shear"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>An invalid change raises a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and nothing is sent. Changes are sent to the
+engine with the next <code class="docutils literal notranslate"><span class="pre">tick()</span></code>. Only the tide can spread a change over time: with <code class="docutils literal notranslate"><span class="pre">max_rate</span></code>
+set, the water level moves toward a new height gradually (see <a class="reference internal" href="tide.html#tide"><span class="std std-ref">Tide</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_model()</span></code> with the model that is already running does different things for the waves and
+the currents. The currents start the model over, from its defaults plus the settings given.
+The waves only apply the settings given, as <code class="docutils literal notranslate"><span class="pre">set_parameters()</span></code> would.</p>
+</div>
+</section>
+<section id="simulation-time">
+<h2>Simulation Time<a class="headerlink" href="#simulation-time" title="Link to this heading"></a></h2>
+<p>The tide follows the simulation clock. It moves once for each tick of simulation time, and holds
+still on ticks that don’t count toward it, such as <code class="docutils literal notranslate"><span class="pre">tick(tick_clock=False)</span></code>. Its <code class="docutils literal notranslate"><span class="pre">period_sec</span></code>
+and <code class="docutils literal notranslate"><span class="pre">max_rate</span></code> are in seconds of simulation time, so they stay the same if <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>
+changes. The current models don’t currently change with time.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The FFT waves don’t follow the simulation clock. They move with Unreal’s world time, so they
+keep moving on frames that don’t count toward simulation time, such as a reset’s pre-start
+frames and <code class="docutils literal notranslate"><span class="pre">tick(tick_clock=False)</span></code>. See <a class="reference internal" href="fft-waves.html#fft-waves"><span class="std std-ref">FFT Waves</span></a>.</p>
+</div>
+</section>
+<section id="resets">
+<h2>Resets<a class="headerlink" href="#resets" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">env.reset()</span></code> reloads the level and applies the scenario’s <code class="docutils literal notranslate"><span class="pre">ocean</span></code> block again. Every change
+made at runtime is discarded: the tide cycle starts again from the beginning of its period, the
+wave and current models go back to the scenario’s, every vehicle’s own current is cleared, and
+<code class="docutils literal notranslate"><span class="pre">gravity</span></code> and <code class="docutils literal notranslate"><span class="pre">water_density</span></code> go back to the scenario’s values or their defaults.</p>
+</section>
+<section id="gravity-and-water-density">
+<span id="ocean-gravity-density"></span><h2>Gravity and Water Density<a class="headerlink" href="#gravity-and-water-density" title="Link to this heading"></a></h2>
+<p>The ocean holds the gravity and the water density for the whole simulation. Both are set in the
+scenario’s <a class="reference internal" href="ocean.html#ocean-block"><span class="std std-ref">ocean block</span></a>, or at runtime:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">env</span><span class="o">.</span><span class="n">ocean</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">({</span><span class="s2">"gravity"</span><span class="p">:</span> <span class="mf">9.8</span><span class="p">,</span> <span class="s2">"water_density"</span><span class="p">:</span> <span class="mi">1025</span><span class="p">})</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gravity</span></code>, in m/s² along -Z, defaults to the world’s own gravity, which is Unreal’s default of
+9.8 unless the world sets another. It sets Unreal’s world gravity too, so the physics, every agent, the IMU and the FFT waves use the same value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">water_density</span></code>, in kg/m³, defaults to 997, fresh water. Every force the water exerts on a
+vehicle uses it: buoyancy, drag, fin forces and wave forces.</p></li>
+</ul>
+<p>An unknown setting or a value that isn’t a positive number raises a <code class="docutils literal notranslate"><span class="pre">HoloOceanException</span></code>, and
+nothing is sent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A vehicle’s buoyancy doesn’t change with the water density. Each vehicle’s volume is scaled
+with the density, so it stays as buoyant as it was tuned at 997 kg/m³: neutral for most
+vehicles, while the SurfaceVessel floats. A real vehicle’s volume is fixed, so it would float
+higher in denser water. This was a deliberate decision to reduce the need for trimming vehicles
+when density changes. Drag, fin forces and the SurfaceVessel’s sideways wave force do grow
+with the density.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some parts of HoloOcean keep their own values rather than the ocean’s:</p>
+<ul class="simple">
+<li><p>The sonars take their own <code class="docutils literal notranslate"><span class="pre">WaterDensity</span></code> in their configuration, 997 kg/m³ by default.
+The ocean’s <code class="docutils literal notranslate"><span class="pre">water_density</span></code> doesn’t change it.</p></li>
+<li><p>The <a class="reference internal" href="../agents/docs/fossen-based-dynamics.html#fossen-dynamics"><span class="std std-ref">Fossen dynamics models</span></a> use their own water density (<code class="docutils literal notranslate"><span class="pre">rho</span></code>,
+1026 kg/m³ by default, 1025 for the Otter) and gravity (9.81 m/s²).</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ocean.html" class="btn btn-neutral float-left" title="The Ocean" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tide.html" class="btn btn-neutral float-right" title="Tide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright BYU FROST Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

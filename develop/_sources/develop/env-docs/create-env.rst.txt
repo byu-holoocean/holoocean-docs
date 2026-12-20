@@ -56,7 +56,7 @@ Water Plane With Waves
 
 .. image:: images/wavy_plane.png
 
-If you want to include objects that can react to the waves in your levels such as bouys or boats then create a folder within your level titled "float" with subdirectories big_float and small_float. Then put any floating objects inside of one of those.
+If you want to include objects that float on the water in your levels, such as buoys or boats, give each one the actor tag ``BigFloat`` or ``SmallFloat``. They follow the water every frame: the tide always, and the FFT waves while the waves' ``boat_buoyancy`` setting is on. Keeping them in a "float" folder with big_float and small_float subfolders, as below, keeps the level organized.
 
 .. image:: images/float_folders.png
 

@@ -1,0 +1,124 @@
+.. _using-the-ocean:
+
+===============
+Using the Ocean
+===============
+
+The tide, the waves and the currents are configured and changed the same way. This page covers
+what they share; each one's own page covers its settings.
+
+Models
+======
+
+The waves and the currents are each run by one model at a time, picked by its name. Their blocks
+in the scenario's :ref:`ocean block<ocean-block>` are keyed by the model's name, with that
+model's settings as its value:
+
+.. code-block:: python
+
+   "ocean": {
+      "waves": {"fft": {"sea_state": 3}},
+      "currents": {"gaussian": {"speed": 0.5, "location": [0, 10, 0], "sigma": 20}},
+   }
+
+==========  =====================================  ==================================================
+Phenomenon  Models                                 Default
+==========  =====================================  ==================================================
+Waves       ``calm``, ``fft``                      ``calm``
+Currents    ``uniform``, ``gaussian``, ``linear``  ``uniform`` with a speed of 0, which is no current
+==========  =====================================  ==================================================
+
+Settings left out take the model's defaults. An unknown model or setting, more than one model, or
+an invalid value raises a ``HoloOceanException``, and nothing is sent.
+
+.. note::
+
+   The tide has no models yet. Its block holds its settings directly, with no model name, as in
+   ``"tide": {"height": 1.0}``, and ``env.ocean.tide`` has no ``set_model()``. It raises and
+   lowers the whole water surface at once.
+
+Changing the Ocean at Runtime
+=============================
+
+The controllers on ``env.ocean`` take the same settings as the scenario:
+
+* ``set_parameters(settings)`` changes the running model's settings. Settings left out keep their
+  values.
+* ``set_model(name, settings)`` switches to another model, starting from its defaults plus the
+  settings given.
+
+.. code-block:: python
+
+   env.ocean.tide.set_parameters({"height": 2.0})
+   env.ocean.waves.set_parameters({"sea_state": 6})
+   env.ocean.currents.set_model("linear", {"speed": 0.5, "shear": 0.05})
+
+An invalid change raises a ``HoloOceanException``, and nothing is sent. Changes are sent to the
+engine with the next ``tick()``. Only the tide can spread a change over time: with ``max_rate``
+set, the water level moves toward a new height gradually (see :ref:`tide`).
+
+.. note::
+
+   ``set_model()`` with the model that is already running does different things for the waves and
+   the currents. The currents start the model over, from its defaults plus the settings given.
+   The waves only apply the settings given, as ``set_parameters()`` would.
+
+Simulation Time
+===============
+
+The tide follows the simulation clock. It moves once for each tick of simulation time, and holds
+still on ticks that don't count toward it, such as ``tick(tick_clock=False)``. Its ``period_sec``
+and ``max_rate`` are in seconds of simulation time, so they stay the same if ``ticks_per_sec``
+changes. The current models don't currently change with time.
+
+.. warning::
+
+   The FFT waves don't follow the simulation clock. They move with Unreal's world time, so they
+   keep moving on frames that don't count toward simulation time, such as a reset's pre-start
+   frames and ``tick(tick_clock=False)``. See :ref:`fft-waves`.
+
+Resets
+======
+
+``env.reset()`` reloads the level and applies the scenario's ``ocean`` block again. Every change
+made at runtime is discarded: the tide cycle starts again from the beginning of its period, the
+wave and current models go back to the scenario's, every vehicle's own current is cleared, and
+``gravity`` and ``water_density`` go back to the scenario's values or their defaults.
+
+.. _ocean-gravity-density:
+
+Gravity and Water Density
+=========================
+
+The ocean holds the gravity and the water density for the whole simulation. Both are set in the
+scenario's :ref:`ocean block<ocean-block>`, or at runtime:
+
+.. code-block:: python
+
+   env.ocean.set_parameters({"gravity": 9.8, "water_density": 1025})
+
+* ``gravity``, in m/s² along -Z, defaults to the world's own gravity, which is Unreal's default of
+  9.8 unless the world sets another. It sets Unreal's world gravity too, so the physics, every agent, the IMU and the FFT waves use the same value.
+* ``water_density``, in kg/m³, defaults to 997, fresh water. Every force the water exerts on a
+  vehicle uses it: buoyancy, drag, fin forces and wave forces.
+
+An unknown setting or a value that isn't a positive number raises a ``HoloOceanException``, and
+nothing is sent.
+
+.. note::
+
+   A vehicle's buoyancy doesn't change with the water density. Each vehicle's volume is scaled
+   with the density, so it stays as buoyant as it was tuned at 997 kg/m³: neutral for most
+   vehicles, while the SurfaceVessel floats. A real vehicle's volume is fixed, so it would float
+   higher in denser water. This was a deliberate decision to reduce the need for trimming vehicles 
+   when density changes. Drag, fin forces and the SurfaceVessel's sideways wave force do grow
+   with the density.
+
+.. note::
+
+   Some parts of HoloOcean keep their own values rather than the ocean's:
+
+   - The sonars take their own ``WaterDensity`` in their configuration, 997 kg/m³ by default.
+     The ocean's ``water_density`` doesn't change it.
+   - The :ref:`Fossen dynamics models<fossen-dynamics>` use their own water density (``rho``,
+     1026 kg/m³ by default, 1025 for the Otter) and gravity (9.81 m/s²).

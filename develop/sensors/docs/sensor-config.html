@@ -68,8 +68,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../sensors.html#id1">HoloOcean Sensors</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ocean/ocean.html">The Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../versionList.html">Other Versions Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../env_appearance/env_appearance.html">Environment Appearance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../develop/develop.html">Developing HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../changelog/changelog.html">Changelog</a></li>
@@ -79,6 +80,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/index.html">HoloOcean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/agents.html">Agents</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/environments.html">Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../holoocean/ocean.html">Ocean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/spaces.html">Action Spaces</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../holoocean/holooceanclient.html">HoloOcean Client</a></li>
@@ -143,9 +145,7 @@ measured every <code class="docutils literal notranslate"><span class="pre">floo
 can’t be more than <code class="docutils literal notranslate"><span class="pre">ticks_per_sec</span></code>.</p>
 <p>Expensive sensors (sonars, cameras and lidars) only compute a measurement on the ticks
 they are measured on, and the simulation waits for each measurement to finish before the
-tick ends, so every measurement in the state is from the tick it is reported on. The
-engine keeps the tick, and the client reads it from the engine, so the two can’t disagree
-about which ticks a sensor is measured on.</p>
+tick ends, so every measurement in the state is from the tick it is reported on.</p>
 <p><a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_sensor_rate" title="holoocean.environments.HoloOceanEnvironment.set_sensor_rate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_sensor_rate()</span></code></a> changes the rate
 while running, and a sensor keeps its rate in Hz if
 <a class="reference internal" href="../../holoocean/environments.html#holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec" title="holoocean.environments.HoloOceanEnvironment.set_ticks_per_sec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_ticks_per_sec()</span></code></a> changes the tick
